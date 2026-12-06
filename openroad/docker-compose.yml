@@ -1,0 +1,23 @@
+services:
+  esim-openroad:
+    image: ghcr.io/fossee/esim-openroad-flow:v2.6
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: esim_openroad_pipeline
+    stdin_open: true
+    tty: true
+    working_dir: /workspace
+    environment:
+      - FLOW_HOME=/OpenROAD-flow-scripts/flow
+      - ORFS_HOME=/OpenROAD-flow-scripts
+      - OPENROAD_EXE=/OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad
+      - YOSYS_EXE=/OpenROAD-flow-scripts/tools/install/yosys/bin/yosys
+      - KLAYOUT_EXE=/usr/bin/klayout
+      - QT_QPA_PLATFORM=offscreen
+    volumes:
+      - ./esim_projects:/workspace/projects
+      - ./esim_projects/designs:/OpenROAD-flow-scripts/flow/designs/esim
+      - ./results:/workspace/results
+    network_mode: bridge
+    restart: unless-stopped

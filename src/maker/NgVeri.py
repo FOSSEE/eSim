@@ -340,7 +340,7 @@ class NgVeri(QtWidgets.QWidget):
 
     def _set_convert_buttons_enabled(self, enabled):
         '''Enable/disable the two convert buttons around an async build.'''
-        for name in ("addverilogbutton", "addcosimbutton"):
+        for name in ("addverilogbutton", "addcosimbutton", "addopenroadbutton"):
             btn = getattr(self, name, None)
             if btn is not None:
                 btn.setEnabled(enabled)
@@ -592,6 +592,64 @@ class NgVeri(QtWidgets.QWidget):
         # model.verilogfile()
         model.addfolder()
 
+    def launch_openroad_flow(self):
+        """Copies the active Verilog file to the project directory and opens the OpenROAD physical design tab."""
+        if len(Maker.verilogFile) < (self.filecount + 1) or not Maker.verilogFile[self.filecount]:
+            from configuration import Dialogs
+            msg = Dialogs.make_error_message(self)
+            msg.setWindowTitle("OpenROAD Physical Design")
+            msg.showMessage("No Verilog file is currently selected. Please write or open a Verilog design first.")
+            msg.exec()
+            return
+
+        v_path = Maker.verilogFile[self.filecount]
+        if not os.path.exists(v_path):
+            from configuration import Dialogs
+            msg = Dialogs.make_error_message(self)
+            msg.setWindowTitle("OpenROAD Physical Design")
+            msg.showMessage(f"Verilog file '{v_path}' could not be found.")
+            msg.exec()
+            return
+
+        projDir = None
+        projName = None
+        if hasattr(self.obj_Appconfig, "current_project") and self.obj_Appconfig.current_project:
+            projDir = self.obj_Appconfig.current_project.get("ProjectName")
+
+        if projDir:
+            projName = os.path.basename(projDir)
+        else:
+            projName = os.path.splitext(os.path.basename(v_path))[0]
+            projDir = os.path.dirname(v_path)
+
+        # Copy the Verilog file into the active project directory if different
+        try:
+            dest_v = os.path.join(projDir, os.path.basename(v_path))
+            if os.path.abspath(v_path) != os.path.abspath(dest_v):
+                import shutil
+                shutil.copy2(v_path, dest_v)
+        except Exception:
+            pass
+
+        # Locate dockarea in parent hierarchy
+        curr = self
+        dockarea = None
+        while curr is not None:
+            if hasattr(curr, "obj_dockarea"):
+                dockarea = curr.obj_dockarea
+                break
+            if hasattr(curr, "obj_Mainview") and hasattr(curr.obj_Mainview, "obj_dockarea"):
+                dockarea = curr.obj_Mainview.obj_dockarea
+                break
+            curr = curr.parent()
+
+        if dockarea is not None and hasattr(dockarea, "openroadEditor"):
+            dockarea.openroadEditor(projName, projDir)
+        else:
+            from maker.OpenROADViewerDialog import OpenROADViewerDialog
+            dlg = OpenROADViewerDialog(project_name=projName, project_dir=projDir)
+            dlg.exec()
+
     def clearTerminal(self):
         '''
             This function is used to clear the terminal
@@ -710,6 +768,17 @@ class NgVeri(QtWidgets.QWidget):
         self.optionsgroupbtn.addButton(self.addverilogbutton)
         self.addverilogbutton.clicked.connect(self.addverilog)
         convert_row.addWidget(self.addverilogbutton)
+
+        self.addopenroadbutton = QtWidgets.QPushButton("Physical Design (OpenROAD)")
+        self.addopenroadbutton.setProperty("cssClass", "primary")
+        self.addopenroadbutton.setSizePolicy(expanding, fixed)
+        self.addopenroadbutton.setMinimumHeight(44)
+        self.addopenroadbutton.setToolTip(
+            "Synthesize, place, route and generate GDSII physical ASIC layout via OpenROAD"
+        )
+        self.optionsgroupbtn.addButton(self.addopenroadbutton)
+        self.addopenroadbutton.clicked.connect(self.launch_openroad_flow)
+        convert_row.addWidget(self.addopenroadbutton)
 
         outer.addLayout(convert_row)
 

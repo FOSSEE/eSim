@@ -1,0 +1,48 @@
+================================================================================
+eSim + OpenROAD Integration - Linux Fast-Track Installation Guide
+FOSSEE, IIT Bombay | Autumn Internship 2026 | Version 2.6.0
+================================================================================
+
+[ 3-COMMAND FAST TRACK INSTALLATION ]
+Open your Linux terminal in the directory where you downloaded the archive and run:
+
+  1. tar -xzf eSim_OpenROAD_Integration-2.6.0.tar.gz
+  2. cd eSim_OpenROAD_Integration-2.6.0
+  3. ./install.sh
+
+(If you downloaded the .zip package, use: unzip eSim_OpenROAD_Integration-2.6.0.zip)
+
+--------------------------------------------------------------------------------
+[ INITIALIZING THE TOOLCHAIN ]
+Once install.sh completes, bring up the containerized OpenROAD flow:
+
+  ./setup.sh
+
+--------------------------------------------------------------------------------
+[ RUNNING TEST CIRCUITS FROM LINUX HOST ]
+Execute physical design flows with automated container orchestration:
+
+  # 1. Combinational Adder (Demonstrates Combinational CTS Bypass):
+  python3 openroad_bridge.py --project FullAdder --run --harvest
+
+  # 2. Sequential Hardware Accelerator:
+  python3 openroad_bridge.py --project GCD_Hardware_Accelerator --run --harvest
+
+  # 3. 32-Bit Microprocessor Core (Demonstrates Adaptive Floorplanning):
+  python3 openroad_bridge.py --project RISCV32I_Core --run --harvest
+
+--------------------------------------------------------------------------------
+[ GENERATED OUTPUTS ]
+After flow completion, check the following host directories:
+  - Tapeout-ready GDSII:  results/gds/<project>.gds
+  - Routed DEF:           results/gds/<project>.def
+  - Signoff JSON Report:  results/reports/<project>/6_report.json
+  - Timing & Slack:       results/reports/<project>/6_finish.rpt
+  - 3000px Micrographs:   results/reports/<project>/*.webp
+
+--------------------------------------------------------------------------------
+[ DOCUMENTATION ]
+Comprehensive architecture and engineering signoff report:
+  - PDF: docs/Technical_Architecture_Report.pdf
+  - Markdown: docs/technical_architecture_report.md
+================================================================================
