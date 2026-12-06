@@ -26,6 +26,10 @@ from chatbot.chatbot_thread import (
     detect_topic_switch, get_stt_backend,
     VISION_MODEL_KEYWORDS,
 )
+from chatbot.sim_doctor import diagnose as _doctor_diagnose
+from chatbot.sim_doctor.explain import (
+    SYSTEM_PROMPT as _DOCTOR_PROMPT, build_prompt as _doctor_prompt,
+)
 from PyQt6.QtWidgets import (
     QWidget, QHBoxLayout, QTextBrowser, QVBoxLayout,
     QLineEdit, QPushButton, QLabel, QComboBox, QApplication,
@@ -364,12 +368,83 @@ def _parse_custom_url(url):
     return scheme, parts
 
 
+_DOCTOR_STYLE = {
+    "error": ("#fdecea", "#c62828", "&#10060;"),      # red cross
+    "warning": ("#fff8e1", "#8a6100", "&#9888;"),     # warning sign
+    "info": ("#eef4ff", "#2d6cdf", "&#8505;"),        # info
+}
+
+
+def _doctor_bubble(report, timestamp):
+    """Render a Simulation Doctor report as one assistant-side card."""
+    if not report.findings:
+        notes = "".join(
+            f"<br>{_escape_text_preserve_breaks(n)}" for n in report.notes)
+        body = ("<b>&#129658; Simulation Doctor</b> &mdash; "
+                f"no problems found.{notes}")
+        rows = ""
+    else:
+        body = (f"<b>&#129658; Simulation Doctor</b> &mdash; "
+                f"{_escape_text_preserve_breaks(report.summary())}")
+        rows = ""
+        for f in report.findings:
+            bg, fg, icon = _DOCTOR_STYLE.get(f.severity,
+                                             _DOCTOR_STYLE["info"])
+            title = _escape_text_preserve_breaks(f.title)
+            detail = _escape_text_preserve_breaks(f.detail)
+            suggestion = _escape_text_preserve_breaks(f.suggestion)
+            rows += (
+                f'<tr><td style="background-color:{bg};'
+                f'border-left:4px solid {fg};'
+                f'padding:6px 10px;font-size:12px;color:#2b2b2b;">'
+                f'<span style="color:{fg};"><b>{icon} {title}</b></span> '
+                f'<span style="color:#999;font-size:10px;">{f.code}</span>'
+                f'<br>{detail}<br>'
+                f'<i>What to do:</i> {suggestion}'
+                '</td></tr><tr><td style="padding:2px;"></td></tr>'
+            )
+    return (
+        '<table width="100%" cellpadding="0" cellspacing="0">'
+        '<tr><td style="background-color:#e8f6f3;border-radius:10px;'
+        'padding:8px 14px;'
+        f'font-size:12px;color:#00594f;">{body}</td></tr>'
+        '<tr><td style="padding:2px;"></td></tr>'
+        f'{rows}'
+        f'<tr><td style="color:#999;font-size:10px;padding:1px 2px 6px 2px;">'
+        f'Simulation Doctor &nbsp;&middot;&nbsp; {timestamp}</td></tr></table>'
+    )
+
+
+class SimDoctorWorker(QThread):
+    """Runs the Simulation Doctor's checks off the GUI thread: a long
+    transient run can leave a rawfile of tens of megabytes."""
+    report_signal = pyqtSignal(object)
+
+    def __init__(self, target, console_text=None, post_run=True):
+        super().__init__()
+        self.target = target
+        self.console_text = console_text
+        self.post_run = post_run
+
+    def run(self):
+        """Run the checks and emit the report, or None on failure."""
+        try:
+            report = _doctor_diagnose(self.target,
+                                      console_text=self.console_text,
+                                      post_run=self.post_run)
+        except Exception as e:      # a checker bug must never disturb eSim
+            print(f"[Simulation Doctor] check failed: {e}")
+            report = None
+        self.report_signal.emit(report)
+
+
 def _session_kind_badge(kind: str) -> str:
     colors = {
         "text": ("#eef4ff", "#2d6cdf"),
         "image": ("#eefaf0", "#1f8b4c"),
         "netlist": ("#fff4e8", "#b86a00"),
         "simulation_error": ("#fff0f0", "#c62828"),
+        "simulation_health": ("#e8f6f3", "#00796b"),
     }
     bg, fg = colors.get(kind, ("#f0f0f0", "#666"))
     label = {
@@ -377,6 +452,7 @@ def _session_kind_badge(kind: str) -> str:
         "image": "Image",
         "netlist": "Netlist",
         "simulation_error": "Sim Error",
+        "simulation_health": "Sim Health",
     }.get(kind, kind.title())
     return (
         f'<span style="background:{bg};color:{fg};'
@@ -2944,6 +3020,96 @@ class ChatbotGUI(QWidget):
         self._refresh_sidebar_if_open()
 
     # ── Debug helpers ────────────────────────────────────────────────
+
+    # ── Simulation Doctor ──────────────────────────────────────────
+    def review_simulation(self, project_dir, on_problems=None,
+                          quiet_when_healthy=True):
+        """Check a run that ngspice reported as successful.
+
+        Reads the console NgspiceWidget kept as ngspice_console.log and the
+        plot_data.raw of the run. When the results look wrong, calls
+        on_problems (to bring the panel forward), shows the findings in a
+        new chat session and asks the model to explain them.
+        """
+        log = os.path.join(project_dir, "ngspice_console.log")
+        console = None
+        try:
+            if os.path.isfile(log):
+                with open(log, encoding="utf-8", errors="replace") as f:
+                    console = f.read()
+        except OSError as e:
+            print(f"[Simulation Doctor] could not read {log}: {e}")
+        self._run_doctor(SimDoctorWorker(project_dir, console), on_problems,
+                         quiet_when_healthy)
+
+    def check_netlist_health(self, netlist_path):
+        """Netlist-only checks, before simulating (Project Explorer menu)."""
+        self._run_doctor(SimDoctorWorker(netlist_path, post_run=False),
+                         None, False)
+
+    def _run_doctor(self, worker, on_problems, quiet_when_healthy):
+        # Only the newest check may report: an older one finishing late
+        # (e.g. on a big rawfile) must not overwrite a newer result.
+        self._doctor_seq = getattr(self, "_doctor_seq", 0) + 1
+        seq = self._doctor_seq
+        if not hasattr(self, "_doctor_workers"):
+            self._doctor_workers = set()
+        worker.report_signal.connect(
+            lambda report: self._on_doctor_report(seq, report, on_problems,
+                                                  quiet_when_healthy))
+        worker.finished.connect(lambda: self._doctor_workers.discard(worker))
+        worker.finished.connect(worker.deleteLater)
+        self._doctor_workers.add(worker)
+        worker.start()
+
+    def _on_doctor_report(self, seq, report, on_problems, quiet_when_healthy):
+        if seq != self._doctor_seq:
+            return
+        try:
+            self._show_doctor_report(report, on_problems, quiet_when_healthy)
+        except Exception as e:      # never let the Doctor take eSim down
+            print(f"[Simulation Doctor] could not show the report: {e}")
+
+    def _show_doctor_report(self, report, on_problems, quiet_when_healthy):
+        if report is None or (report.healthy and quiet_when_healthy):
+            return
+        if self._is_generating:
+            # A reply is streaming: its typing/stream anchor rewrites the end
+            # of the chat, which would erase the card. Show it afterwards.
+            self._pending_doctor = (report, on_problems, quiet_when_healthy)
+            QTimer.singleShot(500, self._flush_pending_doctor)
+            return
+        if on_problems is not None:
+            on_problems()
+        if not report.healthy:
+            # Its own session: _new_chat saves the user's conversation first,
+            # so the Doctor never overwrites a chat on disk.
+            self._new_chat()
+        self.chat_display.append(_doctor_bubble(report, _get_time()))
+        self._scroll_to_bottom()
+        if report.healthy:
+            return
+        self._current_session_kind = "simulation_health"
+        self.chat_history = [
+            f"User: {_DOCTOR_PROMPT}\n\n{_doctor_prompt(report)}"]
+        self._retry_history = list(self.chat_history)
+        self._last_user_text = "Explain the Simulation Doctor findings"
+        self._switch_to_text_model()
+        self._start_thinking()
+        self._launch_text_worker(self.chat_history)
+
+    def _flush_pending_doctor(self):
+        pending = getattr(self, "_pending_doctor", None)
+        if pending is None:
+            return
+        if self._is_generating:
+            QTimer.singleShot(500, self._flush_pending_doctor)
+            return
+        self._pending_doctor = None
+        try:
+            self._show_doctor_report(*pending)
+        except Exception as e:
+            print(f"[Simulation Doctor] could not show the report: {e}")
 
     def debug_ollama(self):
         self._current_session_kind = "simulation_error"

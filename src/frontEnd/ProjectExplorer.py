@@ -534,6 +534,22 @@ class ProjectExplorer(QtWidgets.QWidget):
             return
         action.triggered.connect(
             lambda: self._analyze_netlist_in_chatbot(netlist))
+        health = menu.addAction(self.tr("Check Simulation Health"))
+        health.triggered.connect(
+            lambda: self._check_health_in_chatbot(
+                path if level == 0 else netlist, level == 0))
+
+    def _check_health_in_chatbot(self, target, is_project):
+        """Run the Simulation Doctor on a project (netlist and last results)
+        or on a single netlist, and show its report in the AI assistant."""
+        main_window = self.window()
+        main_window.chatbot_dock.show()
+        main_window.chatbot_dock.raise_()
+        if is_project:
+            main_window.chatbot_window.review_simulation(
+                target, quiet_when_healthy=False)
+        else:
+            main_window.chatbot_window.check_netlist_health(target)
 
     def _analyze_netlist_in_chatbot(self, netlist_path):
         """Send a netlist to the AI assistant and bring its panel forward."""

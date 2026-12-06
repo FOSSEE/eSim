@@ -1319,9 +1319,28 @@ class Application(QtWidgets.QMainWindow):
                 print("Exception Message:", str(e), traceback.format_exc())
                 self.obj_appconfig.print_error('Exception Message : '
                                                + str(e))
+            self._check_simulation_health()
         else:
             self._set_sim_status("failed")
             self._explain_simulation_error()
+
+    def _check_simulation_health(self):
+        """Have the Simulation Doctor look at a run that ngspice reported as
+        successful. It works in the background and only opens the AI
+        assistant when the results look wrong (flat or clipped outputs,
+        NaN values, warnings ngspice recovered from, ...)."""
+        project = self.obj_appconfig.current_project["ProjectName"]
+        if self.chatbot_dock is None or project is None:
+            return
+        # A chat widget without the Doctor (older build, test stand-in): skip.
+        review = getattr(self.chatbot_window, "review_simulation", None)
+        if review is None:
+            return
+        review(project, on_problems=self._show_chatbot)
+
+    def _show_chatbot(self):
+        self.chatbot_dock.show()
+        self.chatbot_dock.raise_()
 
     def _explain_simulation_error(self):
         """Hand a failed run's ngspice log to the AI assistant, if installed.
