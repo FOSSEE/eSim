@@ -100,6 +100,7 @@ windows/*.sh text eol=lf
 #   /bin/bash^M: bad interpreter: No such file or directory
 # Pin them to LF in the working tree so that can never happen.
 Ubuntu/*.sh text eol=lf
+openroad/*.sh text eol=lf
 
 # Same again, for the same reason: install-nghdl.sh feeds these to `patch`
 # against an LF source tree. A CRLF checkout on a contributor's Windows box,
