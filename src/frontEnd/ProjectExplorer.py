@@ -84,6 +84,14 @@ class _ProjectTree(QtWidgets.QTreeWidget):
                 persistent = QtCore.QPersistentModelIndex(index)
                 QtCore.QTimer.singleShot(
                     0, lambda: self._deferredToggle(persistent))
+        # A right-click on empty space must not leave the previous project
+        # selected: the context menu is built from the selection, so it would
+        # open that project's menu and Remove/Rename would act on a project
+        # the user never clicked (issue #509). Clear it, as file managers do.
+        if (event.button() == QtCore.Qt.MouseButton.RightButton
+                and not index.isValid()):
+            self.clearSelection()
+            self.setCurrentIndex(QtCore.QModelIndex())
         super().mousePressEvent(event)
 
     def mouseReleaseEvent(self, event):
