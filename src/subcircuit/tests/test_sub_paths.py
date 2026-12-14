@@ -49,6 +49,54 @@ def test_folder_name_match_wins_among_several_anchors(tmp_path):
     assert subPaths.resolve_subcircuit(str(d)) == ('2bitmul', 'folder-match')
 
 
+def test_folder_name_match_ignores_letter_case(tmp_path):
+    """Shipped e.g. as folder 74ls169 holding 74LS169.sub. On Linux, where
+    the <folder>.cir check cannot see 74LS169.cir, this used to come out
+    ambiguous. (No .cir here, so the result is the same on every OS.)"""
+    d = tmp_path / '74ls169'
+    d.mkdir()
+    _touch(d, '3_and.sub', '4_OR.sub', '74LS169.sub')
+    assert subPaths.resolve_subcircuit(str(d)) == ('74LS169', 'folder-match')
+
+
+def test_case_folded_stem_is_spelled_as_on_disk(tmp_path):
+    """Paths built from the stem must exist even where case matters."""
+    d = tmp_path / 'SN54155'
+    d.mkdir()
+    _touch(d, '3_and.sub', 'sn54155.sub')
+    stem, _ = subPaths.resolve_subcircuit(str(d))
+    assert stem == 'sn54155'
+    assert os.path.isfile(subPaths.model_path(str(d), stem))
+
+
+def test_folder_netlist_still_wins_over_a_case_variant_sub(tmp_path):
+    """The case-insensitive step comes last, so a folder whose own netlist
+    exists keeps resolving exactly as before, on every platform."""
+    d = tmp_path / 'Logic_Gates'
+    d.mkdir()
+    _touch(d, 'and2.sub', 'logic_gates.sub', 'Logic_Gates.cir')
+    assert subPaths.resolve_subcircuit(str(d)) == ('Logic_Gates', 'netlist')
+
+
+def test_exact_folder_match_beats_a_case_variant(tmp_path):
+    d = tmp_path / 'Mux'
+    d.mkdir()
+    _touch(d, 'Mux.sub', 'mux.sub')
+    if len(os.listdir(str(d))) < 2:
+        pytest.skip('file system ignores case')
+    assert subPaths.resolve_subcircuit(str(d)) == ('Mux', 'folder-match')
+
+
+def test_two_case_variants_of_the_folder_name_stay_ambiguous(tmp_path):
+    """Guessing between MUX.sub and mux.sub for folder Mux is not honest."""
+    d = tmp_path / 'Mux'
+    d.mkdir()
+    _touch(d, 'MUX.sub', 'mux.sub')
+    if len(os.listdir(str(d))) < 2:
+        pytest.skip('file system ignores case')
+    assert subPaths.resolve_subcircuit(str(d)) == (None, 'ambiguous')
+
+
 def test_netlist_breaks_the_tie_when_no_anchor_matches(tmp_path):
     """The 25-folder regression: several nested models, none named after the
     folder, but the folder's own netlist is right there."""

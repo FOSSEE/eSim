@@ -109,6 +109,9 @@ def resolve_subcircuit(folder, preferred=None):
             'preferred'    => ``preferred`` was given and is real; used as-is
             'anchor'       => exactly one ``.sub``; its stem is the identity
             'folder-match' => several ``.sub``, one named after the folder
+                              (or, when ``<folder>.cir`` does not exist
+                              either, the only one whose name matches the
+                              folder's with letter case ignored)
             'netlist'      => several ``.sub``, none matching the folder, but
                               ``<folder>.cir`` exists -- the identity the
                               folder-name era used, kept so those subcircuits
@@ -144,6 +147,14 @@ def resolve_subcircuit(folder, preferred=None):
         # rebuild it happily. 25 shipped subcircuits depend on this.
         if os.path.isfile(os.path.join(folder, own + '.cir')):
             return own, 'netlist'
+        # Last, the folder-name match with letter case ignored: shipped
+        # folders such as 74ls169 hold 74LS169.sub and 74LS169.cir. Windows
+        # and macOS file systems ignore case, so the netlist check above
+        # already finds those there; Linux's do not. Return the stem as it is
+        # spelled on disk so every path built from it exists.
+        folded = [a for a in anchors if a.casefold() == own.casefold()]
+        if len(folded) == 1:
+            return folded[0], 'folder-match'
         return None, 'ambiguous'
 
     return own, 'fallback'
