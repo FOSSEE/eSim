@@ -13,6 +13,8 @@ These pin the Verilog fixes and guard the shared blast radius:
 ``_classify``/``_mute`` are pure; the lexer/styling tests need a QApplication
 (the ``qapp`` fixture) because they instantiate Qt objects.
 """
+import os
+
 from PyQt6.QtGui import QColor
 
 from codeEditor import lexers, theme
@@ -100,7 +102,10 @@ def test_cir_out_double_extension_is_spice():
 
 
 def test_analysis_file_is_spice():
-    assert lexers.language_for(r"C:\proj\analysis") == "SPICE"
+    # A full path in this platform's own separator: on Linux and macOS a
+    # backslash is part of the file name, not a separator.
+    path = os.path.join("proj", "analysis")
+    assert lexers.language_for(path) == "SPICE"
     assert lexers.language_for("analysis") == "SPICE"
     assert not lexers.is_generated("analysis")          # hand-tunable
 
