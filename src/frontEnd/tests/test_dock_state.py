@@ -139,10 +139,20 @@ def test_repeated_arming_does_not_stack_connections(qapp):
         qapp.processEvents()
 
         tab_bar = _dock_tab_bars(da)[0]
-        before = tab_bar.receivers(tab_bar.tabCloseRequested)
         for _ in range(5):
             da.enable_tab_close_buttons()
-        assert tab_bar.receivers(tab_bar.tabCloseRequested) == before
+
+        # Count how often the close handler runs for ONE click. This checks
+        # the connection count by its effect: PyQt6 refuses the protected
+        # QObject.receivers() on objects Qt itself created, like this tab bar.
+        handler_calls = []
+        handle_tab_close = da.handle_tab_close
+
+        def counting_handle_tab_close(*args):
+            handler_calls.append(args)
+            return handle_tab_close(*args)
+
+        da.handle_tab_close = counting_handle_tab_close
 
         index = next(i for i in range(tab_bar.count())
                      if tab_bar.tabText(i).replace('&', '').strip()
@@ -150,6 +160,7 @@ def test_repeated_arming_does_not_stack_connections(qapp):
         tab_bar.tabCloseRequested.emit(index)
         qapp.processEvents()
 
+        assert len(handler_calls) == 1
         assert first.close_events == 1
         assert second.close_events == 0
     finally:
