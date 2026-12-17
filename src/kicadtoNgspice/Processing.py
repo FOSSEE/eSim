@@ -169,7 +169,20 @@ class PrcocessNetlist:
                 index = schematicInfo.index(compline)
                 if len(words) <= 3:
                     continue
-                if words[3] == "pulse":
+                # Detect KiCad built-in sine sources before the DC check.
+                if re.search(r"\bsin\s*\(", compline, re.IGNORECASE):
+                    Title = "Add parameters for sine source " + compName
+                    vo = "  Enter offset value (Volts/Amps): "
+                    va = "  Enter amplitude (Volts/Amps): "
+                    freq = "  Enter frequency (Hz): "
+                    td = "  Enter delay time (seconds): "
+                    theta = "  Enter damping factor (1/seconds): "
+                    phase = "  Enter phase (degrees): "
+                    sourcelist.append(
+                        [index, compline, "sine",
+                         Title, vo, va, freq, td, theta, phase])
+
+                elif words[3] == "pulse":
                     Title = "Add parameters for pulse source " + compName
                     v1 = '  Enter initial value (Volts/Amps): '
                     v2 = '  Enter pulsed value (Volts/Amps): '

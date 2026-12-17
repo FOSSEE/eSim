@@ -144,6 +144,7 @@ class AutoSchematic:
         self.portInfo = portInformation.bit_list
         self.input_length = portInformation.input_len
         self.portName = portInformation.port_name
+        self.portDirection = portInformation.port_direction
 
     def createXML(self):
         '''
@@ -329,17 +330,21 @@ class AutoSchematic:
         input_port = input_port.split()
         output_port = self.template["output_port"]
         output_port = output_port.split()
+        bidirectional_port = self.template["bidirectional_port"].split()
         input_port[3] = snap(float(input_port[3]))
         output_port[3] = snap(float(output_port[3]))
+        bidirectional_port[3] = snap(float(bidirectional_port[3]))
         inputs = self.portInfo[0: self.input_length]
         outputs = self.portInfo[self.input_length:]
         inputName = []
         outputName = []
+        inputDirections = []
 
         for i in range(self.input_length):
             for j in range(int(inputs[i])):
                 inputName.append(
                     self.portName[i] + str(int(inputs[i]) - j - 1))
+                inputDirections.append(self.portDirection[i])
 
         for i in range(self.input_length, len(self.portName)):
             for j in range(int(outputs[i - self.input_length])):
@@ -355,19 +360,21 @@ class AutoSchematic:
         port_list = []
 
         # Set input & output port
-        input_port[4] = draw_pos_rec
+        input_y = float(draw_pos_rec)
         output_port[4] = draw_pos_rec
 
         j = 0
         for i in range(total):
-            if (i < inputs):
-                input_port[9] = f"\"{inputName[i]}\""
-                input_port[13] = f"\"{str(i + 1)}\""
-                input_port[4] = \
-                    snap(float(input_port[4]) - float(self.dist_port))
-                input_list = ' '.join(input_port)
-                port_list.append(input_list)
-                j = j + 1
+            if i < inputs:
+                pin = (bidirectional_port.copy()
+                       if inputDirections[i] == "inout"
+                       else input_port.copy())
+                input_y = float(snap(input_y - float(self.dist_port)))
+                pin[4] = snap(input_y)
+                pin[9] = chr(34) + inputName[i] + chr(34)
+                pin[13] = chr(34) + str(i + 1) + chr(34)
+                port_list.append(" ".join(pin))
+                j += 1
 
             else:
                 output_port[9] = f"\"{outputName[i - inputs]}\""
@@ -392,6 +399,7 @@ class PortInfo:
         self.modelname = model.modelname
         self.bit_list = []
         self.port_name = []
+        self.port_direction = []
         self.input_len = 0
         self.modelpath = modelpath
 
@@ -429,7 +437,9 @@ class PortInfo:
         for in_list in input_list:
             self.bit_list.append(in_list[2])
             self.port_name.append(in_list[0])
+            self.port_direction.append(in_list[1].lower())
         self.input_len = len(self.bit_list)
         for out_list in output_list:
             self.bit_list.append(out_list[2])
             self.port_name.append(out_list[0])
+            self.port_direction.append(out_list[1].lower())

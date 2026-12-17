@@ -37,6 +37,40 @@ def fake_env(tmp_path, monkeypatch):
         monkeypatch.delenv(var, raising=False)
     importlib.reload(CosimConfig)
     importlib.reload(ToolchainCheck)
+
+    # The fixtures below model a Linux installation, even on Windows.
+    monkeypatch.setattr(CosimConfig, "_WIN", False)
+    monkeypatch.setattr(CosimConfig, "_EXE", "")
+    monkeypatch.setattr(ToolchainCheck, "_win", lambda: False)
+
+    # Resolve extensionless fake Linux tools from the isolated PATH.
+    def posix_which(name):
+        for directory in os.environ.get("PATH", "").split(os.pathsep):
+            candidate = os.path.join(directory, name)
+            if os.path.isfile(candidate):
+                return candidate
+        return None
+
+    monkeypatch.setattr(CosimConfig.shutil, "which", posix_which)
+
+    # Read fake tool version text without executing POSIX shell scripts.
+    def fake_run_version(cmd, timeout=10, match=None, env=None):
+        try:
+            with open(cmd[0], encoding="utf-8") as fh:
+                lines = [line.strip() for line in fh if line.strip()]
+        except (OSError, IndexError):
+            return ""
+
+        for line in lines:
+            if line.startswith("echo "):
+                version = line[5:].strip().strip(chr(39) + chr(34))
+                if not match or match.lower() in version.lower():
+                    return version
+
+        return ""
+
+    monkeypatch.setattr(ToolchainCheck, "_run_version", fake_run_version)
+
     return tmp_path
 
 

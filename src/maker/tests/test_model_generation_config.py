@@ -249,3 +249,124 @@ def test_ifspec_description_names_the_verilog_toolchain(qapp, tmp_path,
 
     assert "ghdl" not in ifs.lower()
     assert "Model generated from Verilog code counter.v" in ifs
+
+
+def _make_fallback_model(qapp, tmp_path, monkeypatch, filename, verilog):
+    """Create a ModelGeneration instance that exercises the regex fallback."""
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
+    importlib.reload(CosimConfig)
+
+    source = tmp_path / filename
+    source.write_text(verilog)
+    terminal = QtWidgets.QTextEdit()
+    model = ModelGeneration.ModelGeneration(str(source), terminal)
+    model.modelpath = str(tmp_path) + os.sep
+    monkeypatch.setattr(ModelGeneration, "vlog", None)
+    return model
+
+
+def test_fallback_verilog_parse_shared_ansi_bus_widths(
+        qapp, tmp_path, monkeypatch):
+    model = _make_fallback_model(
+        qapp, tmp_path, monkeypatch, "counter.v",
+        "module counter(input [3:0] a, b, "
+        "output [7:0] x, y); endmodule\n")
+
+    assert model.verilogParse(make_symbol=False) == "No Error"
+    rows = [
+        line.split()
+        for line in (tmp_path / "connection_info.txt").read_text().splitlines()
+    ]
+    assert rows == [
+        ["a", "input", "4"],
+        ["b", "input", "4"],
+        ["x", "output", "8"],
+        ["y", "output", "8"],
+    ]
+
+
+def test_fallback_verilog_parse_non_ansi_ports(
+        qapp, tmp_path, monkeypatch):
+    model = _make_fallback_model(
+        qapp, tmp_path, monkeypatch, "counter.v",
+        "module counter(clk, rst, count); "
+        "input clk, rst; output [7:0] count; endmodule\n")
+
+    assert model.verilogParse(make_symbol=False) == "No Error"
+    rows = [
+        line.split()
+        for line in (tmp_path / "connection_info.txt").read_text().splitlines()
+    ]
+    assert rows == [
+        ["clk", "input", "1"],
+        ["rst", "input", "1"],
+        ["count", "output", "8"],
+    ]
+
+
+def test_fallback_verilog_parse_ascending_numeric_range(
+        qapp, tmp_path, monkeypatch):
+    model = _make_fallback_model(
+        qapp, tmp_path, monkeypatch, "counter.v",
+        "module counter(input [0:7] data); endmodule\n")
+
+    assert model.verilogParse(make_symbol=False) == "No Error"
+    assert "data" in (tmp_path / "connection_info.txt").read_text()
+    assert (tmp_path / "connection_info.txt").read_text().split()[-1] == "8"
+
+
+def test_fallback_verilog_parse_rejects_symbolic_width_without_file(
+        qapp, tmp_path, monkeypatch):
+    model = _make_fallback_model(
+        qapp, tmp_path, monkeypatch, "counter.v",
+        "module counter #(parameter WIDTH=8) "
+        "(input [WIDTH-1:0] data, output ready); endmodule\n")
+    monkeypatch.setattr(
+        ModelGeneration.Dialogs, "critical", lambda *a, **k: None)
+
+    assert model.verilogParse(make_symbol=False) == "Error"
+    assert not (tmp_path / "connection_info.txt").exists()
+
+
+def test_fallback_verilog_parse_matches_module_name_case_insensitively(
+        qapp, tmp_path, monkeypatch):
+    model = _make_fallback_model(
+        qapp, tmp_path, monkeypatch, "Counter.v",
+        "module COUNTER(input clk, output ready); endmodule\n")
+
+    assert model.verilogParse(make_symbol=False) == "No Error"
+    contents = (tmp_path / "connection_info.txt").read_text()
+    assert "clk" in contents
+    assert "ready" in contents
+
+
+def test_verilog_parse_uses_hdlparse_when_available(
+        qapp, tmp_path, monkeypatch):
+    model = _make_fallback_model(
+        qapp, tmp_path, monkeypatch, "counter.v",
+        "module counter(input [3:0] data); endmodule")
+
+    class FakePort:
+        name = "data"
+        mode = "input"
+        data_type = "[3:0]"
+
+    class FakeModule:
+        name = "counter"
+        ports = [FakePort()]
+        generics = []
+
+    class FakeExtractor:
+        def extract_objects_from_source(self, source):
+            assert "module counter" in source
+            return [FakeModule()]
+
+    class FakeVlog:
+        VerilogExtractor = FakeExtractor
+
+    monkeypatch.setattr(ModelGeneration, "vlog", FakeVlog)
+
+    assert model.verilogParse(make_symbol=False) == "No Error"
+    contents = (tmp_path / "connection_info.txt").read_text()
+    assert contents.split() == ["data", "input", "4"]

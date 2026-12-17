@@ -31,8 +31,25 @@ import xml.etree.ElementTree as ET
 
 
 def _kicad_cli():
-    """Locate kicad-cli (KiCad >= 7). ESIM_KICAD_CLI overrides PATH lookup."""
-    return os.environ.get('ESIM_KICAD_CLI') or shutil.which('kicad-cli')
+    """Locate kicad-cli (KiCad >= 7)."""
+    configured = os.environ.get('ESIM_KICAD_CLI')
+    if configured and os.path.isfile(configured):
+        return configured
+
+    found = shutil.which('kicad-cli')
+    if found:
+        return found
+
+    if os.name == 'nt':
+        candidates = [
+            os.path.join(os.environ.get('ProgramFiles', r'C:\Program Files'), 'KiCad', version, 'bin', 'kicad-cli.exe')
+            for version in ('10.0', '9.0', '8.0', '7.0')
+        ]
+        for candidate in candidates:
+            if os.path.isfile(candidate):
+                return candidate
+
+    return None
 
 
 def _no_window_kwargs():
@@ -171,6 +188,39 @@ def _apply_node_sequence(nodes, seq_field):
     return [nodes[i] for i in order]
 
 
+def _kicad_builtin_source(value, fields):
+    """Convert a KiCad built-in voltage/current source to SPICE syntax."""
+    device = fields.get('sim.device', '').strip().upper()
+    source_type = fields.get('sim.type', '').strip().upper()
+    params = fields.get('sim.params', '').strip()
+
+    if device not in ('V', 'I') or not source_type or not params:
+        return None
+
+    values = {}
+    for item in params.split():
+        if '=' in item:
+            key, val = item.split('=', 1)
+            values[key.strip().lower()] = val.strip()
+
+    if source_type == 'SIN' and device == 'V':
+        dc = values.get('dc', '0')
+        ampl = values.get('ampl', '0')
+        freq = values.get('f', '0')
+        phase = values.get('phase', '0')
+        delay = values.get('td', '0')
+        damping = values.get('theta', '0')
+        ac = values.get('ac')
+
+        result = (
+            f'DC {dc} SIN( {dc} {ampl} {freq} '
+            f'{delay} {damping} {phase} )'
+        )
+        if ac is not None:
+            result += f' AC {ac}'
+        return result
+
+    return None
 def xml_to_spice_lines(xml_path, title="KiCad schematic", proj_dir=None):
     """Convert a KiCad `kicadxml` netlist into eSim flat-spice component lines."""
     root = ET.parse(xml_path).getroot()
@@ -260,6 +310,10 @@ def xml_to_spice_lines(xml_path, title="KiCad schematic", proj_dir=None):
             _sp = fd.get('sim.params', '').lower()
             if _sd == 'spice' and ('type="x"' in _sp or "type='x'" in _sp):
                 ref_out = 'x' + ref_out
+
+        source_model = _kicad_builtin_source(val, fd)
+        if source_model is not None:
+            val = source_model
         lines.append((ref_out + ' ' + nets + ' ' + val).strip())
     lines.append('.end')
     return lines

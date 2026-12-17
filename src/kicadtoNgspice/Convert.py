@@ -1,4 +1,5 @@
 import os
+import re
 import shutil
 from xml.etree import ElementTree as ET
 
@@ -86,25 +87,24 @@ class Convert:
                 try:
                     self.start = compline[2]
                     self.end = compline[3]
-                    vo_val = str(self.entry_var[self.start].text()) if len(
-                        str(self.entry_var[self.start].text())) > 0 else '0'
-                    va_val = str(
-                        self.entry_var[self.start + 1].text()
-                    ) if len(
-                        str(self.entry_var[self.start + 1].text())) \
-                        > 0 else '0'
-                    freq_val = str(self.entry_var[self.start + 2].text()) \
-                        if len(
-                        str(self.entry_var[self.start + 2].text())) > \
-                        0 else '0'
-                    td_val = str(self.entry_var[self.start + 3].text()) if len(
-                        str(self.entry_var[self.start + 3].text())) > \
-                        0 else '0'
-                    theta_val = str(self.entry_var[self.end].text()) if len(
-                        str(self.entry_var[self.end].text())) > 0 else '0'
-                    self.addline = self.addline.partition(
-                        '(')[0] + "(" + vo_val + " " + va_val + " " + \
-                        freq_val + " " + td_val + " " + theta_val + ")"
+                    has_phase = bool(re.search(
+                        r"\bSIN\s*\(", self.addline, re.IGNORECASE
+                    ))
+                    parameter_count = 6 if has_phase else 5
+
+                    values = []
+                    for offset in range(parameter_count):
+                        value = str(
+                            self.entry_var[self.start + offset].text()
+                        )
+                        values.append(value if value else "0")
+                    source_prefix, _, source_rest = self.addline.partition("(")
+                    source_suffix = source_rest.partition(")")[2]
+                    self.addline = (
+                     source_prefix + "(" + " ".join(values) + ")"
+                    + source_suffix
+                    )
+
                     self.sourcelistvalue.append([self.index, self.addline])
                 except Exception as exc:
                     self._record_error(self.addline, exc)

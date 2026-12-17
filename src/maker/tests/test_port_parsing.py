@@ -80,6 +80,8 @@ def test_createkicad_portinfo(tmp_path):
     assert port.bit_list == ["1", "1", "1", "4", "2", "3", "1", "8"]
     assert port.port_name == ["clk", "output_valid", "dout", "data_reg",
                               "input_load", "sout", "win", "q"]
+    assert port.port_direction == ["input", "input", "input", "inout",
+                                  "output", "output", "output", "output"]
 
 
 def test_model_generation_blank_first_line_no_crash(tmp_path):
@@ -138,3 +140,44 @@ def test_nghdl_createkicadlibrary_parity():
                                            "createKicadLibrary.py"))
     assert "parts[1].lower()" in src
     assert "findall" not in src
+
+
+def test_createkicad_symbol_uses_bidirectional_pins_for_inout_bus(
+        monkeypatch):
+    """Generated KiCad symbols must preserve input, inout and output pins."""
+    import copy
+
+    app = createkicad.Appconfig.Appconfig()
+    model = createkicad.AutoSchematic()
+    model.modelname = "direction_test"
+    model.template = copy.deepcopy(app.kicad_sym_template)
+
+    # One scalar input, a two-bit inout bus, and one scalar output.
+    model.portInfo = ["1", "2", "1"]
+    model.input_length = 2
+    model.portName = ["clk", "data_reg", "ready"]
+    model.portDirection = ["input", "inout", "output"]
+
+    generated = []
+    monkeypatch.setattr(
+        model, "_commit_block", lambda block: generated.append(block)
+    )
+
+    model.createSym()
+
+    assert len(generated) == 1
+    symbol = generated[0]
+
+    assert '(name "clk0"' in symbol
+    assert '(name "data_reg1"' in symbol
+    assert '(name "data_reg0"' in symbol
+    assert '(name "ready0"' in symbol
+
+    # Verify the electrical pin types, not just the displayed names.
+    assert symbol.count("(pin input line") == 1
+    assert symbol.count("(pin bidirectional line") == 2
+    assert symbol.count("(pin output line") == 1
+
+    # Pin numbering must be continuous.
+    for number in ("1", "2", "3", "4"):
+        assert f'(number "{number}"' in symbol

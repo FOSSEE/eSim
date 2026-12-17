@@ -56,6 +56,9 @@ class Appconfig:
         "input_port":   "(pin input line(at -5.15 0.54 0 )(length 5.08 )" +
                         "(name \"in\" (effects(font(size 1.27 1.27))))" +
                         "(number \"1\" (effects (font (size 1.27 1.27)))))",
+        "bidirectional_port": "(pin bidirectional line(at -5.15 0.54 0 )(length 5.08 )" +
+                              "(name \"inout\" (effects(font(size 1.27 1.27))))" +
+                              "(number \"1\" (effects (font (size 1.27 1.27)))))",
         "output_port":  "(pin output line(at 30.52 0.54 180 )(length 5.08 )" +
                         "(name \"out\" (effects(font(size 1.27 1.27))))" +
                         "(number \"2\" (effects (font (size 1.27 1.27)))))",
