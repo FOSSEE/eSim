@@ -1,0 +1,9970 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "a3e80a57-fd7a-4da4-aa50-850792c607b2")
+	(paper "A3")
+	(lib_symbols
+		(symbol "eSim_Devices:Q2N2222"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Q"
+				(at -2.54 1.27 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify right)
+				)
+			)
+			(property "Value" "Q2N2222"
+				(at -1.27 3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify right)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 2.54 0)
+				(effects
+					(font
+						(size 0.7366 0.7366)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Q2N2222_0_1"
+				(polyline
+					(pts
+						(xy 0.635 1.905) (xy 0.635 -1.905) (xy 0.635 -1.905)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 0.635) (xy 2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 -0.635) (xy 2.54 -2.54) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.27 0)
+					(radius 2.8194)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.778) (xy 1.778 -1.27) (xy 2.286 -2.286) (xy 1.27 -1.778) (xy 1.27 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "Q2N2222_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 5.715)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "E"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "eSim_Devices:capacitor"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "capacitor"
+				(at 0.635 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(effects
+					(font
+						(size 0.762 0.762)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "capacitor_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "capacitor_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name "~"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name "~"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "eSim_Devices:eSim_Diode"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "eSim_Diode"
+				(at 0 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *SingleDiode *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "eSim_Diode_0_0"
+				(text "A"
+					(at -2.54 1.27 0)
+					(effects
+						(font
+							(size 1.524 1.524)
+						)
+					)
+				)
+				(text "K"
+					(at 2.54 1.27 0)
+					(effects
+						(font
+							(size 1.524 1.524)
+						)
+					)
+				)
+			)
+			(symbol "eSim_Diode_0_1"
+				(polyline
+					(pts
+						(xy -1.27 1.27) (xy 1.27 0) (xy -1.27 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27) (xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "eSim_Diode_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "eSim_Devices:eSim_NPN"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Q"
+				(at -2.54 1.27 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify right)
+				)
+			)
+			(property "Value" "eSim_NPN"
+				(at -1.27 3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify right)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 2.54 0)
+				(effects
+					(font
+						(size 0.7366 0.7366)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "eSim_NPN_0_1"
+				(polyline
+					(pts
+						(xy 0.635 1.905) (xy 0.635 -1.905) (xy 0.635 -1.905)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 0.635) (xy 2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 -0.635) (xy 2.54 -2.54) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.27 0)
+					(radius 2.8194)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.778) (xy 1.778 -1.27) (xy 2.286 -2.286) (xy 1.27 -1.778) (xy 1.27 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "eSim_NPN_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 5.715)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "E"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "eSim_Devices:eSim_PNP"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Q"
+				(at -2.54 1.27 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify right)
+				)
+			)
+			(property "Value" "eSim_PNP"
+				(at -1.27 3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify right)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 2.54 0)
+				(effects
+					(font
+						(size 0.7366 0.7366)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "eSim_PNP_0_1"
+				(polyline
+					(pts
+						(xy 0.635 1.905) (xy 0.635 -1.905) (xy 0.635 -1.905)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 0.635) (xy 2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 -0.635) (xy 2.54 -2.54) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.27 0)
+					(radius 2.8194)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.286 -1.778) (xy 1.778 -2.286) (xy 1.27 -1.27) (xy 2.286 -1.778) (xy 2.286 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "eSim_PNP_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 5.715)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "E"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "eSim_Devices:resistor"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R"
+				(at 1.27 3.302 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "resistor"
+				(at 1.27 -1.27 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 1.27 -0.508 0)
+				(effects
+					(font
+						(size 0.762 0.762)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 1.27 1.27 90)
+				(effects
+					(font
+						(size 0.762 0.762)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "R_* Resistor_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "resistor_0_1"
+				(rectangle
+					(start 3.81 0.254)
+					(end -1.27 2.286)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "resistor_1_1"
+				(pin passive line
+					(at -2.54 1.27 0)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 1.27 180)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.524 1.524)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "eSim_Miscellaneous:PORT"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 1.27 2.54 0)
+				(effects
+					(font
+						(size 0.762 0.762)
+					)
+				)
+			)
+			(property "Value" "PORT"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 0.762 0.762)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PORT_0_1"
+				(rectangle
+					(start -2.54 1.27)
+					(end 2.54 -1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 3.81 0)
+					(mid 3.1355 0.5955)
+					(end 2.54 1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 2.54 -1.27)
+					(mid 3.1446 -0.6046)
+					(end 3.81 0)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PORT_1_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_2_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_3_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_4_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_5_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_6_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_7_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_8_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_9_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_10_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_11_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_12_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_13_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_14_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_15_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_16_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_17_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_18_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_19_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_20_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_21_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_22_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "22"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_23_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "23"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_24_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "24"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_25_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "25"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PORT_26_1"
+				(pin bidirectional line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+					(number "26"
+						(effects
+							(font
+								(size 0.762 0.762)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "eSim_Sources:dc"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "I"
+				(at -5.08 2.54 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Value" "dc"
+				(at -5.08 -1.27 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Footprint" "R1"
+				(at -7.62 0 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "1_pin"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "dc_0_1"
+				(polyline
+					(pts
+						(xy 0 2.54) (xy -1.27 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 1.27 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 0)
+					(radius 3.81)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.54) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "dc_1_1"
+				(pin passive line
+					(at 0 11.43 270)
+					(length 7.62)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -11.43 90)
+					(length 7.62)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(junction
+		(at 67.31 124.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "004da54f-1ba7-4b48-9607-dbfcb70bf59c")
+	)
+	(junction
+		(at 247.65 119.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0583f737-3160-4cd0-ba63-80db87174e40")
+	)
+	(junction
+		(at 50.8 107.95)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "078094a3-5290-4804-9d52-f7f524fae067")
+	)
+	(junction
+		(at 304.8 179.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "082fa426-4083-456c-94bb-a3d91125153f")
+	)
+	(junction
+		(at 228.6 130.81)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0aee614a-9159-4caa-abf9-8db068c63eb1")
+	)
+	(junction
+		(at 62.23 154.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0b5b8aef-344f-447c-99e0-ccf5372ce472")
+	)
+	(junction
+		(at 271.78 129.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1120adbe-ec4d-427f-83db-c39b6cc8b820")
+	)
+	(junction
+		(at 304.8 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1f015d9e-f9b7-473a-8ffe-b653871e256e")
+	)
+	(junction
+		(at 119.38 82.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2621c5d8-cad6-4c4f-a432-ecf63b6505b9")
+	)
+	(junction
+		(at 384.81 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2f805809-e534-4dcc-8384-9517ded5164e")
+	)
+	(junction
+		(at 62.23 173.99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2fb83b6a-c68f-466f-9d64-e0c007536ceb")
+	)
+	(junction
+		(at 323.85 105.41)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3756d740-2cff-492a-93fb-9d1a21c666dc")
+	)
+	(junction
+		(at 50.8 95.25)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "37833344-f053-4d38-a144-7cf433505438")
+	)
+	(junction
+		(at 147.32 105.41)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "397ba106-3e4c-45ea-a9e2-339000bf337f")
+	)
+	(junction
+		(at 351.79 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3c519c2e-e619-496f-9af8-87f6de9da500")
+	)
+	(junction
+		(at 43.18 82.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3d3c282a-bd18-41ad-a8be-86b548bc53be")
+	)
+	(junction
+		(at 86.36 135.89)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4af2fd30-a7f8-474e-b4f3-73bfcc61a502")
+	)
+	(junction
+		(at 304.8 140.97)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4bbe5f89-956c-4a3e-b1e0-bf54906588ba")
+	)
+	(junction
+		(at 228.6 138.43)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4da6beca-9afa-409a-b7fb-5d932e4fc691")
+	)
+	(junction
+		(at 100.33 173.99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5064526a-4924-48ec-8c28-87b3405d03f3")
+	)
+	(junction
+		(at 255.27 100.33)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "521b6ddf-1dc9-4f5e-a28c-842bf33146f0")
+	)
+	(junction
+		(at 290.83 140.97)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5697d6ff-c6ae-4942-b418-6307c63379dd")
+	)
+	(junction
+		(at 247.65 179.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5909bc2b-860b-4eef-b65c-ab062338778f")
+	)
+	(junction
+		(at 273.05 147.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5a9bea45-dc52-4a7b-be00-99c65998c087")
+	)
+	(junction
+		(at 349.25 118.11)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "604653f5-e6f5-4dcd-a0f2-8523332f1c79")
+	)
+	(junction
+		(at 316.23 140.97)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "683c81f4-e5c2-4659-9cca-80448a085231")
+	)
+	(junction
+		(at 255.27 179.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6851ae50-3413-428c-a3ff-d565be73a7e3")
+	)
+	(junction
+		(at 67.31 82.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "698a78bb-299d-44cf-a833-c99417aa62f2")
+	)
+	(junction
+		(at 119.38 173.99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "70f3e7bf-ae35-4985-b9f9-dedfe173f378")
+	)
+	(junction
+		(at 266.7 160.02)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "71cfc9b9-de1c-400f-995a-1b8490bd30bf")
+	)
+	(junction
+		(at 285.75 140.97)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "745a5e59-1c08-485d-a48e-623f31e0b7a9")
+	)
+	(junction
+		(at 147.32 82.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "79c1109e-1dfe-478b-a3ce-4c3c69a19676")
+	)
+	(junction
+		(at 351.79 110.49)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7dc33487-cd5c-4196-9e4d-1738c5be4f1a")
+	)
+	(junction
+		(at 228.6 152.4)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7eab1157-9f1a-468e-ad55-7b98c156a675")
+	)
+	(junction
+		(at 92.71 95.25)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "828d36a2-e925-4b9f-b434-ff8bc6175731")
+	)
+	(junction
+		(at 285.75 179.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "835030d5-8fe8-41d7-8311-bf752351a26d")
+	)
+	(junction
+		(at 144.78 129.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "85c49f33-bcfe-4a4c-97dc-f09898670237")
+	)
+	(junction
+		(at 68.58 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "86674aad-9d78-4312-9507-c80af430ccdf")
+	)
+	(junction
+		(at 264.16 100.33)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "87c45164-12e0-493a-8e9a-228ef3f49232")
+	)
+	(junction
+		(at 185.42 173.99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "923e5029-3e43-4e98-b63d-fdc2c58ee2ff")
+	)
+	(junction
+		(at 59.69 95.25)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9242ea3a-9ddc-4c0f-bac8-90bf60c8b856")
+	)
+	(junction
+		(at 259.08 179.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "93a74750-2876-4227-a9c4-b2684af1002c")
+	)
+	(junction
+		(at 323.85 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "94b031cc-a0aa-4a31-89d3-13b902c25811")
+	)
+	(junction
+		(at 24.13 133.35)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "95ef1c7a-0361-4bb2-b8df-1bdb28ebeae9")
+	)
+	(junction
+		(at 137.16 100.33)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a293a0b7-442e-4abb-b0cb-a62ddc637e2b")
+	)
+	(junction
+		(at 43.18 173.99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a4da9384-525e-4eb0-ad59-ec0572edc062")
+	)
+	(junction
+		(at 62.23 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a6374ce0-106d-40c6-9914-a666567db137")
+	)
+	(junction
+		(at 172.72 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "abd3f5df-e18e-44a9-a550-e8e7b197dcb9")
+	)
+	(junction
+		(at 266.7 179.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ac65f3ad-0905-4938-997c-1cb8e206a024")
+	)
+	(junction
+		(at 255.27 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ae54264a-ae60-4845-b016-72fdb0d1236e")
+	)
+	(junction
+		(at 144.78 173.99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b15f23a5-f9d9-429c-bcf1-ac53e6eca4bb")
+	)
+	(junction
+		(at 24.13 125.73)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b5ffee2c-73d1-427f-ba49-51a205691134")
+	)
+	(junction
+		(at 297.18 100.33)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bbef91ce-9fa4-4ed4-8006-093b04da6523")
+	)
+	(junction
+		(at 377.19 118.11)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c0ba16ed-0bf4-42bb-a975-ec699e9e0326")
+	)
+	(junction
+		(at 349.25 179.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c1063bad-c352-4fe5-8fb8-bdc7ce36be54")
+	)
+	(junction
+		(at 54.61 173.99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c4a5662c-c72c-4023-80e7-e61a0abdc592")
+	)
+	(junction
+		(at 24.13 147.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c56dd6ea-6f44-4e6b-9041-cf296192fed3")
+	)
+	(junction
+		(at 341.63 105.41)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cb7c60b9-db56-4b2f-b490-5c1857c6c0b5")
+	)
+	(junction
+		(at 349.25 134.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cdb21819-f1db-4ff8-b678-e2daefd45aea")
+	)
+	(junction
+		(at 81.28 173.99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d1978665-49c9-4295-b44b-e68308d187e4")
+	)
+	(junction
+		(at 50.8 173.99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d6dee476-d419-49e7-aed9-c913d466cad4")
+	)
+	(junction
+		(at 43.18 114.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dae92b5c-6d7e-45b5-a84f-e11fa56c534c")
+	)
+	(junction
+		(at 144.78 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e08eaf20-6f91-4617-b68b-d5fba2146f12")
+	)
+	(junction
+		(at 100.33 135.89)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e106e8ef-ba8b-463f-9be3-b830ec939dc5")
+	)
+	(junction
+		(at 119.38 100.33)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e1675332-9fe1-44a6-b47a-69bf2a54a975")
+	)
+	(junction
+		(at 271.78 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e18c13ce-5523-48f1-940b-82f71ee544b9")
+	)
+	(junction
+		(at 81.28 135.89)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ef19b451-631c-4d8b-9339-9f022c00a859")
+	)
+	(junction
+		(at 100.33 82.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ef32b90f-eb7b-4299-a52d-3a436568bbeb")
+	)
+	(junction
+		(at 111.76 135.89)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f15bf35e-b958-42fc-87f1-d56085d352ff")
+	)
+	(junction
+		(at 323.85 179.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f1e9b40d-4f08-4f36-86dd-48feb7e33256")
+	)
+	(junction
+		(at 247.65 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f670d0e6-50d0-42f7-af82-fa77fc43e3ef")
+	)
+	(junction
+		(at 266.7 147.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f728ca99-f16a-4748-80e8-0bcc304b9689")
+	)
+	(wire
+		(pts
+			(xy 323.85 105.41) (xy 341.63 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "017bc8d7-0e66-4d00-a4fe-20f8bc0b73a5")
+	)
+	(wire
+		(pts
+			(xy 228.6 87.63) (xy 228.6 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02621f64-c2e2-4622-836d-4ef4186ead92")
+	)
+	(wire
+		(pts
+			(xy 119.38 173.99) (xy 100.33 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "034c533b-af0f-475b-9301-a3df254ad673")
+	)
+	(wire
+		(pts
+			(xy 81.28 147.32) (xy 81.28 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05752be7-5188-4098-b296-bc3ab9d59647")
+	)
+	(wire
+		(pts
+			(xy 247.65 179.07) (xy 255.27 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06a3b91e-bd1b-4681-8e55-855e7dfff8f7")
+	)
+	(wire
+		(pts
+			(xy 119.38 140.97) (xy 119.38 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "07a1a3ce-c32d-4984-b00a-56a766b733d3")
+	)
+	(wire
+		(pts
+			(xy 59.69 95.25) (xy 92.71 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08da6608-5dbf-4647-a75d-d42892e91b53")
+	)
+	(wire
+		(pts
+			(xy 62.23 173.99) (xy 54.61 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09d5c4df-d6c6-4449-8e29-5258f36fa110")
+	)
+	(wire
+		(pts
+			(xy 228.6 119.38) (xy 228.6 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09ee9a13-6a39-4499-bb9f-1aea31e19e60")
+	)
+	(wire
+		(pts
+			(xy 67.31 100.33) (xy 67.31 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a0196b9-e57f-4b99-853a-633956f324be")
+	)
+	(wire
+		(pts
+			(xy 144.78 140.97) (xy 144.78 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c7190ae-ee34-4448-9f9a-904696b9ab24")
+	)
+	(wire
+		(pts
+			(xy 62.23 125.73) (xy 62.23 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0ca4ea8a-0da5-4df0-97a1-c37854aa207f")
+	)
+	(wire
+		(pts
+			(xy 285.75 142.24) (xy 285.75 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d194b89-1bc1-4015-a138-487d3e00918a")
+	)
+	(wire
+		(pts
+			(xy 68.58 142.24) (xy 68.58 184.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f04cf9d-290a-48b2-bfc1-68b691af14f6")
+	)
+	(wire
+		(pts
+			(xy 220.98 161.29) (xy 220.98 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1031e1df-6956-42da-bb21-696d81151518")
+	)
+	(wire
+		(pts
+			(xy 255.27 113.03) (xy 255.27 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11f6fc4a-95d3-4a86-a1c9-04e95051f710")
+	)
+	(wire
+		(pts
+			(xy 323.85 116.84) (xy 323.85 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "12b2270c-f1e5-47be-b64b-fb3637239257")
+	)
+	(wire
+		(pts
+			(xy 92.71 147.32) (xy 86.36 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15917f2f-b148-404a-9605-5f91338e33f7")
+	)
+	(wire
+		(pts
+			(xy 100.33 152.4) (xy 100.33 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "159bff52-4a49-444e-88ad-c92ca153f7fc")
+	)
+	(wire
+		(pts
+			(xy 100.33 82.55) (xy 119.38 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15dce6a6-9522-4269-b508-e7431408aad4")
+	)
+	(wire
+		(pts
+			(xy 271.78 129.54) (xy 285.75 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "188929f9-81e9-4dcf-ab6f-226a2a92a674")
+	)
+	(wire
+		(pts
+			(xy 16.51 147.32) (xy 24.13 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18ccd6b2-dc6d-4d47-ad02-b5c2279e479a")
+	)
+	(wire
+		(pts
+			(xy 172.72 105.41) (xy 172.72 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b4b0d93-0672-4741-9a81-44d5e055ce9c")
+	)
+	(wire
+		(pts
+			(xy 389.89 203.2) (xy 196.85 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ba63dea-9584-46ec-95eb-70b6002f378f")
+	)
+	(wire
+		(pts
+			(xy 54.61 72.39) (xy 54.61 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d3de561-2ae7-4046-afc3-fa7327b6f04a")
+	)
+	(wire
+		(pts
+			(xy 24.13 143.51) (xy 24.13 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e0ccbee-5c94-4171-afe9-05ad20ee514f")
+	)
+	(wire
+		(pts
+			(xy 377.19 118.11) (xy 386.08 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1fd318ed-4735-42c5-afd6-541f75f7b3bf")
+	)
+	(wire
+		(pts
+			(xy 81.28 173.99) (xy 62.23 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20753c14-8c94-43b9-b7e7-89d0f89dc62b")
+	)
+	(wire
+		(pts
+			(xy 262.89 113.03) (xy 255.27 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "209444ac-d065-4a2a-92bc-0194649655d5")
+	)
+	(wire
+		(pts
+			(xy 100.33 135.89) (xy 111.76 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20c52dfb-9237-47d0-8283-2d5a36d2a38d")
+	)
+	(wire
+		(pts
+			(xy 86.36 135.89) (xy 88.9 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20db2f4e-aaf7-4f45-9215-a413ffed8eea")
+	)
+	(wire
+		(pts
+			(xy 43.18 130.81) (xy 43.18 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "221838db-a457-413f-8a87-b89e203b5ea3")
+	)
+	(wire
+		(pts
+			(xy 50.8 107.95) (xy 50.8 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2235f317-7fd1-433a-b4e4-3accdbe80c04")
+	)
+	(wire
+		(pts
+			(xy 172.72 134.62) (xy 172.72 184.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "23d50527-7b4f-46c5-8214-74a922edaf36")
+	)
+	(wire
+		(pts
+			(xy 341.63 115.57) (xy 341.63 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2565f2ba-ed7c-47c0-bd0c-1cac0327c399")
+	)
+	(wire
+		(pts
+			(xy 247.65 87.63) (xy 228.6 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26e40d59-0338-4130-aab8-1e8d797d5a95")
+	)
+	(wire
+		(pts
+			(xy 247.65 119.38) (xy 247.65 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "276bb07a-3ee6-43f5-8ef3-852afdeb8a67")
+	)
+	(wire
+		(pts
+			(xy 144.78 130.81) (xy 144.78 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "286bb339-afb4-4dea-afb1-6b858dfe9a59")
+	)
+	(wire
+		(pts
+			(xy 119.38 82.55) (xy 147.32 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "289c17eb-bb0c-4197-af5a-60c08912179d")
+	)
+	(wire
+		(pts
+			(xy 100.33 116.84) (xy 100.33 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2a3cb16d-d791-454e-a5c9-6f303f91fddf")
+	)
+	(wire
+		(pts
+			(xy 266.7 170.18) (xy 266.7 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ac55376-8383-4883-b54c-e951a0ad51b9")
+	)
+	(wire
+		(pts
+			(xy 351.79 104.14) (xy 351.79 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b8c7b30-cce0-4d54-a39e-713358049326")
+	)
+	(wire
+		(pts
+			(xy 384.81 55.88) (xy 384.81 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b947a75-8664-4a51-a57d-ef74b022b995")
+	)
+	(wire
+		(pts
+			(xy 377.19 110.49) (xy 377.19 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2cae2a6c-2721-4224-b0e9-b5b6c58e1603")
+	)
+	(wire
+		(pts
+			(xy 54.61 173.99) (xy 50.8 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2cfd0a89-7437-4155-9c65-3c16a79db76a")
+	)
+	(wire
+		(pts
+			(xy 351.79 87.63) (xy 384.81 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2daf7764-01f0-4f1f-bfb6-ea74b08ab56e")
+	)
+	(wire
+		(pts
+			(xy 285.75 152.4) (xy 285.75 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f60f128-4b0a-4344-805e-447ddb8d6806")
+	)
+	(wire
+		(pts
+			(xy 259.08 160.02) (xy 259.08 166.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "311a8668-87b9-4822-b0f6-1ef570c71361")
+	)
+	(wire
+		(pts
+			(xy 182.88 55.88) (xy 384.81 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31ce7da9-cc86-401d-94aa-db6512b666d4")
+	)
+	(wire
+		(pts
+			(xy 304.8 105.41) (xy 304.8 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "32bcbcc4-aeab-47a8-9f2f-802083b5c11c")
+	)
+	(wire
+		(pts
+			(xy 67.31 124.46) (xy 81.28 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33f29a0b-4377-4519-949e-f3e2b01f2f34")
+	)
+	(wire
+		(pts
+			(xy 262.89 116.84) (xy 262.89 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "342582c6-1372-4012-be3b-ba268024a9a0")
+	)
+	(wire
+		(pts
+			(xy 137.16 93.98) (xy 137.16 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "345fee02-08a7-4f4f-b228-a1eeadeb1e4d")
+	)
+	(wire
+		(pts
+			(xy 92.71 111.76) (xy 58.42 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "34b72d8e-ee49-43d9-99bb-6e189b5fc200")
+	)
+	(wire
+		(pts
+			(xy 172.72 113.03) (xy 181.61 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "352728d0-958c-44cb-8dd7-827d65ceac6b")
+	)
+	(wire
+		(pts
+			(xy 349.25 179.07) (xy 323.85 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "37161ff3-cc0e-4183-aa81-0ed8782503fe")
+	)
+	(wire
+		(pts
+			(xy 297.18 116.84) (xy 262.89 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "381a5aa4-a279-4a01-92a8-b944a8c35858")
+	)
+	(wire
+		(pts
+			(xy 255.27 100.33) (xy 255.27 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3cf5d1aa-92a7-4c6b-b343-2b2a2bc049c6")
+	)
+	(wire
+		(pts
+			(xy 285.75 179.07) (xy 266.7 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3dad1142-b6af-49eb-aded-ef96a18825b0")
+	)
+	(wire
+		(pts
+			(xy 81.28 135.89) (xy 86.36 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e39acb7-5f8c-4538-b8df-e6af84c207c0")
+	)
+	(wire
+		(pts
+			(xy 137.16 110.49) (xy 137.16 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3fdc3416-6afb-4f13-aec7-a14a8b06d2d4")
+	)
+	(wire
+		(pts
+			(xy 24.13 114.3) (xy 24.13 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4326d478-3cf7-467c-8949-c7d398e71505")
+	)
+	(wire
+		(pts
+			(xy 351.79 110.49) (xy 355.6 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "451995d4-661d-4acc-8ba2-9ed006cf0e31")
+	)
+	(wire
+		(pts
+			(xy 111.76 135.89) (xy 137.16 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46c9e98d-1336-45bb-8107-e0f15fde3fb6")
+	)
+	(wire
+		(pts
+			(xy 323.85 146.05) (xy 323.85 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47957fbd-37aa-436c-965f-7a10b9cd3a55")
+	)
+	(wire
+		(pts
+			(xy 62.23 154.94) (xy 54.61 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4b0a52ae-a8ff-4a97-86b3-2d9b2c461f8d")
+	)
+	(wire
+		(pts
+			(xy 323.85 179.07) (xy 304.8 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4bfbc21a-3fcb-4e12-b140-93960b45ae38")
+	)
+	(wire
+		(pts
+			(xy 271.78 87.63) (xy 304.8 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4de0bd72-c319-46be-9854-dcfd188ddd9d")
+	)
+	(wire
+		(pts
+			(xy 88.9 73.66) (xy 88.9 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52d3391e-88fa-4e24-876b-d8c9114b345f")
+	)
+	(wire
+		(pts
+			(xy 259.08 147.32) (xy 266.7 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "54fcbdfc-e2ea-42ad-af4c-1c6b33e37940")
+	)
+	(wire
+		(pts
+			(xy 100.33 135.89) (xy 100.33 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56c36e1d-1e33-4c47-8054-4f04987d8936")
+	)
+	(wire
+		(pts
+			(xy 100.33 100.33) (xy 100.33 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5835b9ad-66e8-4c06-8bd4-1a125d9ac737")
+	)
+	(wire
+		(pts
+			(xy 349.25 179.07) (xy 389.89 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "586e5a7f-3182-433e-bdee-46bf94be5577")
+	)
+	(wire
+		(pts
+			(xy 369.57 134.62) (xy 349.25 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58ddc91e-e28a-44b8-ae01-dd9d1f69f6af")
+	)
+	(wire
+		(pts
+			(xy 259.08 173.99) (xy 259.08 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5cd6b392-73c9-4c30-ad11-04fda8be3499")
+	)
+	(wire
+		(pts
+			(xy 24.13 147.32) (xy 24.13 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "618796d3-140a-433c-af34-8550ae7a8b7f")
+	)
+	(wire
+		(pts
+			(xy 323.85 105.41) (xy 323.85 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61ba6eba-2999-4997-a2bf-7bd6792c3d6a")
+	)
+	(wire
+		(pts
+			(xy 24.13 82.55) (xy 24.13 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62b787a2-1aa2-4588-93ce-7cbcc5537546")
+	)
+	(wire
+		(pts
+			(xy 54.61 142.24) (xy 62.23 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "659d833d-604f-41e4-9bb2-d8f1f8e435f2")
+	)
+	(wire
+		(pts
+			(xy 285.75 140.97) (xy 290.83 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "68446577-a7ba-4490-b113-df8cb042505c")
+	)
+	(wire
+		(pts
+			(xy 247.65 135.89) (xy 247.65 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "68aec3f8-6c06-4b3a-8453-dce5c3ddb9b4")
+	)
+	(wire
+		(pts
+			(xy 255.27 111.76) (xy 255.27 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c47d5ab-2fcb-4c2b-aced-65584bcdf55b")
+	)
+	(wire
+		(pts
+			(xy 147.32 105.41) (xy 151.13 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6cce33f7-7902-4aa2-a849-9a878c861d18")
+	)
+	(wire
+		(pts
+			(xy 273.05 189.23) (xy 377.19 189.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d37d2f5-9e66-456d-a666-d2711373d97c")
+	)
+	(wire
+		(pts
+			(xy 144.78 113.03) (xy 144.78 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d3badbf-f700-44d1-b5b9-409c713e9a6e")
+	)
+	(wire
+		(pts
+			(xy 247.65 179.07) (xy 228.6 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6df42fb5-1a23-4a8a-abef-4293ef5af3fc")
+	)
+	(wire
+		(pts
+			(xy 349.25 134.62) (xy 349.25 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6eaead6a-1baa-4280-93d6-61e5743571fe")
+	)
+	(wire
+		(pts
+			(xy 259.08 77.47) (xy 259.08 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6ef30098-eb7d-4bf2-90eb-01b4f7b53a27")
+	)
+	(wire
+		(pts
+			(xy 139.7 93.98) (xy 137.16 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70d664da-fbc6-4495-8bbb-5151d16f73cd")
+	)
+	(wire
+		(pts
+			(xy 119.38 100.33) (xy 137.16 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70e519f4-7f64-4f57-bff0-2b2573692c2e")
+	)
+	(wire
+		(pts
+			(xy 349.25 118.11) (xy 377.19 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70ffa2a6-4b91-4582-85de-19f5d9846361")
+	)
+	(wire
+		(pts
+			(xy 228.6 166.37) (xy 228.6 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "71ca08f7-9808-4d46-baa3-0c09da56de49")
+	)
+	(wire
+		(pts
+			(xy 147.32 82.55) (xy 182.88 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7344a684-f706-4a6c-81f1-38e9c164881c")
+	)
+	(wire
+		(pts
+			(xy 264.16 100.33) (xy 297.18 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "79f1044f-eda0-4903-b403-5817556f18b5")
+	)
+	(wire
+		(pts
+			(xy 62.23 152.4) (xy 62.23 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7cf850be-c250-447f-bf1a-85900ad429bd")
+	)
+	(wire
+		(pts
+			(xy 137.16 113.03) (xy 144.78 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d8ec9d6-eab9-4779-9d21-55335e7c8753")
+	)
+	(wire
+		(pts
+			(xy 228.6 148.59) (xy 228.6 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7eed6f17-ef5a-4198-8f1b-48af55dccb74")
+	)
+	(wire
+		(pts
+			(xy 266.7 160.02) (xy 266.7 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "800ba11f-60a7-4494-b9be-6bb5bd8a0c14")
+	)
+	(wire
+		(pts
+			(xy 196.85 173.99) (xy 185.42 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80aa5c96-934f-45bd-b23b-123937fdc141")
+	)
+	(wire
+		(pts
+			(xy 16.51 133.35) (xy 24.13 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80e97089-a39e-49a9-abd0-0ac1fe214f10")
+	)
+	(wire
+		(pts
+			(xy 316.23 140.97) (xy 341.63 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8135cf12-e978-4ec1-8448-9ed1b8b664d6")
+	)
+	(wire
+		(pts
+			(xy 255.27 100.33) (xy 264.16 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82dfd4e3-8ec3-4813-8473-4a8f0bc63beb")
+	)
+	(wire
+		(pts
+			(xy 50.8 95.25) (xy 50.8 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84251a63-78d5-4258-9549-700eb3d49ab9")
+	)
+	(wire
+		(pts
+			(xy 228.6 130.81) (xy 240.03 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8428d233-5b7f-4bb3-b982-0468860f30f9")
+	)
+	(wire
+		(pts
+			(xy 349.25 146.05) (xy 349.25 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "85307f7b-75fe-4379-bc03-38769affd574")
+	)
+	(wire
+		(pts
+			(xy 62.23 154.94) (xy 62.23 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "87874028-f5b1-4149-b15b-f01429b9d745")
+	)
+	(wire
+		(pts
+			(xy 62.23 135.89) (xy 62.23 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "87fbd1af-7ddc-4454-8a25-033ef92ebba8")
+	)
+	(wire
+		(pts
+			(xy 50.8 95.25) (xy 59.69 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "88edf7c7-15b4-4ad6-b106-f22b3eab5947")
+	)
+	(wire
+		(pts
+			(xy 54.61 168.91) (xy 54.61 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a27de4c-f295-438f-9ae4-c33b05a67ddd")
+	)
+	(wire
+		(pts
+			(xy 81.28 165.1) (xy 81.28 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8af3abcb-7301-4a56-8a85-eaeeac00f5e3")
+	)
+	(wire
+		(pts
+			(xy 67.31 82.55) (xy 100.33 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8bff4f6b-ff80-4746-b3a7-adaa7311ea2b")
+	)
+	(wire
+		(pts
+			(xy 158.75 105.41) (xy 172.72 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d4858c4-e189-47c4-9dc9-bcffa5fc1590")
+	)
+	(wire
+		(pts
+			(xy 220.98 143.51) (xy 220.98 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d6abded-53cd-452d-b45f-54034cf8c9a8")
+	)
+	(wire
+		(pts
+			(xy 144.78 129.54) (xy 144.78 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8eef578b-e4ea-46ed-9a90-c01a7a6ecdf0")
+	)
+	(wire
+		(pts
+			(xy 304.8 179.07) (xy 285.75 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90d25589-4b4b-4afd-b917-8bd885b4ef6b")
+	)
+	(wire
+		(pts
+			(xy 304.8 121.92) (xy 304.8 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93763960-43e2-4639-afd6-3684fed5a412")
+	)
+	(wire
+		(pts
+			(xy 259.08 152.4) (xy 259.08 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93abc768-40cf-4c19-8cf9-3e2443717a08")
+	)
+	(wire
+		(pts
+			(xy 228.6 130.81) (xy 228.6 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94819217-4d43-4a25-be07-4bd4afa09025")
+	)
+	(wire
+		(pts
+			(xy 363.22 110.49) (xy 377.19 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "955992b3-3f15-49b6-ac78-115653bd7907")
+	)
+	(wire
+		(pts
+			(xy 58.42 111.76) (xy 58.42 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97b8ef20-79f7-4beb-bf2c-1c411fc3efa6")
+	)
+	(wire
+		(pts
+			(xy 165.1 129.54) (xy 144.78 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9b287f1d-2c05-4853-a833-9f4646725e40")
+	)
+	(wire
+		(pts
+			(xy 43.18 82.55) (xy 67.31 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9bb1ffdf-7048-466f-aca0-f0d088ffe2bc")
+	)
+	(wire
+		(pts
+			(xy 266.7 130.81) (xy 266.7 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9da2f43f-5c3e-4b02-a8d0-e368ff042793")
+	)
+	(wire
+		(pts
+			(xy 182.88 55.88) (xy 182.88 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e1d4915-390a-4fff-b931-1774bfc5c2e3")
+	)
+	(wire
+		(pts
+			(xy 290.83 140.97) (xy 293.37 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a2456266-3f07-4566-96ac-3625ac8ae14b")
+	)
+	(wire
+		(pts
+			(xy 220.98 152.4) (xy 228.6 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a32595de-458c-454a-902b-fc5fcc6eacd8")
+	)
+	(wire
+		(pts
+			(xy 349.25 135.89) (xy 349.25 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a3dfcb67-e55a-41b0-adac-7848b83df841")
+	)
+	(wire
+		(pts
+			(xy 144.78 173.99) (xy 119.38 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a6ce90df-48a8-47bf-970c-a0f25973de9e")
+	)
+	(wire
+		(pts
+			(xy 341.63 118.11) (xy 349.25 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a918fa8b-e63d-4b21-a06c-796ff2d24a5a")
+	)
+	(wire
+		(pts
+			(xy 147.32 99.06) (xy 147.32 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a99576fd-92ab-4dfa-a4a4-9405f4a160ff")
+	)
+	(wire
+		(pts
+			(xy 341.63 99.06) (xy 341.63 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa638df2-a527-4303-9704-2f1492ddd4db")
+	)
+	(wire
+		(pts
+			(xy 377.19 139.7) (xy 377.19 189.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "acaa91c7-2d7b-4b6c-9e4a-0897aa6c5a3b")
+	)
+	(wire
+		(pts
+			(xy 43.18 114.3) (xy 43.18 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae41265d-5427-432a-8378-c15d1c5beb09")
+	)
+	(wire
+		(pts
+			(xy 266.7 147.32) (xy 273.05 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "afb6aae7-eed0-44cb-8ef9-5df4cab79d0a")
+	)
+	(wire
+		(pts
+			(xy 62.23 142.24) (xy 68.58 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b26abdfe-7546-453a-8cb5-bb0611739a2e")
+	)
+	(wire
+		(pts
+			(xy 54.61 147.32) (xy 54.61 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b26f452a-fa18-4039-9376-c7fbcc946d23")
+	)
+	(wire
+		(pts
+			(xy 43.18 152.4) (xy 43.18 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3699279-f3fe-41af-98c5-6387234b509a")
+	)
+	(wire
+		(pts
+			(xy 266.7 160.02) (xy 259.08 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b65b2794-fd0c-42d3-9431-38d9b0cf587f")
+	)
+	(wire
+		(pts
+			(xy 255.27 124.46) (xy 255.27 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b76cb07a-6710-4fd2-a43b-c5bd2b9eb6be")
+	)
+	(wire
+		(pts
+			(xy 24.13 147.32) (xy 35.56 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b884d4a9-f0a0-4c8e-989f-281fdf5afd17")
+	)
+	(wire
+		(pts
+			(xy 300.99 140.97) (xy 304.8 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8f346d9-965e-4111-9203-3e7a7b4cd690")
+	)
+	(wire
+		(pts
+			(xy 43.18 100.33) (xy 43.18 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bbf7b196-f8d0-40cd-a4be-4fec5e12ba3c")
+	)
+	(wire
+		(pts
+			(xy 266.7 129.54) (xy 271.78 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bc060d79-5034-414e-8e7f-b89a7ae0ff61")
+	)
+	(wire
+		(pts
+			(xy 62.23 165.1) (xy 62.23 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bcc13793-13b4-4bf8-8c84-5c09c65d7ea5")
+	)
+	(wire
+		(pts
+			(xy 304.8 140.97) (xy 304.8 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bcfaea47-392e-40ab-9a0a-2e1948e96bae")
+	)
+	(wire
+		(pts
+			(xy 389.89 179.07) (xy 389.89 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "be5cffe4-c399-4a2c-bc2f-f24e2efbc612")
+	)
+	(wire
+		(pts
+			(xy 271.78 105.41) (xy 271.78 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0146762-8726-4bed-9801-acbbf91c12d0")
+	)
+	(wire
+		(pts
+			(xy 43.18 173.99) (xy 24.13 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c028ea83-e571-4212-838f-b2ce1f7a4538")
+	)
+	(wire
+		(pts
+			(xy 377.19 118.11) (xy 377.19 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0a13e5b-a36a-427f-9ca2-eb3e9365f600")
+	)
+	(wire
+		(pts
+			(xy 344.17 99.06) (xy 341.63 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1007499-f15a-41a7-8b10-73ed2516aafc")
+	)
+	(wire
+		(pts
+			(xy 81.28 137.16) (xy 81.28 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1177a18-a1db-47f1-9a3a-5f43fc82c1fb")
+	)
+	(wire
+		(pts
+			(xy 58.42 107.95) (xy 50.8 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c15bbd45-61ec-4bc0-99d7-adaa6f758e99")
+	)
+	(wire
+		(pts
+			(xy 50.8 106.68) (xy 50.8 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1e3409a-cd77-4e4b-b088-038fe419d8cd")
+	)
+	(wire
+		(pts
+			(xy 290.83 152.4) (xy 290.83 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c2bc2b77-57d7-41ae-86e4-8acfbf849004")
+	)
+	(wire
+		(pts
+			(xy 24.13 125.73) (xy 35.56 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c473babf-f05d-44d8-b0fa-204403906cae")
+	)
+	(wire
+		(pts
+			(xy 304.8 157.48) (xy 304.8 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c492d93f-e035-4a3f-abb1-64233d58f7c0")
+	)
+	(wire
+		(pts
+			(xy 273.05 147.32) (xy 273.05 189.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c584b473-bbca-469f-b26e-365b8794692d")
+	)
+	(wire
+		(pts
+			(xy 228.6 152.4) (xy 240.03 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c590a206-a140-4bfd-a050-aaf2f712565d")
+	)
+	(wire
+		(pts
+			(xy 266.7 140.97) (xy 266.7 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7a533cb-7df7-4d0c-b0b8-e8a3e727fd62")
+	)
+	(wire
+		(pts
+			(xy 16.51 156.21) (xy 16.51 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c81f6900-f860-408f-9d57-71801ffd933c")
+	)
+	(wire
+		(pts
+			(xy 100.33 173.99) (xy 81.28 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c8b6d54e-df73-492b-ade5-4e06529f5f51")
+	)
+	(wire
+		(pts
+			(xy 119.38 111.76) (xy 119.38 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c8de0d35-4c9f-41b9-b9c2-d0d5c0a59f2a")
+	)
+	(wire
+		(pts
+			(xy 81.28 135.89) (xy 81.28 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc33699c-efd9-4be4-a012-ce66e2611c53")
+	)
+	(wire
+		(pts
+			(xy 92.71 95.25) (xy 111.76 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc87a2dd-2393-4f9a-a6b7-ef48f1a25c4f")
+	)
+	(wire
+		(pts
+			(xy 220.98 138.43) (xy 228.6 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ccb5b1b0-9b1f-4bd0-94c1-ec5f70f5785b")
+	)
+	(wire
+		(pts
+			(xy 119.38 100.33) (xy 119.38 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd2599aa-0fcd-4f66-be37-94999f604798")
+	)
+	(wire
+		(pts
+			(xy 62.23 124.46) (xy 67.31 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce462ded-4a8a-4408-ab92-b050e1e334b6")
+	)
+	(wire
+		(pts
+			(xy 266.7 179.07) (xy 259.08 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d065959e-7870-413c-a7f5-edaa4a3c3816")
+	)
+	(wire
+		(pts
+			(xy 304.8 140.97) (xy 316.23 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2d8919f-be6b-4bdf-a769-1f70b8ce1939")
+	)
+	(wire
+		(pts
+			(xy 54.61 154.94) (xy 54.61 161.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d346bfb1-0680-46d6-929b-5345d66cc72a")
+	)
+	(wire
+		(pts
+			(xy 247.65 87.63) (xy 271.78 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d48033e8-6194-44d1-a82b-21c9a97f0847")
+	)
+	(wire
+		(pts
+			(xy 349.25 118.11) (xy 349.25 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d49b8400-386a-44c1-8577-290ea5837c9e")
+	)
+	(wire
+		(pts
+			(xy 323.85 87.63) (xy 351.79 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d5d07fba-a464-4943-ad32-85d694b2056d")
+	)
+	(wire
+		(pts
+			(xy 96.52 135.89) (xy 100.33 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d86c68ed-ed39-4b58-b166-166e24fdc818")
+	)
+	(wire
+		(pts
+			(xy 50.8 119.38) (xy 50.8 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da547562-5096-48ab-b26b-eb3ef2e337c6")
+	)
+	(wire
+		(pts
+			(xy 16.51 138.43) (xy 16.51 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dde2fe2f-467e-4073-9ddd-0f1def0080a5")
+	)
+	(wire
+		(pts
+			(xy 144.78 105.41) (xy 147.32 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de35df7b-b2df-4bb5-befc-ac7384cf3115")
+	)
+	(wire
+		(pts
+			(xy 247.65 105.41) (xy 247.65 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2c8bcd4-7ad7-4789-9473-ce10b9cf3faf")
+	)
+	(wire
+		(pts
+			(xy 24.13 161.29) (xy 24.13 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2daf933-d42d-4d4c-8dd9-ddeedd5b09fd")
+	)
+	(wire
+		(pts
+			(xy 68.58 184.15) (xy 172.72 184.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2f22aa6-7e9d-464e-a783-f23e95d6cc26")
+	)
+	(wire
+		(pts
+			(xy 144.78 113.03) (xy 172.72 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e315c59a-d4fd-4359-8ee6-95690851fe50")
+	)
+	(wire
+		(pts
+			(xy 147.32 82.55) (xy 147.32 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e394709c-40eb-4efc-86bf-d5898d955c00")
+	)
+	(wire
+		(pts
+			(xy 273.05 147.32) (xy 278.13 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e4c55a35-516e-498b-bbaf-0ccecc0a9953")
+	)
+	(wire
+		(pts
+			(xy 351.79 87.63) (xy 351.79 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e5fafd9d-25d8-4579-9c2d-5ec656198dbe")
+	)
+	(wire
+		(pts
+			(xy 196.85 203.2) (xy 196.85 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6538906-003e-41ee-908b-909cb9f422c0")
+	)
+	(wire
+		(pts
+			(xy 43.18 82.55) (xy 24.13 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7c56ce7-2ac2-489b-b01e-7cb51234be42")
+	)
+	(wire
+		(pts
+			(xy 144.78 173.99) (xy 185.42 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eab56165-6672-4c8f-9dd5-6dad3793cf91")
+	)
+	(wire
+		(pts
+			(xy 68.58 142.24) (xy 73.66 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec58b5c8-fd8c-4068-961c-60c982e213e8")
+	)
+	(wire
+		(pts
+			(xy 297.18 152.4) (xy 290.83 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed1264f6-f68d-4551-aa40-20e62cb16ead")
+	)
+	(wire
+		(pts
+			(xy 304.8 87.63) (xy 323.85 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed7bb6b1-cbe3-40ef-bef1-d6e0bd351af0")
+	)
+	(wire
+		(pts
+			(xy 293.37 78.74) (xy 293.37 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f07a2846-eb4a-46dc-a917-878737290ed2")
+	)
+	(wire
+		(pts
+			(xy 297.18 100.33) (xy 316.23 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f0b33aea-ab76-4661-96eb-c175c412d13f")
+	)
+	(wire
+		(pts
+			(xy 285.75 140.97) (xy 285.75 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1f6471b-fe72-4cc9-b04b-c95ed0538eac")
+	)
+	(wire
+		(pts
+			(xy 172.72 113.03) (xy 172.72 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f20c38b6-e5d3-4e16-ad12-aa93cad0c764")
+	)
+	(wire
+		(pts
+			(xy 266.7 157.48) (xy 266.7 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f618cd1f-3e32-43da-b40f-655fd27769f0")
+	)
+	(wire
+		(pts
+			(xy 349.25 110.49) (xy 351.79 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f992156d-a5c9-4a64-8d02-1707cbbf7d0b")
+	)
+	(wire
+		(pts
+			(xy 285.75 170.18) (xy 285.75 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f99a23fe-5550-49f0-ad4b-0747025fb814")
+	)
+	(wire
+		(pts
+			(xy 247.65 157.48) (xy 247.65 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f9fddf18-338e-43c5-b55d-0476a420214e")
+	)
+	(wire
+		(pts
+			(xy 86.36 147.32) (xy 86.36 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fa3d1c5b-5236-4f75-b098-7bba12664029")
+	)
+	(wire
+		(pts
+			(xy 43.18 173.99) (xy 50.8 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fad34761-f8ad-4c55-9e74-b191a49007ca")
+	)
+	(wire
+		(pts
+			(xy 259.08 179.07) (xy 255.27 179.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb0acdc2-f551-413c-ab02-5231cd338452")
+	)
+	(wire
+		(pts
+			(xy 24.13 125.73) (xy 24.13 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc30df74-6dee-49e4-a03b-8dcfea9aafd2")
+	)
+	(wire
+		(pts
+			(xy 228.6 152.4) (xy 228.6 156.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc3c1eb1-f2d8-48e2-b34b-6d69319276dd")
+	)
+	(label "invinp2"
+		(at 259.08 77.47 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "01a62c79-1267-4e60-838f-e5c4b491e02c")
+	)
+	(label "output1"
+		(at 181.61 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0b8e651a-ae2c-43e0-b7a6-7464ed21d616")
+	)
+	(label "noninvinp2"
+		(at 293.37 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3ef845a4-17ed-4b37-b523-a251226c8816")
+	)
+	(label "invinp1"
+		(at 54.61 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4e51585e-98a7-40e6-899c-93631e5c303e")
+	)
+	(label "output2"
+		(at 386.08 118.11 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7bd07a95-7467-4354-a6ab-890e7ab57984")
+	)
+	(label "VCC"
+		(at 384.81 87.63 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8dc28dbd-dec3-4d3a-9949-bf09c5339b3d")
+	)
+	(label "gnd"
+		(at 389.89 179.07 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "aa4d8303-9842-4c32-8258-6a535638d865")
+	)
+	(label "gnd"
+		(at 185.42 173.99 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bbb4c95f-ff44-4936-ae00-45e0dfc15824")
+	)
+	(label "noninvinp1"
+		(at 88.9 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c8e8d588-0d82-45db-bab4-c9d10ac32c1e")
+	)
+	(label "VCC"
+		(at 182.88 82.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "febd2e6d-83d2-4849-a42f-10f0c655183e")
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 269.24 100.33 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "032251e4-1086-46de-8ed4-63bbdb96120a")
+		(property "Reference" "Q29"
+			(at 274.32 101.6001 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 274.32 99.0601 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 274.32 102.87 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 269.24 100.33 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 269.24 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e518c4cb-e707-4ded-b278-f541edb5cff9")
+		)
+		(pin "2"
+			(uuid "4f23e4cf-16c3-446f-9d96-a6b67a57e503")
+		)
+		(pin "3"
+			(uuid "17bf7eff-479f-4033-80b4-21e9eede0fc4")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_NPN")
+		(at 245.11 130.81 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "060a8dc9-5c1e-42fb-bffa-052f397e93f9")
+		(property "Reference" "Q23"
+			(at 250.19 129.5399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_NPN"
+			(at 250.19 132.0799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 250.19 128.27 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 245.11 130.81 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 245.11 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "4026a216-997a-4f32-876d-4b6e4e7d81a8")
+		)
+		(pin "1"
+			(uuid "cc4cbf09-1d57-4aac-959e-3a5c5cbfeae1")
+		)
+		(pin "3"
+			(uuid "aabd2f7b-2c1e-468b-a629-028b8c743d5c")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_NPN")
+		(at 349.25 99.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "086dc626-9ba5-4fea-a86e-95db44eb2594")
+		(property "Reference" "Q39"
+			(at 354.33 97.7899 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_NPN"
+			(at 354.33 100.3299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 354.33 96.52 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.25 99.06 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 349.25 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "89649214-4dd8-4a6a-a84b-7c9b0abacb16")
+		)
+		(pin "1"
+			(uuid "13c1073e-63db-4b8a-b85d-45fea8d15a84")
+		)
+		(pin "3"
+			(uuid "55d98242-ae8a-4862-a7c1-cb42512373d9")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q39")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:Q2N2222")
+		(at 264.16 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0fa7606c-9d89-41e0-b78b-ea9b2045012f")
+		(property "Reference" "Q28"
+			(at 269.24 151.1299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q2N2222"
+			(at 269.24 153.6699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 269.24 149.86 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 264.16 152.4 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 264.16 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c57686a5-c86a-40de-85ac-e77d1b26d252")
+		)
+		(pin "3"
+			(uuid "82fc2f1e-d1a7-4b20-873b-1323012fe512")
+		)
+		(pin "2"
+			(uuid "6e884119-6923-4af7-a8a2-4350914ad837")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Miscellaneous:PORT")
+		(at 252.73 77.47 0)
+		(unit 6)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1374bdd7-dfb5-4022-84c4-1ad77517e13a")
+		(property "Reference" "U1"
+			(at 253.365 73.66 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Value" "PORT"
+			(at 253.365 74.93 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 252.73 77.47 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 252.73 77.47 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 252.73 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "17"
+			(uuid "5bada85b-7277-49be-a41c-871533e848bf")
+		)
+		(pin "6"
+			(uuid "4a8088de-a8a5-4057-b597-e102eacb951f")
+		)
+		(pin "14"
+			(uuid "b519bded-1cb7-4c17-9135-2f232241c9b4")
+		)
+		(pin "10"
+			(uuid "b6538dde-c6c9-4052-a31e-175ab1e607cd")
+		)
+		(pin "15"
+			(uuid "3dd444a6-ec96-4529-a641-62993c9cbce8")
+		)
+		(pin "2"
+			(uuid "bf7514de-575e-4b5e-bd79-4d238793ac63")
+		)
+		(pin "1"
+			(uuid "f6f1b012-d525-4cc6-ac89-3eafbd157a21")
+		)
+		(pin "4"
+			(uuid "e7bdfa09-1f17-4918-a10d-9cf8598cf892")
+		)
+		(pin "5"
+			(uuid "80c9ea07-91ff-47dc-aad3-324a747bd8bb")
+		)
+		(pin "7"
+			(uuid "ba7d1dbe-6697-495e-a109-fde27d56d24f")
+		)
+		(pin "8"
+			(uuid "f6ca5b59-13b0-45ec-ba12-31119cb61a19")
+		)
+		(pin "3"
+			(uuid "ded0ad9b-9b47-4e55-a696-937449ed4b6a")
+		)
+		(pin "9"
+			(uuid "4aa7fe06-4c9e-422d-8f95-d1d28bcebf4a")
+		)
+		(pin "11"
+			(uuid "e93d4952-f215-41a4-ac9d-f0d391023b0b")
+		)
+		(pin "12"
+			(uuid "625c949f-df2c-443b-859f-77ed552a724a")
+		)
+		(pin "13"
+			(uuid "4447a932-1776-4373-90f8-fa4eec6906e0")
+		)
+		(pin "16"
+			(uuid "17565fa2-9383-44ca-aefa-035a3ff1d3d1")
+		)
+		(pin "23"
+			(uuid "b6496ca1-2cd4-4a79-8050-3ca7c0a0644a")
+		)
+		(pin "20"
+			(uuid "aaf190d0-8afd-461c-9089-3331e28fa4bb")
+		)
+		(pin "24"
+			(uuid "85545242-75e1-4e3f-b6d1-601933ff609b")
+		)
+		(pin "19"
+			(uuid "2a2a8464-46f8-48b2-8d88-448d69e31090")
+		)
+		(pin "22"
+			(uuid "92100906-36aa-4fc7-9db1-975f1b189733")
+		)
+		(pin "18"
+			(uuid "7182a47a-4d2c-4cb6-b1ab-968bf0ec9f5e")
+		)
+		(pin "21"
+			(uuid "db801f92-7830-4e48-b925-4b535c793b22")
+		)
+		(pin "26"
+			(uuid "5fdaf42e-58c8-457d-9d9e-8df7ca3417d1")
+		)
+		(pin "25"
+			(uuid "61fa4454-02d2-450a-ade4-352101f0dc10")
+		)
+		(instances
+			(project ""
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "U1")
+					(unit 6)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 48.26 114.3 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "14792198-604d-4cc8-81a2-0693bfbc3626")
+		(property "Reference" "Q8"
+			(at 53.34 115.5701 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 53.34 113.0301 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 53.34 116.84 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 48.26 114.3 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 48.26 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5c8e2b26-db1f-487e-be1f-371cbe1f2787")
+		)
+		(pin "2"
+			(uuid "b343f302-06ed-4944-bb97-36b777c8279f")
+		)
+		(pin "3"
+			(uuid "c0fd33f1-de0a-46ad-b802-d3366c955a84")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 321.31 140.97 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "15c24efe-a986-4bac-8ae1-0e90293aaa1f")
+		(property "Reference" "Q36"
+			(at 326.39 142.2401 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 326.39 139.7001 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 326.39 143.51 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 321.31 140.97 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 321.31 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c26babcc-09b9-4b82-9287-46cb3d2984fc")
+		)
+		(pin "2"
+			(uuid "ddf311ba-8ea2-471a-a871-1826adef49ca")
+		)
+		(pin "3"
+			(uuid "7bfc74b4-a4b1-4a6b-bf75-4637c1e0a420")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:resistor")
+		(at 325.12 92.71 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "18619c65-b998-42a9-a532-e40b2c36304f")
+		(property "Reference" "R14"
+			(at 326.39 90.1699 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1k"
+			(at 326.39 92.7099 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 325.628 91.44 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 323.85 91.44 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 325.12 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c426e1e6-c06b-439b-b4ed-791c6858233c")
+		)
+		(pin "2"
+			(uuid "db871b1d-c4b3-447c-a3a8-ac9b533a4940")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:resistor")
+		(at 287.02 167.64 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1daa693f-e2f1-4e62-901c-4a19aea0ca2e")
+		(property "Reference" "R12"
+			(at 288.29 165.0999 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "2.2k"
+			(at 288.29 167.6399 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 287.528 166.37 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 285.75 166.37 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 287.02 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2064d01b-ea16-4f38-a21e-9039b072e549")
+		)
+		(pin "2"
+			(uuid "7f8c3f9d-601a-4f23-a8ee-2a40c99d086b")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:resistor")
+		(at 120.65 87.63 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1df4ffc6-af6b-4778-916b-cf1314d0f8a2")
+		(property "Reference" "R4"
+			(at 121.92 85.0899 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1k"
+			(at 121.92 87.6299 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 121.158 86.36 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 86.36 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 120.65 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "968c1e0c-993e-45ea-bfb5-3830c6a67add")
+		)
+		(pin "2"
+			(uuid "f93a0a88-388b-4eaa-ab32-faf363aacd68")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_NPN")
+		(at 139.7 105.41 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "25bd8384-bb80-4d76-a8ac-e6b77e153cae")
+		(property "Reference" "Q6"
+			(at 134.62 104.1399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_NPN"
+			(at 134.62 106.6799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 134.62 102.87 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 105.41 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 139.7 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3b1d1ac6-e9c2-4292-9d7a-06e42abe304f")
+		)
+		(pin "2"
+			(uuid "a6e44baf-841b-448a-8d46-583c9ff1dce0")
+		)
+		(pin "3"
+			(uuid "e7638bd6-9cc4-4fa9-ace7-2ca5210984d1")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:resistor")
+		(at 248.92 92.71 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2c77ce47-4bb0-4a29-a4cb-46fdf9582b0c")
+		(property "Reference" "R9"
+			(at 250.19 90.1699 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1k"
+			(at 250.19 92.7099 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 249.428 91.44 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 247.65 91.44 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 248.92 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2d3c08ea-8978-4ee0-a0f2-22a594f873bd")
+		)
+		(pin "2"
+			(uuid "dc5c58d7-1376-4f61-8df4-893ad6c18889")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_NPN")
+		(at 144.78 93.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2ed534c4-1792-4b63-b493-9424a9f6face")
+		(property "Reference" "Q1"
+			(at 149.86 92.7099 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_NPN"
+			(at 149.86 95.2499 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 149.86 91.44 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 93.98 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 144.78 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "c2ac6be4-288b-47ec-a601-8d27fca00e74")
+		)
+		(pin "1"
+			(uuid "f0af21bf-e9b1-4ee8-9004-f80016c8f6e2")
+		)
+		(pin "3"
+			(uuid "9af8b3ea-b05c-4432-9501-3b627c86adc1")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 250.19 100.33 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "31bc31cd-45c5-4c59-ae72-e394ce0f1a23")
+		(property "Reference" "Q25"
+			(at 245.11 99.0599 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 245.11 101.5999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 245.11 102.87 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 250.19 100.33 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 250.19 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ad3722ef-1470-4faa-a181-e0ba651839fd")
+		)
+		(pin "2"
+			(uuid "0c9f5a10-76e6-45bb-b068-fa54b44ed6b4")
+		)
+		(pin "3"
+			(uuid "9c4686af-3228-434e-8fc8-d733871f87d9")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:Q2N2222")
+		(at 59.69 147.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "40338dda-1fe1-4e45-b884-1d95a8fd4628")
+		(property "Reference" "Q18"
+			(at 64.77 146.0499 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q2N2222"
+			(at 64.77 148.5899 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 64.77 144.78 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 59.69 147.32 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 59.69 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fa6a7463-fa7a-43fb-9a52-e306967a962d")
+		)
+		(pin "3"
+			(uuid "a6e7ecbd-91e9-4a08-818e-25d5a0b84a3c")
+		)
+		(pin "2"
+			(uuid "61284ce4-8a3b-4f67-a9d1-9b5fd2e28f94")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:capacitor")
+		(at 54.61 165.1 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "40cdb163-33a2-4778-bf69-3308c10af127")
+		(property "Reference" "C2"
+			(at 58.42 163.8299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10p"
+			(at 58.42 166.3699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 53.6448 161.29 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 54.61 165.1 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 54.61 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7220c851-72b1-46d2-870b-6fefa5d02cd3")
+		)
+		(pin "2"
+			(uuid "fb8b8e0a-e21f-4451-ae7f-dc60007e9a71")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:Q2N2222")
+		(at 21.59 156.21 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "42f9bb47-70fd-477d-be94-ac58783aae1c")
+		(property "Reference" "Q20"
+			(at 26.67 154.9399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q2N2222"
+			(at 26.67 157.4799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 26.67 153.67 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 21.59 156.21 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 21.59 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "13f389f2-9415-4122-bb01-7490f86b64f3")
+		)
+		(pin "3"
+			(uuid "f8d6f4af-63c9-47f2-8b6f-2793a82fa8ba")
+		)
+		(pin "2"
+			(uuid "d09f2f7a-3102-420a-8013-ffa25fca3c23")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 302.26 116.84 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "45205a5c-339e-4501-b218-2b3f7baeb7f8")
+		(property "Reference" "Q33"
+			(at 307.34 118.1101 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 307.34 115.5701 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 307.34 119.38 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 302.26 116.84 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 302.26 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6bb83c67-8ca6-485e-8fc8-48ace64f5aff")
+		)
+		(pin "2"
+			(uuid "170adcc1-db79-4c64-9aab-24ba19d1dbd3")
+		)
+		(pin "3"
+			(uuid "32937eb9-42d6-42df-8fc0-48ba549cc251")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q33")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:resistor")
+		(at 267.97 167.64 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "49775378-1297-4a99-9c6b-0ce9de1f979e")
+		(property "Reference" "R10"
+			(at 269.24 165.0999 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "2.2k"
+			(at 269.24 167.6399 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 268.478 166.37 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 266.7 166.37 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 267.97 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "855bb9fd-17a4-4bc5-975e-2c96ed81a186")
+		)
+		(pin "2"
+			(uuid "662e5531-f99a-4100-82ae-6b88cb85c473")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "R10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Miscellaneous:PORT")
+		(at 82.55 73.66 0)
+		(unit 3)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "52b337e3-e2f5-4007-b29a-045959efd050")
+		(property "Reference" "U1"
+			(at 83.185 69.85 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Value" "PORT"
+			(at 83.185 71.12 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 82.55 73.66 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 82.55 73.66 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 82.55 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "17"
+			(uuid "5bada85b-7277-49be-a41c-871533e848bf")
+		)
+		(pin "6"
+			(uuid "4a8088de-a8a5-4057-b597-e102eacb951f")
+		)
+		(pin "14"
+			(uuid "b519bded-1cb7-4c17-9135-2f232241c9b4")
+		)
+		(pin "10"
+			(uuid "b6538dde-c6c9-4052-a31e-175ab1e607cd")
+		)
+		(pin "15"
+			(uuid "3dd444a6-ec96-4529-a641-62993c9cbce8")
+		)
+		(pin "2"
+			(uuid "bf7514de-575e-4b5e-bd79-4d238793ac63")
+		)
+		(pin "1"
+			(uuid "f6f1b012-d525-4cc6-ac89-3eafbd157a21")
+		)
+		(pin "4"
+			(uuid "e7bdfa09-1f17-4918-a10d-9cf8598cf892")
+		)
+		(pin "5"
+			(uuid "80c9ea07-91ff-47dc-aad3-324a747bd8bb")
+		)
+		(pin "7"
+			(uuid "ba7d1dbe-6697-495e-a109-fde27d56d24f")
+		)
+		(pin "8"
+			(uuid "f6ca5b59-13b0-45ec-ba12-31119cb61a19")
+		)
+		(pin "3"
+			(uuid "ded0ad9b-9b47-4e55-a696-937449ed4b6a")
+		)
+		(pin "9"
+			(uuid "4aa7fe06-4c9e-422d-8f95-d1d28bcebf4a")
+		)
+		(pin "11"
+			(uuid "e93d4952-f215-41a4-ac9d-f0d391023b0b")
+		)
+		(pin "12"
+			(uuid "625c949f-df2c-443b-859f-77ed552a724a")
+		)
+		(pin "13"
+			(uuid "4447a932-1776-4373-90f8-fa4eec6906e0")
+		)
+		(pin "16"
+			(uuid "17565fa2-9383-44ca-aefa-035a3ff1d3d1")
+		)
+		(pin "23"
+			(uuid "b6496ca1-2cd4-4a79-8050-3ca7c0a0644a")
+		)
+		(pin "20"
+			(uuid "aaf190d0-8afd-461c-9089-3331e28fa4bb")
+		)
+		(pin "24"
+			(uuid "85545242-75e1-4e3f-b6d1-601933ff609b")
+		)
+		(pin "19"
+			(uuid "2a2a8464-46f8-48b2-8d88-448d69e31090")
+		)
+		(pin "22"
+			(uuid "92100906-36aa-4fc7-9db1-975f1b189733")
+		)
+		(pin "18"
+			(uuid "7182a47a-4d2c-4cb6-b1ab-968bf0ec9f5e")
+		)
+		(pin "21"
+			(uuid "db801f92-7830-4e48-b925-4b535c793b22")
+		)
+		(pin "26"
+			(uuid "5fdaf42e-58c8-457d-9d9e-8df7ca3417d1")
+		)
+		(pin "25"
+			(uuid "61fa4454-02d2-450a-ade4-352101f0dc10")
+		)
+		(instances
+			(project ""
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "U1")
+					(unit 3)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_NPN")
+		(at 344.17 110.49 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "52c45a88-a2bb-4725-bef1-82f5c60069dd")
+		(property "Reference" "Q37"
+			(at 339.09 109.2199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_NPN"
+			(at 339.09 111.7599 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 339.09 107.95 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 344.17 110.49 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 344.17 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6b1d81dc-4eaf-4082-9b7e-b3a13962fe99")
+		)
+		(pin "2"
+			(uuid "a4518c4a-5814-4df9-945d-920616c191fe")
+		)
+		(pin "3"
+			(uuid "cf6a2f98-6122-4b18-93f7-2e7249b3a6d9")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_Diode")
+		(at 255.27 107.95 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "547d27d0-ea91-4acc-8881-1e9644491b08")
+		(property "Reference" "D3"
+			(at 259.08 106.7343 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_Diode"
+			(at 259.08 109.2743 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 255.27 107.95 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 255.27 107.95 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 255.27 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e35cfc3d-22fe-43da-9b8d-c22cfcf16c04")
+		)
+		(pin "2"
+			(uuid "52d688ff-0f22-4537-a966-6713ddb08cd0")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "D3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_NPN")
+		(at 40.64 147.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "55d8ec40-1aff-4c5f-b520-56a3b4e1d137")
+		(property "Reference" "Q10"
+			(at 45.72 146.0499 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_NPN"
+			(at 45.72 148.5899 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 45.72 144.78 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40.64 147.32 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 40.64 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "7a7c458d-8993-4dc9-af86-f30e1fe69a1d")
+		)
+		(pin "1"
+			(uuid "8368522a-8c6a-49af-8bbc-eeaa93ab79d0")
+		)
+		(pin "3"
+			(uuid "a1e7ff91-266d-488e-9fb5-eeac90b8e216")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_Diode")
+		(at 323.85 113.03 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "67f35d7f-4251-42b6-8696-a866063d55f2")
+		(property "Reference" "D4"
+			(at 327.66 111.8143 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_Diode"
+			(at 327.66 114.3543 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 323.85 113.03 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 323.85 113.03 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 323.85 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "449691a9-2d68-4b12-abaf-661e82aad711")
+		)
+		(pin "2"
+			(uuid "27190dbe-56cc-473e-8760-3b89360a16a3")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "D4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 45.72 95.25 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "688ca9a1-206b-4958-a730-9cea05e9c62e")
+		(property "Reference" "Q2"
+			(at 40.64 93.9799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 40.64 96.5199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 40.64 97.79 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 95.25 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 45.72 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2881ebd5-f9b4-4033-8a08-e7d7d9910482")
+		)
+		(pin "2"
+			(uuid "40d99c44-b75f-4af1-8fcb-35ea7951ced7")
+		)
+		(pin "3"
+			(uuid "42f59a05-4053-48e2-83f0-0757b627d4a5")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:Q2N2222")
+		(at 226.06 161.29 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "68fbf280-3e37-4272-aef1-8aa38ac8288e")
+		(property "Reference" "Q22"
+			(at 231.14 160.0199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q2N2222"
+			(at 231.14 162.5599 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 231.14 158.75 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 161.29 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 226.06 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "010e7145-f46d-4ade-973b-b508acecaa6e")
+		)
+		(pin "3"
+			(uuid "aece4b26-5173-4d16-987e-ed84e05a4ef6")
+		)
+		(pin "2"
+			(uuid "4cde7f26-4c75-4dfb-a562-e0e3ea2657c4")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Sources:dc")
+		(at 24.13 102.87 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6c75f2f2-f45c-45e6-b53f-898fc2f94ca3")
+		(property "Reference" "I1"
+			(at 29.21 100.3299 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100u"
+			(at 29.21 102.8699 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "R1"
+			(at 29.21 105.4099 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 24.13 102.87 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 24.13 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "b5036696-e4e7-497a-b3c8-e83b8d53cefd")
+		)
+		(pin "1"
+			(uuid "907fa7c6-b8cd-48bc-9ce9-f8b3209cad0e")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "I1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:resistor")
+		(at 273.05 92.71 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "70d02ec3-a08c-4b70-97ad-3d1c6a6d1829")
+		(property "Reference" "R11"
+			(at 274.32 90.1699 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1k"
+			(at 274.32 92.7099 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 273.558 91.44 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 91.44 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 273.05 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "991dcbaf-bc55-4633-b647-faaee2a3037c")
+		)
+		(pin "2"
+			(uuid "3e498069-e498-4ef9-ad16-95c2e8663d17")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Miscellaneous:PORT")
+		(at 185.42 180.34 90)
+		(unit 4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "74a70b09-4e49-41ad-9f0e-72653220007e")
+		(property "Reference" "U1"
+			(at 187.96 179.07 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "PORT"
+			(at 187.96 180.34 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 185.42 180.34 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 180.34 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 185.42 180.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "17"
+			(uuid "5bada85b-7277-49be-a41c-871533e848bf")
+		)
+		(pin "6"
+			(uuid "4a8088de-a8a5-4057-b597-e102eacb951f")
+		)
+		(pin "14"
+			(uuid "b519bded-1cb7-4c17-9135-2f232241c9b4")
+		)
+		(pin "10"
+			(uuid "b6538dde-c6c9-4052-a31e-175ab1e607cd")
+		)
+		(pin "15"
+			(uuid "3dd444a6-ec96-4529-a641-62993c9cbce8")
+		)
+		(pin "2"
+			(uuid "bf7514de-575e-4b5e-bd79-4d238793ac63")
+		)
+		(pin "1"
+			(uuid "f6f1b012-d525-4cc6-ac89-3eafbd157a21")
+		)
+		(pin "4"
+			(uuid "e7bdfa09-1f17-4918-a10d-9cf8598cf892")
+		)
+		(pin "5"
+			(uuid "80c9ea07-91ff-47dc-aad3-324a747bd8bb")
+		)
+		(pin "7"
+			(uuid "ba7d1dbe-6697-495e-a109-fde27d56d24f")
+		)
+		(pin "8"
+			(uuid "f6ca5b59-13b0-45ec-ba12-31119cb61a19")
+		)
+		(pin "3"
+			(uuid "ded0ad9b-9b47-4e55-a696-937449ed4b6a")
+		)
+		(pin "9"
+			(uuid "4aa7fe06-4c9e-422d-8f95-d1d28bcebf4a")
+		)
+		(pin "11"
+			(uuid "e93d4952-f215-41a4-ac9d-f0d391023b0b")
+		)
+		(pin "12"
+			(uuid "625c949f-df2c-443b-859f-77ed552a724a")
+		)
+		(pin "13"
+			(uuid "4447a932-1776-4373-90f8-fa4eec6906e0")
+		)
+		(pin "16"
+			(uuid "17565fa2-9383-44ca-aefa-035a3ff1d3d1")
+		)
+		(pin "23"
+			(uuid "b6496ca1-2cd4-4a79-8050-3ca7c0a0644a")
+		)
+		(pin "20"
+			(uuid "aaf190d0-8afd-461c-9089-3331e28fa4bb")
+		)
+		(pin "24"
+			(uuid "85545242-75e1-4e3f-b6d1-601933ff609b")
+		)
+		(pin "19"
+			(uuid "2a2a8464-46f8-48b2-8d88-448d69e31090")
+		)
+		(pin "22"
+			(uuid "92100906-36aa-4fc7-9db1-975f1b189733")
+		)
+		(pin "18"
+			(uuid "7182a47a-4d2c-4cb6-b1ab-968bf0ec9f5e")
+		)
+		(pin "21"
+			(uuid "db801f92-7830-4e48-b925-4b535c793b22")
+		)
+		(pin "26"
+			(uuid "5fdaf42e-58c8-457d-9d9e-8df7ca3417d1")
+		)
+		(pin "25"
+			(uuid "61fa4454-02d2-450a-ade4-352101f0dc10")
+		)
+		(instances
+			(project ""
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "U1")
+					(unit 4)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 83.82 129.54 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "76de44ab-464c-4347-9c65-833d6164826e")
+		(property "Reference" "Q12"
+			(at 78.74 130.8101 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 78.74 128.2701 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 78.74 132.08 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 83.82 129.54 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 83.82 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "43ce9efe-fe56-415b-b496-bc452d0cec2e")
+		)
+		(pin "2"
+			(uuid "16f4ec56-192e-4ca1-a5e6-39be86b0d972")
+		)
+		(pin "3"
+			(uuid "a321f098-e2bd-4354-98e2-0f065e2da857")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 288.29 134.62 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7a44134f-fa1d-4577-bb07-29efaba6b01c")
+		(property "Reference" "Q31"
+			(at 283.21 135.8901 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 283.21 133.3501 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 283.21 137.16 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 288.29 134.62 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 288.29 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bc7a36d0-36ca-408d-92bb-bacabd95cf6b")
+		)
+		(pin "2"
+			(uuid "ba320369-a159-40cf-b90a-f002654a7a83")
+		)
+		(pin "3"
+			(uuid "f7436aec-dc82-45e4-9d3c-46c832df77d2")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_Diode")
+		(at 50.8 102.87 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7bb9fca7-a015-49c1-9f06-3958003da30e")
+		(property "Reference" "D2"
+			(at 54.61 101.6543 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_Diode"
+			(at 54.61 104.1943 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 50.8 102.87 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 102.87 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 50.8 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "95b866d4-6c34-48d5-8a00-19efd5cb3e73")
+		)
+		(pin "2"
+			(uuid "cfaee670-40ba-4404-a942-feeb0a301044")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "D2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_NPN")
+		(at 97.79 147.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7c7cbd19-57c3-421f-b286-365ac5379ba8")
+		(property "Reference" "Q13"
+			(at 102.87 146.0499 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_NPN"
+			(at 102.87 148.5899 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 102.87 144.78 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 97.79 147.32 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 97.79 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "d53a8aed-921a-4eb1-8900-f195c4836364")
+		)
+		(pin "1"
+			(uuid "804195d5-8cd0-454b-812d-4d2d3f9dd62b")
+		)
+		(pin "3"
+			(uuid "8e810fe3-3f0a-437f-98a9-84e204f6c447")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Miscellaneous:PORT")
+		(at 391.16 87.63 180)
+		(unit 8)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7e45cac1-e36d-41b7-b15a-a0e6cddf01dc")
+		(property "Reference" "U1"
+			(at 391.16 90.17 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PORT"
+			(at 389.89 90.17 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 391.16 87.63 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 391.16 87.63 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 391.16 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "17"
+			(uuid "5bada85b-7277-49be-a41c-871533e848bf")
+		)
+		(pin "6"
+			(uuid "4a8088de-a8a5-4057-b597-e102eacb951f")
+		)
+		(pin "14"
+			(uuid "b519bded-1cb7-4c17-9135-2f232241c9b4")
+		)
+		(pin "10"
+			(uuid "b6538dde-c6c9-4052-a31e-175ab1e607cd")
+		)
+		(pin "15"
+			(uuid "3dd444a6-ec96-4529-a641-62993c9cbce8")
+		)
+		(pin "2"
+			(uuid "bf7514de-575e-4b5e-bd79-4d238793ac63")
+		)
+		(pin "1"
+			(uuid "f6f1b012-d525-4cc6-ac89-3eafbd157a21")
+		)
+		(pin "4"
+			(uuid "e7bdfa09-1f17-4918-a10d-9cf8598cf892")
+		)
+		(pin "5"
+			(uuid "80c9ea07-91ff-47dc-aad3-324a747bd8bb")
+		)
+		(pin "7"
+			(uuid "ba7d1dbe-6697-495e-a109-fde27d56d24f")
+		)
+		(pin "8"
+			(uuid "f6ca5b59-13b0-45ec-ba12-31119cb61a19")
+		)
+		(pin "3"
+			(uuid "ded0ad9b-9b47-4e55-a696-937449ed4b6a")
+		)
+		(pin "9"
+			(uuid "4aa7fe06-4c9e-422d-8f95-d1d28bcebf4a")
+		)
+		(pin "11"
+			(uuid "e93d4952-f215-41a4-ac9d-f0d391023b0b")
+		)
+		(pin "12"
+			(uuid "625c949f-df2c-443b-859f-77ed552a724a")
+		)
+		(pin "13"
+			(uuid "4447a932-1776-4373-90f8-fa4eec6906e0")
+		)
+		(pin "16"
+			(uuid "17565fa2-9383-44ca-aefa-035a3ff1d3d1")
+		)
+		(pin "23"
+			(uuid "b6496ca1-2cd4-4a79-8050-3ca7c0a0644a")
+		)
+		(pin "20"
+			(uuid "aaf190d0-8afd-461c-9089-3331e28fa4bb")
+		)
+		(pin "24"
+			(uuid "85545242-75e1-4e3f-b6d1-601933ff609b")
+		)
+		(pin "19"
+			(uuid "2a2a8464-46f8-48b2-8d88-448d69e31090")
+		)
+		(pin "22"
+			(uuid "92100906-36aa-4fc7-9db1-975f1b189733")
+		)
+		(pin "18"
+			(uuid "7182a47a-4d2c-4cb6-b1ab-968bf0ec9f5e")
+		)
+		(pin "21"
+			(uuid "db801f92-7830-4e48-b925-4b535c793b22")
+		)
+		(pin "26"
+			(uuid "5fdaf42e-58c8-457d-9d9e-8df7ca3417d1")
+		)
+		(pin "25"
+			(uuid "61fa4454-02d2-450a-ade4-352101f0dc10")
+		)
+		(instances
+			(project ""
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "U1")
+					(unit 8)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 116.84 135.89 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "816d2bd6-76ff-46db-b610-ad753e6eda55")
+		(property "Reference" "Q17"
+			(at 121.92 137.1601 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 121.92 134.6201 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 121.92 138.43 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 135.89 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 116.84 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e28b898f-5ace-48c8-bbb3-77f2a9c11533")
+		)
+		(pin "2"
+			(uuid "dcbd2d62-6015-4cdd-b60e-6c879607bea5")
+		)
+		(pin "3"
+			(uuid "9f52a7f4-b4c0-4d76-8d27-a9714a360940")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Miscellaneous:PORT")
+		(at 48.26 72.39 0)
+		(unit 2)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8611d0b3-1aa2-4ae9-b60e-64a98289e7ca")
+		(property "Reference" "U1"
+			(at 48.895 68.58 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Value" "PORT"
+			(at 48.895 69.85 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 48.26 72.39 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 48.26 72.39 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 48.26 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "17"
+			(uuid "5bada85b-7277-49be-a41c-871533e848bf")
+		)
+		(pin "6"
+			(uuid "4a8088de-a8a5-4057-b597-e102eacb951f")
+		)
+		(pin "14"
+			(uuid "b519bded-1cb7-4c17-9135-2f232241c9b4")
+		)
+		(pin "10"
+			(uuid "b6538dde-c6c9-4052-a31e-175ab1e607cd")
+		)
+		(pin "15"
+			(uuid "3dd444a6-ec96-4529-a641-62993c9cbce8")
+		)
+		(pin "2"
+			(uuid "bf7514de-575e-4b5e-bd79-4d238793ac63")
+		)
+		(pin "1"
+			(uuid "f6f1b012-d525-4cc6-ac89-3eafbd157a21")
+		)
+		(pin "4"
+			(uuid "e7bdfa09-1f17-4918-a10d-9cf8598cf892")
+		)
+		(pin "5"
+			(uuid "80c9ea07-91ff-47dc-aad3-324a747bd8bb")
+		)
+		(pin "7"
+			(uuid "ba7d1dbe-6697-495e-a109-fde27d56d24f")
+		)
+		(pin "8"
+			(uuid "f6ca5b59-13b0-45ec-ba12-31119cb61a19")
+		)
+		(pin "3"
+			(uuid "ded0ad9b-9b47-4e55-a696-937449ed4b6a")
+		)
+		(pin "9"
+			(uuid "4aa7fe06-4c9e-422d-8f95-d1d28bcebf4a")
+		)
+		(pin "11"
+			(uuid "e93d4952-f215-41a4-ac9d-f0d391023b0b")
+		)
+		(pin "12"
+			(uuid "625c949f-df2c-443b-859f-77ed552a724a")
+		)
+		(pin "13"
+			(uuid "4447a932-1776-4373-90f8-fa4eec6906e0")
+		)
+		(pin "16"
+			(uuid "17565fa2-9383-44ca-aefa-035a3ff1d3d1")
+		)
+		(pin "23"
+			(uuid "b6496ca1-2cd4-4a79-8050-3ca7c0a0644a")
+		)
+		(pin "20"
+			(uuid "aaf190d0-8afd-461c-9089-3331e28fa4bb")
+		)
+		(pin "24"
+			(uuid "85545242-75e1-4e3f-b6d1-601933ff609b")
+		)
+		(pin "19"
+			(uuid "2a2a8464-46f8-48b2-8d88-448d69e31090")
+		)
+		(pin "22"
+			(uuid "92100906-36aa-4fc7-9db1-975f1b189733")
+		)
+		(pin "18"
+			(uuid "7182a47a-4d2c-4cb6-b1ab-968bf0ec9f5e")
+		)
+		(pin "21"
+			(uuid "db801f92-7830-4e48-b925-4b535c793b22")
+		)
+		(pin "26"
+			(uuid "5fdaf42e-58c8-457d-9d9e-8df7ca3417d1")
+		)
+		(pin "25"
+			(uuid "61fa4454-02d2-450a-ade4-352101f0dc10")
+		)
+		(instances
+			(project ""
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "U1")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 64.77 95.25 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8765482a-4793-44d8-b576-1c61342b5c8b")
+		(property "Reference" "Q3"
+			(at 69.85 96.5201 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 69.85 93.9801 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 69.85 97.79 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 95.25 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 64.77 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9aafb763-cf79-4315-a2fb-098eb6dfbfe4")
+		)
+		(pin "2"
+			(uuid "e8283ab0-2e45-4dd9-af8e-3226c018ebea")
+		)
+		(pin "3"
+			(uuid "e8cdf960-3772-4528-82b6-a3a06fa37731")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 170.18 129.54 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8a54a571-941d-458d-b250-fd0b9bfc4c24")
+		(property "Reference" "Q15"
+			(at 175.26 130.8101 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 175.26 128.2701 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 175.26 132.08 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 129.54 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 170.18 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "75db4ce2-3ce1-4d94-b92a-873871c8c9b9")
+		)
+		(pin "2"
+			(uuid "6ed54617-3599-40e3-bd0a-489ff3c8e4c9")
+		)
+		(pin "3"
+			(uuid "9a8ed736-59d9-410b-8ca8-49100255a3ef")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_Diode")
+		(at 119.38 107.95 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8dd292ba-b11f-4582-94ca-7ab3d6e8ac43")
+		(property "Reference" "D1"
+			(at 123.19 106.7343 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_Diode"
+			(at 123.19 109.2743 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 119.38 107.95 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 107.95 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 119.38 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "09b5507c-a20a-4af6-a87f-d2e2a63faa6a")
+		)
+		(pin "2"
+			(uuid "bd51648e-6b9f-46ba-86a6-29188ce19e5d")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "D1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:capacitor")
+		(at 259.08 170.18 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9179d72b-896e-4976-8d2a-fab1c0aad570")
+		(property "Reference" "C3"
+			(at 262.89 168.9099 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10p"
+			(at 262.89 171.4499 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 258.1148 166.37 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 259.08 170.18 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 259.08 170.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9d57144e-c098-451a-8b82-f13a5e56dc2e")
+		)
+		(pin "2"
+			(uuid "a0967d56-4f93-4a32-a83d-60f990cc02a8")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_NPN")
+		(at 283.21 147.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "94f18fef-c653-43f2-b532-15f358e83930")
+		(property "Reference" "Q30"
+			(at 277.876 149.098 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_NPN"
+			(at 273.304 144.018 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 288.29 144.78 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 283.21 147.32 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 283.21 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "89515da7-9b89-4cf0-bdb3-3ecc9557a48a")
+		)
+		(pin "1"
+			(uuid "ea2cee4d-ceda-442b-b6b4-094f7fc474fe")
+		)
+		(pin "3"
+			(uuid "91b73167-539a-4269-9b7c-78fa1a8581cb")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:resistor")
+		(at 306.07 92.71 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "963908df-c1f4-422a-b16a-9474697c7676")
+		(property "Reference" "R13"
+			(at 307.34 90.1699 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1k"
+			(at 307.34 92.7099 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 306.578 91.44 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 304.8 91.44 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 306.07 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "db2f8217-0873-4213-994c-b9bff337a4a0")
+		)
+		(pin "2"
+			(uuid "853ccb52-7afb-47d7-ae12-e2c422e53be1")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:capacitor")
+		(at 297.18 140.97 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "96a64dbb-9621-4e75-86ba-37f7660fe8da")
+		(property "Reference" "C4"
+			(at 297.18 133.35 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100p"
+			(at 297.18 135.89 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 300.99 140.0048 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 297.18 140.97 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 297.18 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b8e95e0e-5d12-49de-84ac-a4fafbba6edd")
+		)
+		(pin "2"
+			(uuid "06706779-9fe1-4e33-b844-83b39ef97ecf")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 264.16 135.89 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9d03c460-f1f3-44a2-ba9e-93a4f8dff3b7")
+		(property "Reference" "Q27"
+			(at 269.24 137.1601 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 269.24 134.6201 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 269.24 138.43 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 264.16 135.89 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 264.16 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7bc9ec5e-dfd8-495b-98e1-0709378c5fd4")
+		)
+		(pin "2"
+			(uuid "729bfd96-220d-48d1-84f3-1fcdca8cd328")
+		)
+		(pin "3"
+			(uuid "7411550e-0db6-483f-884e-ad3f16b523d2")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:Q2N2222")
+		(at 21.59 138.43 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a11454b5-adfe-4b19-a72a-da0184dc5bd4")
+		(property "Reference" "Q19"
+			(at 26.67 137.1599 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q2N2222"
+			(at 26.67 139.6999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 26.67 135.89 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 21.59 138.43 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 21.59 138.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9a1b33fd-9d83-47fc-9f6e-8c1789aa0b08")
+		)
+		(pin "3"
+			(uuid "9b3d29d3-9194-4e0e-a3f9-b4e0343a72a7")
+		)
+		(pin "2"
+			(uuid "64858e16-3f59-4e17-ae36-216f42d5aa32")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_NPN")
+		(at 245.11 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a15971a8-7f87-4b37-bdca-ec1276b640d1")
+		(property "Reference" "Q24"
+			(at 250.19 151.1299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_NPN"
+			(at 250.19 153.6699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 250.19 149.86 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 245.11 152.4 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 245.11 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "109317e5-95a6-4500-8364-acdbbe20ffb0")
+		)
+		(pin "1"
+			(uuid "a09ddfa4-6ef9-4708-9bcc-ffaf1755887e")
+		)
+		(pin "3"
+			(uuid "b0a78514-34c5-4149-b290-14716f164bdc")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 321.31 100.33 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a2c72f75-5d2a-411f-be7f-db7762226b16")
+		(property "Reference" "Q35"
+			(at 326.39 101.6001 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 326.39 99.0601 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 326.39 102.87 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 321.31 100.33 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 321.31 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "458d18eb-28cd-45da-b65d-c2b145b1b4b7")
+		)
+		(pin "2"
+			(uuid "eef7fba8-b5fa-4093-a54c-cdaaa3ffb21b")
+		)
+		(pin "3"
+			(uuid "88878e0c-e85f-4261-9d91-dd6ce2d7a3b6")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q35")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_NPN")
+		(at 40.64 125.73 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a347d790-2b21-4c73-b904-2d7572950a31")
+		(property "Reference" "Q9"
+			(at 45.72 124.4599 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_NPN"
+			(at 45.72 126.9999 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 45.72 123.19 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40.64 125.73 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 40.64 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "3d43569d-0725-4427-965a-eb2547a8ce65")
+		)
+		(pin "1"
+			(uuid "ca9c76f2-ac85-44c1-93ba-93cee139bcec")
+		)
+		(pin "3"
+			(uuid "9202f384-9432-4d52-acff-2074a8d2c05e")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:Q2N2222")
+		(at 226.06 143.51 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a4029648-fa3d-4773-b634-ad694d72d40b")
+		(property "Reference" "Q21"
+			(at 231.14 142.2399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q2N2222"
+			(at 231.14 144.7799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 231.14 140.97 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 143.51 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 226.06 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "962d0f6a-86f6-4006-81eb-32c6dd6bf632")
+		)
+		(pin "3"
+			(uuid "031da4c6-f3eb-4c31-8720-2d364da1507c")
+		)
+		(pin "2"
+			(uuid "f9194f05-519a-49ec-a559-b4fc60bfa17f")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 302.26 100.33 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "aa1233d2-24af-4ccc-bbcb-563be9423abe")
+		(property "Reference" "Q32"
+			(at 307.34 101.6001 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 307.34 99.0601 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 307.34 102.87 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 302.26 100.33 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 302.26 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "71597c80-8781-4dc1-af2d-81ef1d871fcb")
+		)
+		(pin "2"
+			(uuid "c12b64ec-915b-4127-991d-3b15ec5af2e1")
+		)
+		(pin "3"
+			(uuid "fb4ee995-e64f-485e-8e4d-7ba8d7e90a29")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:resistor")
+		(at 63.5 162.56 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ae6c5b50-9a20-4fd6-b0e7-84edbf4202d8")
+		(property "Reference" "R7"
+			(at 64.77 160.0199 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "2.2k"
+			(at 64.77 162.5599 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 64.008 161.29 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 62.23 161.29 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 63.5 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0c79d28b-1ffe-4c59-b3a7-54f5226373a5")
+		)
+		(pin "2"
+			(uuid "6f94cc93-0a20-4ef8-bf19-c7562b4f6484")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:resistor")
+		(at 153.67 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b0a9f945-5efe-43cf-a0bb-b9d01c0e43a8")
+		(property "Reference" "R5"
+			(at 154.94 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100"
+			(at 154.94 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 154.94 107.188 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 105.41 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 153.67 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "2756fa2f-17dc-44d5-8d14-f871ecd36c94")
+		)
+		(pin "1"
+			(uuid "932267d4-048e-4e92-9494-ec24fe3afe04")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Miscellaneous:PORT")
+		(at 287.02 78.74 0)
+		(unit 5)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b460efa6-115f-4e74-ba1f-8457646deb16")
+		(property "Reference" "U1"
+			(at 287.655 74.93 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Value" "PORT"
+			(at 287.655 76.2 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 287.02 78.74 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 287.02 78.74 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 287.02 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "17"
+			(uuid "5bada85b-7277-49be-a41c-871533e848bf")
+		)
+		(pin "6"
+			(uuid "4a8088de-a8a5-4057-b597-e102eacb951f")
+		)
+		(pin "14"
+			(uuid "b519bded-1cb7-4c17-9135-2f232241c9b4")
+		)
+		(pin "10"
+			(uuid "b6538dde-c6c9-4052-a31e-175ab1e607cd")
+		)
+		(pin "15"
+			(uuid "3dd444a6-ec96-4529-a641-62993c9cbce8")
+		)
+		(pin "2"
+			(uuid "bf7514de-575e-4b5e-bd79-4d238793ac63")
+		)
+		(pin "1"
+			(uuid "f6f1b012-d525-4cc6-ac89-3eafbd157a21")
+		)
+		(pin "4"
+			(uuid "e7bdfa09-1f17-4918-a10d-9cf8598cf892")
+		)
+		(pin "5"
+			(uuid "80c9ea07-91ff-47dc-aad3-324a747bd8bb")
+		)
+		(pin "7"
+			(uuid "ba7d1dbe-6697-495e-a109-fde27d56d24f")
+		)
+		(pin "8"
+			(uuid "f6ca5b59-13b0-45ec-ba12-31119cb61a19")
+		)
+		(pin "3"
+			(uuid "ded0ad9b-9b47-4e55-a696-937449ed4b6a")
+		)
+		(pin "9"
+			(uuid "4aa7fe06-4c9e-422d-8f95-d1d28bcebf4a")
+		)
+		(pin "11"
+			(uuid "e93d4952-f215-41a4-ac9d-f0d391023b0b")
+		)
+		(pin "12"
+			(uuid "625c949f-df2c-443b-859f-77ed552a724a")
+		)
+		(pin "13"
+			(uuid "4447a932-1776-4373-90f8-fa4eec6906e0")
+		)
+		(pin "16"
+			(uuid "17565fa2-9383-44ca-aefa-035a3ff1d3d1")
+		)
+		(pin "23"
+			(uuid "b6496ca1-2cd4-4a79-8050-3ca7c0a0644a")
+		)
+		(pin "20"
+			(uuid "aaf190d0-8afd-461c-9089-3331e28fa4bb")
+		)
+		(pin "24"
+			(uuid "85545242-75e1-4e3f-b6d1-601933ff609b")
+		)
+		(pin "19"
+			(uuid "2a2a8464-46f8-48b2-8d88-448d69e31090")
+		)
+		(pin "22"
+			(uuid "92100906-36aa-4fc7-9db1-975f1b189733")
+		)
+		(pin "18"
+			(uuid "7182a47a-4d2c-4cb6-b1ab-968bf0ec9f5e")
+		)
+		(pin "21"
+			(uuid "db801f92-7830-4e48-b925-4b535c793b22")
+		)
+		(pin "26"
+			(uuid "5fdaf42e-58c8-457d-9d9e-8df7ca3417d1")
+		)
+		(pin "25"
+			(uuid "61fa4454-02d2-450a-ade4-352101f0dc10")
+		)
+		(instances
+			(project ""
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "U1")
+					(unit 5)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_NPN")
+		(at 302.26 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b4974cb6-7666-4ac2-af2d-5b23e4efeb05")
+		(property "Reference" "Q34"
+			(at 307.34 151.1299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_NPN"
+			(at 307.34 153.6699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 307.34 149.86 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 302.26 152.4 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 302.26 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "8e79dc35-021a-48ef-8373-e83116448a7e")
+		)
+		(pin "1"
+			(uuid "d064c117-9939-444f-b136-6c3eaf0da9d2")
+		)
+		(pin "3"
+			(uuid "f38e2ddc-7a13-4f70-b891-65f7ad11a7d1")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q34")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 116.84 95.25 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b5494c2d-6dda-44ec-8c6a-2c50c5ba5544")
+		(property "Reference" "Q5"
+			(at 121.92 96.5201 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 121.92 93.9801 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 121.92 97.79 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 95.25 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 116.84 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8b5678bc-ea52-4ce0-8991-bd18961845a9")
+		)
+		(pin "2"
+			(uuid "399c3f05-bcf0-46c2-b018-8f327a6cbccb")
+		)
+		(pin "3"
+			(uuid "9f46337b-1571-49cc-987a-c368879636bd")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_NPN")
+		(at 78.74 142.24 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b88040ab-75de-4a85-9763-1f8aa0df8ba8")
+		(property "Reference" "Q14"
+			(at 73.406 144.018 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_NPN"
+			(at 68.834 138.938 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 83.82 139.7 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 78.74 142.24 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 78.74 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "6efd549d-b3ac-440e-8094-cd797e48336a")
+		)
+		(pin "1"
+			(uuid "0a5508ba-84a5-4f72-93fe-2860566186a1")
+		)
+		(pin "3"
+			(uuid "d1017c0a-4977-4e48-b766-b963eada22e1")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Miscellaneous:PORT")
+		(at 181.61 119.38 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "be19eece-5a0c-4fc4-a40b-6926b05e9b03")
+		(property "Reference" "U1"
+			(at 184.15 118.11 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "PORT"
+			(at 184.15 119.38 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 181.61 119.38 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 181.61 119.38 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 181.61 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "17"
+			(uuid "5bada85b-7277-49be-a41c-871533e848bf")
+		)
+		(pin "6"
+			(uuid "4a8088de-a8a5-4057-b597-e102eacb951f")
+		)
+		(pin "14"
+			(uuid "b519bded-1cb7-4c17-9135-2f232241c9b4")
+		)
+		(pin "10"
+			(uuid "b6538dde-c6c9-4052-a31e-175ab1e607cd")
+		)
+		(pin "15"
+			(uuid "3dd444a6-ec96-4529-a641-62993c9cbce8")
+		)
+		(pin "2"
+			(uuid "bf7514de-575e-4b5e-bd79-4d238793ac63")
+		)
+		(pin "1"
+			(uuid "f6f1b012-d525-4cc6-ac89-3eafbd157a21")
+		)
+		(pin "4"
+			(uuid "e7bdfa09-1f17-4918-a10d-9cf8598cf892")
+		)
+		(pin "5"
+			(uuid "80c9ea07-91ff-47dc-aad3-324a747bd8bb")
+		)
+		(pin "7"
+			(uuid "ba7d1dbe-6697-495e-a109-fde27d56d24f")
+		)
+		(pin "8"
+			(uuid "f6ca5b59-13b0-45ec-ba12-31119cb61a19")
+		)
+		(pin "3"
+			(uuid "ded0ad9b-9b47-4e55-a696-937449ed4b6a")
+		)
+		(pin "9"
+			(uuid "4aa7fe06-4c9e-422d-8f95-d1d28bcebf4a")
+		)
+		(pin "11"
+			(uuid "e93d4952-f215-41a4-ac9d-f0d391023b0b")
+		)
+		(pin "12"
+			(uuid "625c949f-df2c-443b-859f-77ed552a724a")
+		)
+		(pin "13"
+			(uuid "4447a932-1776-4373-90f8-fa4eec6906e0")
+		)
+		(pin "16"
+			(uuid "17565fa2-9383-44ca-aefa-035a3ff1d3d1")
+		)
+		(pin "23"
+			(uuid "b6496ca1-2cd4-4a79-8050-3ca7c0a0644a")
+		)
+		(pin "20"
+			(uuid "aaf190d0-8afd-461c-9089-3331e28fa4bb")
+		)
+		(pin "24"
+			(uuid "85545242-75e1-4e3f-b6d1-601933ff609b")
+		)
+		(pin "19"
+			(uuid "2a2a8464-46f8-48b2-8d88-448d69e31090")
+		)
+		(pin "22"
+			(uuid "92100906-36aa-4fc7-9db1-975f1b189733")
+		)
+		(pin "18"
+			(uuid "7182a47a-4d2c-4cb6-b1ab-968bf0ec9f5e")
+		)
+		(pin "21"
+			(uuid "db801f92-7830-4e48-b925-4b535c793b22")
+		)
+		(pin "26"
+			(uuid "5fdaf42e-58c8-457d-9d9e-8df7ca3417d1")
+		)
+		(pin "25"
+			(uuid "61fa4454-02d2-450a-ade4-352101f0dc10")
+		)
+		(instances
+			(project ""
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:capacitor")
+		(at 92.71 135.89 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c663d525-6113-488f-a339-fe1958d583e2")
+		(property "Reference" "C1"
+			(at 92.71 128.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100p"
+			(at 92.71 130.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 96.52 134.9248 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 92.71 135.89 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 92.71 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7f3027c6-c0b6-4039-a31f-43e1a5edeb47")
+		)
+		(pin "2"
+			(uuid "253b0fb1-d943-464b-bdf5-f2ac21faf924")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:resistor")
+		(at 350.52 128.27 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "cfdcba74-3c8e-48a5-ac80-701e3c314a94")
+		(property "Reference" "R15"
+			(at 351.79 125.7299 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10k"
+			(at 351.79 128.2699 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 351.028 127 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.25 127 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 350.52 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "b4ab1094-2d92-4ed9-a2d6-45c1c973ab31")
+		)
+		(pin "1"
+			(uuid "77527f8d-4ed3-46c4-b305-8269151fb9b2")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "R15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 59.69 130.81 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d0a7abef-b19b-4de9-ad2c-5dc6ab5aafc9")
+		(property "Reference" "Q11"
+			(at 64.77 132.0801 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 64.77 129.5401 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 64.77 133.35 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 59.69 130.81 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 59.69 130.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "92cfad0c-fc5d-4162-bdbf-87c7b453cfd2")
+		)
+		(pin "2"
+			(uuid "a97b2f10-3849-4b6e-8632-a8913c1f52c2")
+		)
+		(pin "3"
+			(uuid "fb7efb0b-09a2-43a2-abec-289eb217801f")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:resistor")
+		(at 82.55 162.56 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d1861711-84a1-4001-8460-bfe7095f587a")
+		(property "Reference" "R6"
+			(at 83.82 160.0199 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "2.2k"
+			(at 83.82 162.5599 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 83.058 161.29 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 161.29 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 82.55 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "99a4c930-fbf6-4a69-bfae-fc545c09ac17")
+		)
+		(pin "2"
+			(uuid "997f4b34-7dc8-4a6a-be2e-8cfffe7f26e1")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:resistor")
+		(at 101.6 87.63 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d8713cc6-1c10-4c94-ae77-dc98d658a909")
+		(property "Reference" "R3"
+			(at 102.87 85.0899 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1k"
+			(at 102.87 87.6299 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 102.108 86.36 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 100.33 86.36 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 101.6 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "de10d331-fe06-4b20-98f3-d6859c83ac98")
+		)
+		(pin "2"
+			(uuid "4004d107-b039-4768-b0ae-7f7edb9287fe")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 142.24 135.89 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "dd4025d4-b84d-49a5-9af6-5e7c7cee5bb3")
+		(property "Reference" "Q16"
+			(at 147.32 137.1601 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 147.32 134.6201 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 147.32 138.43 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 135.89 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 142.24 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7f2dd0c6-6fde-46f8-a0da-d647a3306f84")
+		)
+		(pin "2"
+			(uuid "d39a7082-e6cc-4deb-a424-2ff997dc9a8e")
+		)
+		(pin "3"
+			(uuid "c1aeb955-2a63-46a4-927c-a81b3d55c42f")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:resistor")
+		(at 358.14 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "de0a6589-43a2-4091-b9c8-47ddf5795207")
+		(property "Reference" "R16"
+			(at 359.41 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100"
+			(at 359.41 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 359.41 112.268 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 359.41 110.49 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 358.14 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "5294aa1c-a0e3-4b10-99e7-cf8183219b5e")
+		)
+		(pin "1"
+			(uuid "d2b930c0-bad5-42f9-99a8-5d97c783a42c")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "R16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 97.79 95.25 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e9bae4f3-2ae8-48c2-b3f3-79ddc11fcc3d")
+		(property "Reference" "Q4"
+			(at 102.87 96.5201 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 102.87 93.9801 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 102.87 97.79 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 97.79 95.25 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 97.79 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b55974f5-bd23-41d4-af32-81911924ae16")
+		)
+		(pin "2"
+			(uuid "c70b73cb-ac04-42ad-b364-3b5d1ad62906")
+		)
+		(pin "3"
+			(uuid "f602aa9c-f1df-4462-86af-06ebbddec411")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 97.79 111.76 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ec7fede5-de60-47ae-9276-a1a927090b85")
+		(property "Reference" "Q7"
+			(at 102.87 113.0301 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 102.87 110.4901 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 102.87 114.3 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 97.79 111.76 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 97.79 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a68e66db-aaac-4f2b-b3e6-e0c68e4d85be")
+		)
+		(pin "2"
+			(uuid "2241188a-2a90-44b7-83bc-175bcf1d7b04")
+		)
+		(pin "3"
+			(uuid "402f2e18-d41e-4bbc-aa76-0f214851a214")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 252.73 119.38 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f0055967-52ce-402e-8410-8fcdaf77a466")
+		(property "Reference" "Q26"
+			(at 257.81 120.6501 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 257.81 118.1101 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 257.81 121.92 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 252.73 119.38 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 252.73 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7ddd40e6-7c01-4720-8526-c8edac10d285")
+		)
+		(pin "2"
+			(uuid "7234551c-88c7-4513-80e8-9759940ec25f")
+		)
+		(pin "3"
+			(uuid "b6c642bb-939b-417a-8c01-40966c9f2c55")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Miscellaneous:PORT")
+		(at 386.08 111.76 270)
+		(unit 7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f1544356-b789-4745-99ec-1aab669d489a")
+		(property "Reference" "U1"
+			(at 388.62 111.76 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PORT"
+			(at 388.62 113.03 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 386.08 111.76 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 386.08 111.76 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 386.08 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "17"
+			(uuid "5bada85b-7277-49be-a41c-871533e848bf")
+		)
+		(pin "6"
+			(uuid "4a8088de-a8a5-4057-b597-e102eacb951f")
+		)
+		(pin "14"
+			(uuid "b519bded-1cb7-4c17-9135-2f232241c9b4")
+		)
+		(pin "10"
+			(uuid "b6538dde-c6c9-4052-a31e-175ab1e607cd")
+		)
+		(pin "15"
+			(uuid "3dd444a6-ec96-4529-a641-62993c9cbce8")
+		)
+		(pin "2"
+			(uuid "bf7514de-575e-4b5e-bd79-4d238793ac63")
+		)
+		(pin "1"
+			(uuid "f6f1b012-d525-4cc6-ac89-3eafbd157a21")
+		)
+		(pin "4"
+			(uuid "e7bdfa09-1f17-4918-a10d-9cf8598cf892")
+		)
+		(pin "5"
+			(uuid "80c9ea07-91ff-47dc-aad3-324a747bd8bb")
+		)
+		(pin "7"
+			(uuid "ba7d1dbe-6697-495e-a109-fde27d56d24f")
+		)
+		(pin "8"
+			(uuid "f6ca5b59-13b0-45ec-ba12-31119cb61a19")
+		)
+		(pin "3"
+			(uuid "ded0ad9b-9b47-4e55-a696-937449ed4b6a")
+		)
+		(pin "9"
+			(uuid "4aa7fe06-4c9e-422d-8f95-d1d28bcebf4a")
+		)
+		(pin "11"
+			(uuid "e93d4952-f215-41a4-ac9d-f0d391023b0b")
+		)
+		(pin "12"
+			(uuid "625c949f-df2c-443b-859f-77ed552a724a")
+		)
+		(pin "13"
+			(uuid "4447a932-1776-4373-90f8-fa4eec6906e0")
+		)
+		(pin "16"
+			(uuid "17565fa2-9383-44ca-aefa-035a3ff1d3d1")
+		)
+		(pin "23"
+			(uuid "b6496ca1-2cd4-4a79-8050-3ca7c0a0644a")
+		)
+		(pin "20"
+			(uuid "aaf190d0-8afd-461c-9089-3331e28fa4bb")
+		)
+		(pin "24"
+			(uuid "85545242-75e1-4e3f-b6d1-601933ff609b")
+		)
+		(pin "19"
+			(uuid "2a2a8464-46f8-48b2-8d88-448d69e31090")
+		)
+		(pin "22"
+			(uuid "92100906-36aa-4fc7-9db1-975f1b189733")
+		)
+		(pin "18"
+			(uuid "7182a47a-4d2c-4cb6-b1ab-968bf0ec9f5e")
+		)
+		(pin "21"
+			(uuid "db801f92-7830-4e48-b925-4b535c793b22")
+		)
+		(pin "26"
+			(uuid "5fdaf42e-58c8-457d-9d9e-8df7ca3417d1")
+		)
+		(pin "25"
+			(uuid "61fa4454-02d2-450a-ade4-352101f0dc10")
+		)
+		(instances
+			(project ""
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "U1")
+					(unit 7)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:resistor")
+		(at 146.05 123.19 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f4728db4-74e7-4756-846b-37d52eaaec4f")
+		(property "Reference" "R8"
+			(at 147.32 120.6499 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10k"
+			(at 147.32 123.1899 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 146.558 121.92 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 121.92 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 146.05 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "ac114310-369f-4861-b872-fde0e9aacffc")
+		)
+		(pin "1"
+			(uuid "d5cab3eb-01f3-42ee-b6f2-22cd731f5cc7")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 346.71 140.97 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f76ebbd2-eff7-4ef9-851c-6f1cf729dcf5")
+		(property "Reference" "Q38"
+			(at 351.79 142.2401 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 351.79 139.7001 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 351.79 143.51 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 346.71 140.97 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 346.71 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "15dea115-bacc-47a3-bed9-72219b63a228")
+		)
+		(pin "2"
+			(uuid "cfb733b3-275e-4289-9bb4-382307a4ed1d")
+		)
+		(pin "3"
+			(uuid "b4a49eb4-baac-44df-8034-74ee5a9668a6")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:resistor")
+		(at 44.45 87.63 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "fa225a7c-5ca6-4fdb-8700-ba8321b522d9")
+		(property "Reference" "R1"
+			(at 45.72 85.0899 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1k"
+			(at 45.72 87.6299 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 44.958 86.36 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 43.18 86.36 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 44.45 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8ccd5205-bf78-44fe-8f73-cd1c55dbe103")
+		)
+		(pin "2"
+			(uuid "542fccaf-4fb4-4fbd-9ac4-922189d66a73")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Sources:dc")
+		(at 228.6 107.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "fa5a72f7-c4f3-430e-8a32-5d6a4411fe4a")
+		(property "Reference" "I2"
+			(at 233.68 105.4099 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100u"
+			(at 233.68 107.9499 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "R1"
+			(at 233.68 110.4899 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 228.6 107.95 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 228.6 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "49f94c73-c1d0-4359-9c65-0079a062eabb")
+		)
+		(pin "1"
+			(uuid "c0ec9a9a-14c6-468f-bd99-a1f2a08bddfb")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "I2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:eSim_PNP")
+		(at 374.65 134.62 0)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "fc336669-5445-416c-ad64-94ff5cda2e9f")
+		(property "Reference" "Q40"
+			(at 379.73 135.8901 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "eSim_PNP"
+			(at 379.73 133.3501 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 379.73 137.16 0)
+			(effects
+				(font
+					(size 0.7366 0.7366)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 374.65 134.62 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 374.65 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1f854471-170c-47ba-b748-66deab789b4f")
+		)
+		(pin "2"
+			(uuid "0843de4b-e217-4428-8676-3d96ecb5d3f7")
+		)
+		(pin "3"
+			(uuid "71367394-daed-4b06-b701-907af0dafc45")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "Q40")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eSim_Devices:resistor")
+		(at 68.58 87.63 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "fc609194-2717-4174-8ed5-762b4c3deb2c")
+		(property "Reference" "R2"
+			(at 69.85 85.0899 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1k"
+			(at 69.85 87.6299 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 69.088 86.36 0)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 67.31 86.36 90)
+			(effects
+				(font
+					(size 0.762 0.762)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 68.58 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ab5047c7-5d29-4882-b0f1-7cc60d804348")
+		)
+		(pin "2"
+			(uuid "ee5a43ff-8713-4d0b-a0ff-d7eadda59fdf")
+		)
+		(instances
+			(project "TDA2320"
+				(path "/a3e80a57-fd7a-4da4-aa50-850792c607b2"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
