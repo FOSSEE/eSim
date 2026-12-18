@@ -1233,7 +1233,10 @@ def check_esim(target_version):
         if p.exists():
             ver = get_state_version("esim") or "unknown"
             tv  = target_version if target_version != "none" else "latest"
-            if tv in ("latest", "none") or tv == ver:
+            # An eSim the Tool Manager did not install has no recorded version.
+            # That is "version unknown", not proof of a different version
+            # (check_kicad and check_ngspice treat it the same way).
+            if tv in ("latest", "none") or tv == ver or ver == "unknown":
                 print_status("installed", ver, tv)
             else:
                 print_status("wrong_version", ver, tv)
