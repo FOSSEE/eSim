@@ -365,8 +365,12 @@ def extract_ports(verilog_code, top=None):
     if not module_name:
         return None, []
     ports = _ports_hdlparse(verilog_code, module_name)
-    if not ports:
-        ports = _ports_regex(strip_comments(verilog_code), module_name)
+    regex_ports = _ports_regex(strip_comments(verilog_code), module_name)
+    # hdlparse skips ports declared on the ``module name(`` line itself: none
+    # when the whole header is one line, some when it continues below (#678).
+    # Use the in-house parser when it finds every port hdlparse found and more.
+    if {p[1] for p in ports} < {p[1] for p in regex_ports}:
+        ports = regex_ports
     return module_name, ports
 
 

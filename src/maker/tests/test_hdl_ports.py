@@ -59,3 +59,23 @@ def test_generate_stub_reset_stimulus():
     name, ports = extract_ports(COUNTER)
     tb = generate_stub_testbench(name, ports)
     assert 'rst = 1;' in tb
+
+
+# Issue #678: hdlparse skips ports declared on the ``module name(`` line.
+# Every layout must yield all three ports, whichever parser runs.
+_HEADERS_678 = {
+    "separate_lines": "module dut(\n    input clk,\n    input rst,\n"
+                      "    output [2:0] light_S4\n);\nendmodule\n",
+    "some_on_module_line": "module dut(input clk, input rst,\n"
+                           "           output [2:0] light_S4);\nendmodule\n",
+    "one_line": "module dut(input clk, input rst, output [2:0] light_S4);\n"
+                "endmodule\n",
+}
+
+
+@pytest.mark.parametrize("layout", sorted(_HEADERS_678))
+def test_extract_ports_keeps_ports_on_module_line(layout):
+    name, ports = extract_ports(_HEADERS_678[layout])
+    assert name == 'dut'
+    assert ports == [('input', 'clk', ''), ('input', 'rst', ''),
+                     ('output', 'light_S4', '[2:0]')]
