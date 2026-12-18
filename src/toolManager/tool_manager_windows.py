@@ -100,6 +100,11 @@ def _get_package(filename, url, label=""):
         print(f"[LOCAL] Using cached: {filename}", flush=True)
         return local
     dest = DOWNLOAD_DIR / filename
+    # Download under a temporary name and rename only once it is complete.
+    # A download killed part-way (window closed, timeout) used to leave a
+    # truncated file under the final name, which every later run then reused
+    # as the "cached" installer.
+    partial = DOWNLOAD_DIR / (filename + ".part")
     print(f"[DOWNLOAD] {label or filename}", flush=True)
     try:
         def _hook(n, bs, total):
@@ -108,13 +113,18 @@ def _get_package(filename, url, label=""):
                 mb  = min(n * bs, total) / (1024*1024)
                 tot = total / (1024*1024)
                 print(f"[DOWNLOAD] {pct:.1f}% ({mb:.1f}/{tot:.1f} MB)", flush=True)
-        urllib.request.urlretrieve(url, dest, _hook)
+        # urlretrieve raises ContentTooShortError if the server sent fewer
+        # bytes than it announced, so a short read never gets renamed.
+        urllib.request.urlretrieve(url, partial, _hook)
+        os.replace(partial, dest)
         print("[OK] Download complete", flush=True)
         return dest
     except Exception as e:
         print(f"[ERROR] Download failed: {e}", flush=True)
-        if dest.exists():
-            dest.unlink()
+        try:
+            partial.unlink()
+        except OSError:
+            pass
         return None
 
 
