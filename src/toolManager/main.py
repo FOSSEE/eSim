@@ -804,7 +804,7 @@ class ToolManagerWindow(QMainWindow):
                 self, "Installation Complete",
                 f"{mode_name} installed successfully!\n\n"
                 "All tools are ready to use.\n"
-                "Click Refresh in the status bar to update version display."
+                "The status bar is being updated."
             )
         else:
             self.progress_log.setText(
@@ -887,7 +887,7 @@ class ToolManagerWindow(QMainWindow):
             QMessageBox.information(
                 self, "Uninstall Complete",
                 f"{label} removed successfully.\n\n"
-                "Click Refresh to update the status display."
+                "The status bar is being updated."
             )
         else:
             self.progress_log.setText(
