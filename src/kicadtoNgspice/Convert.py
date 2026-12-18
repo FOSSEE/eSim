@@ -329,26 +329,17 @@ class Convert:
 
             elif self.variable == 'TRAN':
                 self.no = 0
-                self.writefile.write(".tran" +
-                                     ' ' +
-                                     str(self.defaultvalue(
-                                         self.tran_entry_var[self.no +
-                                                             1].text())) +
-                                     self.converttosciform(
-                                         self.trans_parameter[self.no +
-                                                              1]) +
-                                     ' ' +
-                                     str(self.defaultvalue(
-                                         self.tran_entry_var[self.no +
-                                                             2].text())) +
-                                     self.converttosciform(
-                                         self.trans_parameter[self.no +
-                                                              2]) +
-                                     ' ' +
-                                     str(self.defaultvalue(
-                                         self.tran_entry_var[self.no].text())) +
-                                     self.converttosciform(
-                                         self.trans_parameter[self.no]))
+                step = self._format_analysis_value(
+                    self.tran_entry_var[self.no + 1].text(),
+                    self.trans_parameter[self.no + 1])
+                stop = self._format_analysis_value(
+                    self.tran_entry_var[self.no + 2].text(),
+                    self.trans_parameter[self.no + 2])
+                start = self._format_analysis_value(
+                    self.tran_entry_var[self.no].text(),
+                    self.trans_parameter[self.no])
+                self.writefile.write(".tran " + step + ' ' +
+                                     stop + ' ' + start)
 
             else:
                 pass
@@ -370,6 +361,19 @@ class Convert:
             return "e-12"
         else:
             return "e-00"
+
+    def _format_analysis_value(self, value, unit):
+        val = str(self.defaultvalue(value)).strip()
+        suffix = self.converttosciform(unit)
+        if 'e' in val.lower():
+            try:
+                base = float(val)
+                if suffix == "e-00":
+                    return val
+                return "{:g}".format(base * float("1" + suffix))
+            except ValueError:
+                pass
+        return val + suffix
 
     def defaultvalue(self, value):
         """
