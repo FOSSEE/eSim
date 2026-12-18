@@ -1,0 +1,105 @@
+* mc1488 (esim netlist via kicad-cli kicadxml)
+
+.include NPN.lib
+.include PNP.lib
+.include D.lib
+d2 net__d2_a inputa 1N4148
+d3 net__d3_a vcc 1N4148
+d4 vee net__d3_a 1N4148
+d5 net__d3_a net__d5_k 1N4148
+d6 net__d5_k net__d3_a 1N4148
+d7 net__d7_a net__d5_k 1N4148
+d8 net__d2_a net__d8_k 1N4148
+d9 net__d8_k net__d9_k 1N4148
+d10 net__d10_a inputc1 1N4148
+d11 net__d10_a inpitc2 1N4148
+d12 net__d10_a net__d12_k 1N4148
+d13 net__d12_k net__d13_k 1N4148
+d14 net__d14_a net__d14_k 1N4148
+d15 net__d14_k net__d15_k 1N4148
+d16 net__d15_k net__d14_k 1N4148
+d17 net__d15_k vcc 1N4148
+d18 vee net__d15_k 1N4148
+d19 net__d19_a inputb1 1N4148
+d20 net__d19_a inputb2 1N4148
+d21 net__d19_a net__d21_k 1N4148
+d22 net__d21_k net__d22_k 1N4148
+d23 net__d23_a net__d23_k 1N4148
+d24 net__d23_k net__d24_k 1N4148
+d25 net__d24_k net__d23_k 1N4148
+d26 net__d24_k vcc 1N4148
+d27 vee net__d24_k 1N4148
+d28 net__d28_a inputd1 1N4148
+d29 net__d28_a inputd2 1N4148
+d30 net__d28_a net__d30_k 1N4148
+d31 net__d30_k net__d31_k 1N4148
+d32 net__d32_a net__d32_k 1N4148
+d33 net__d32_k net__d33_k 1N4148
+d34 net__d33_k net__d32_k 1N4148
+d35 net__d33_k vcc 1N4148
+d36 vee net__d33_k 1N4148
+q1 vcc net__d7_a net__q1_e Q2N2222
+q2 net__d5_k net__q2_b net__q2_e Q2N2222
+q3 net__d7_a net__q3_b net__q2_b Q2N2222
+q4 net__q3_b net__q2_e vee Q2N2222
+q5 net__q3_b 0 net__d9_k Q2N2907A
+q6 net__q6_c 0 net__d13_k Q2N2907A
+q7 net__q6_c net__q10_e vee Q2N2222
+q8 net__d14_a net__q6_c net__q10_b Q2N2222
+q9 vcc net__d14_a net__q9_e Q2N2222
+q10 net__d14_k net__q10_b net__q10_e Q2N2222
+q11 net__q11_c 0 net__d22_k Q2N2907A
+q12 net__q11_c net__q12_b vee Q2N2222
+q13 net__d23_a net__q11_c net__q13_e Q2N2222
+q14 vcc net__d23_a net__q14_e Q2N2222
+q15 net__d23_k net__q13_e net__q12_b Q2N2222
+q16 net__q16_c 0 net__d31_k Q2N2907A
+q17 net__q16_c net__q17_b vee Q2N2222
+q18 net__d32_a net__q16_c net__q18_e Q2N2222
+q19 vcc net__d32_a net__q19_e Q2N2222
+q20 net__d32_k net__q18_e net__q17_b Q2N2222
+r1 net__d7_a vcc 6.2k
+r2 net__d3_a net__q1_e 70
+r3 vee net__q2_e 70
+r4 outputa net__d3_a 300
+r5 vee net__q2_b 7k
+r6 vee net__q3_b 10k
+r7 0 net__d9_k 3.6k
+r8 net__d2_a vcc 8.2k
+r9 net__d10_a vcc 8.2k
+r10 vee net__q6_c 10k
+r11 0 net__d13_k 3.6k
+r12 net__d14_a vcc 6.2k
+r13 net__d15_k net__q9_e 70
+r14 vee net__q10_b 7k
+r15 vee net__q10_e 70
+r16 outputc net__d15_k 300
+r17 net__d19_a vcc 8.2k
+r18 vee net__q11_c 10k
+r19 0 net__d22_k 3.6k
+r20 net__d23_a vcc 6.2k
+r21 net__d24_k net__q14_e 70
+r22 vee net__q13_e 7k
+r23 vee net__q12_b 70
+r24 outputb net__d24_k 300
+r25 net__d28_a vcc 8.2k
+r26 vee net__q16_c 10k
+r27 0 net__d31_k 3.6k
+r28 net__d32_a vcc 6.2k
+r29 net__d33_k net__q19_e 70
+r30 vee net__q18_e 7k
+r31 vee net__q17_b 70
+r32 outputd net__d33_k 300
+* u1 vee inputa outputa inputb1 inputb2 outputb 0 outputc inpitc2 inputc1 outputd inputd2 inputd1 vcc port
+.tran 0e-00 0e-00 0e-00
+
+* Control Statements 
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+.endc
+.end
