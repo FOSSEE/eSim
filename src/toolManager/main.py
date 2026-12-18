@@ -12,7 +12,9 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import Qt, QThread, pyqtSignal
 from PyQt6.QtGui import QFont
 from platform_utils import IS_WINDOWS, IS_LINUX, IS_MAC, distro_label
-from status_protocol import backend_format, last_status, status_bar_text
+from status_protocol import (
+    backend_format, backend_missing_message, last_status, status_bar_text
+)
 from operation_guard import GUARD
 
 # If the Individual Tools tab cannot be loaded, keep the reason and show it
@@ -47,6 +49,11 @@ else:
     BACKEND  = BASE_DIR / "tool_manager_linux.py"
     FULL_GUI = BASE_DIR / "updater_gui.py"
     OS_LABEL = "Linux Edition"
+
+# macOS is selected above but tool_manager_macos.py does not exist yet: say
+# so instead of running a missing script for every check and install.
+if not BACKEND.exists():
+    OS_LABEL = f"{distro_label()} (not supported yet)"
 
 PYTHON    = sys.executable
 
@@ -295,6 +302,8 @@ class ToolManagerWindow(QMainWindow):
         return frame
 
     def _create_status_panel(self):
+        if not BACKEND.exists():
+            return self._create_unsupported_panel()
         frame = QFrame()
         frame.setStyleSheet("""
             QFrame {
@@ -345,6 +354,18 @@ class ToolManagerWindow(QMainWindow):
             rbtn.setEnabled(False)
         self._refresh_button = rbtn
         layout.addWidget(rbtn)
+        return frame
+
+    def _create_unsupported_panel(self):
+        frame = QFrame()
+        frame.setStyleSheet("QFrame { background: #fff3cd; border-bottom: 1px solid #e0e0e0; }")
+        layout = QHBoxLayout(frame)
+        layout.setContentsMargins(30, 12, 30, 12)
+        lbl = QLabel("⚠ " + backend_missing_message(distro_label()))
+        lbl.setWordWrap(True)
+        lbl.setStyleSheet("color: #856404; background: transparent;")
+        layout.addWidget(lbl)
+        self._refresh_button = None
         return frame
 
     def _create_installation_tab(self):
@@ -644,6 +665,8 @@ class ToolManagerWindow(QMainWindow):
         A request made while a check is running is remembered and runs once
         that one ends (repeated Refresh clicks or an install finishing).
         """
+        if not BACKEND.exists():
+            return                  # nothing to check with
         if self._status_worker is not None:
             self._status_pending = True
             return
@@ -715,6 +738,10 @@ class ToolManagerWindow(QMainWindow):
         Without it a second Quick Setup click replaced the running worker,
         and Qt aborts the whole process when a running QThread is destroyed.
         """
+        if not BACKEND.exists():
+            QMessageBox.information(self, "Not supported",
+                                    backend_missing_message(distro_label()))
+            return False
         token = GUARD.acquire(description)
         if token is None:
             QMessageBox.information(self, "Operation in progress", GUARD.busy_message())

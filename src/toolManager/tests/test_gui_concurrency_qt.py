@@ -508,3 +508,65 @@ def test_window_opens_and_explains_when_individual_tools_cannot_load(env, monkey
     win._run_install([("kicad", "latest")], "Analog Mode")
     wait_until(lambda: not env.guard.busy)
     assert started(env) == ["install kicad"]
+
+
+# ------------------------------------------ no backend for this OS (BUG-2)
+
+@pytest.fixture
+def no_backend(env, monkeypatch, tmp_path):
+    """Point both windows at a backend script that does not exist (macOS)."""
+    missing = tmp_path / "tool_manager_macos.py"
+    monkeypatch.setattr(env.main, "BACKEND", missing)
+    monkeypatch.setattr(env.gui_fixed, "BACKEND", missing)
+    return env
+
+
+def test_main_window_explains_instead_of_running_a_missing_backend(no_backend):
+    env = no_backend
+    win = env.main.ToolManagerWindow()
+    env.windows.append(win)
+    env.windows.extend(win.findChildren(env.gui_fixed.ToolManagerGUI))
+
+    assert win._status_worker is None                  # no checks started
+    assert "does not support" in status_texts(win)
+    win._refresh_status()                              # nothing to refresh
+    assert win._status_worker is None
+
+    win._run_install([("kicad", "latest")], "Analog Mode")
+    win._run_uninstall([("kicad", "none")], "Analog packages")
+    assert titles(env, "information") == ["Not supported", "Not supported"]
+    assert not env.guard.busy
+    QTest.qWait(200)
+    assert started(env) == [] and not env.check_log.exists()
+
+
+def test_individual_tools_shows_not_supported_and_runs_nothing(no_backend):
+    env = no_backend
+    tm = env.gui_fixed.ToolManagerGUI()
+    env.windows.append(tm)
+
+    assert {r["status"].text() for r in tm.rows.values()} == {"Not supported"}
+    assert not tm.btn_install.isEnabled() and not tm.btn_check.isEnabled()
+
+    tm.rows["kicad"]["checkbox"].setChecked(True)
+    tm.install_selected()
+    tm.check_selected()
+    tm.refresh_all()
+    assert titles(env, "information") == ["Not supported"]
+    assert not env.guard.busy and not tm.active_tools
+    QTest.qWait(200)
+    assert started(env) == [] and not env.check_log.exists()
+
+
+def test_uninstall_window_explains_instead_of_running_a_missing_backend(no_backend):
+    env = no_backend
+    uw = env.gui_fixed.UninstallWindow()
+    env.windows.append(uw)
+    uw.tool_rows["kicad"]["checkbox"].setChecked(True)
+
+    uw._uninstall_selected()
+
+    assert titles(env, "information") == ["Not supported"]
+    assert not env.guard.busy
+    QTest.qWait(200)
+    assert started(env) == []

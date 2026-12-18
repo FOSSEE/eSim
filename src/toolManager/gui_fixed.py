@@ -4,9 +4,10 @@ import sys
 import ctypes
 import subprocess
 from pathlib import Path
-from platform_utils import IS_WINDOWS, IS_LINUX, IS_MAC
+from platform_utils import IS_WINDOWS, IS_LINUX, IS_MAC, distro_label
 from status_protocol import (
-    FAILURE_STATES, backend_format, installed_column_text, last_status
+    FAILURE_STATES, backend_format, backend_missing_message,
+    installed_column_text, last_status
 )
 from operation_guard import GUARD
 from PyQt6.QtWidgets import (
@@ -237,6 +238,10 @@ class UninstallWindow(QWidget):
         )
         if reply != QMessageBox.StandardButton.Yes:
             return
+        if not BACKEND.exists():
+            QMessageBox.information(self, "Not supported",
+                                    backend_missing_message(distro_label()))
+            return
 
         token = GUARD.acquire("Uninstall of " + ", ".join(selected))
         if token is None:
@@ -449,6 +454,8 @@ class ToolManagerGUI(QWidget):
         if needs_sudo and IS_LINUX:
             password = self.sudo_password
 
+        if not BACKEND.exists():
+            return False
         if tool in self.active_tools:
             self.log(f"[BUSY] {tool} is already running - please wait")
             return False
@@ -478,6 +485,10 @@ class ToolManagerGUI(QWidget):
         parallel made their installers and package managers conflict, and
         nothing stopped the main window starting another install meanwhile.
         """
+        if not BACKEND.exists():
+            QMessageBox.information(self, "Not supported",
+                                    backend_missing_message(distro_label()))
+            return
         token = GUARD.acquire(f"{action} of " + ", ".join(t for t, _, _ in steps))
         if token is None:
             QMessageBox.information(self, "Operation in progress", GUARD.busy_message())
@@ -573,6 +584,14 @@ class ToolManagerGUI(QWidget):
             status_lbl.setStyleSheet("color:red")
 
     def check_all(self):
+        if not BACKEND.exists():
+            self.log("[NOT SUPPORTED] " + backend_missing_message(distro_label()))
+            for r in self.rows.values():
+                r["status"].setText("Not supported")
+                r["status"].setStyleSheet("color:gray")
+                r["installed"].setText("—")
+            self._set_action_buttons(False)
+            return
         for tool in self.rows:
             self.run_cmd(tool, [PYTHON, BACKEND, "check", tool, "none"])
 

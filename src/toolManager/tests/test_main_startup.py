@@ -7,6 +7,7 @@ without PyQt6 (CI). The real window is covered in test_gui_concurrency_qt.py.
 """
 import sys
 import types
+from pathlib import Path
 
 import pytest
 
@@ -58,3 +59,44 @@ def test_no_error_when_gui_fixed_imports(import_main):
 
     assert main.ToolManagerGUI is fake.ToolManagerGUI
     assert main.TOOLS_GUI_ERROR is None
+
+
+# ------------------------------------------- no backend for this OS (BUG-2)
+
+class _ImportsGuiFixed:
+    pass
+
+
+@pytest.fixture
+def import_main_on(monkeypatch, fresh_import, import_main):
+    """Return import_main_on(platform) -> main imported as on that platform."""
+    def _import(plat):
+        fake = types.ModuleType("gui_fixed")
+        fake.ToolManagerGUI = _ImportsGuiFixed
+        monkeypatch.delitem(sys.modules, "main", raising=False)
+        monkeypatch.setitem(sys.modules, "gui_fixed", fake)
+        return fresh_import("main", plat)
+    return _import
+
+
+def test_macos_has_no_backend_and_says_so(import_main_on):
+    main = import_main_on("darwin")
+
+    assert main.BACKEND.name == "tool_manager_macos.py"
+    assert not main.BACKEND.exists()
+    assert main.OS_LABEL.endswith("(not supported yet)")      # was "... Edition"
+
+
+@pytest.mark.parametrize("plat", ["win32", "linux"])
+def test_supported_platforms_keep_their_edition_label(import_main_on, plat):
+    main = import_main_on(plat)
+
+    assert main.BACKEND.exists()
+    assert main.OS_LABEL.endswith("Edition")
+
+
+def test_backend_missing_message_names_the_system(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1]))
+    from status_protocol import backend_missing_message
+    text = backend_missing_message("macOS 14.5")
+    assert text.startswith("The Tool Manager does not support macOS 14.5 yet")

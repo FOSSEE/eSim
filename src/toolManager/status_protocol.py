@@ -111,3 +111,10 @@ def installed_column_text(status: ToolStatus) -> str:
     # A failure, error or "not supported" result says nothing reliable about
     # what is installed now; the reason goes to the log instead.
     return "—"
+
+
+def backend_missing_message(system):
+    """Shown when there is no backend script for this OS (e.g. macOS today)."""
+    return (f"The Tool Manager does not support {system} yet: there is no "
+            "backend for it, so tools cannot be checked, installed or "
+            "removed here.")
