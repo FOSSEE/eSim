@@ -64,8 +64,17 @@ BASE_DIR = Path(__file__).resolve().parent
 STATE_FILE = BASE_DIR / "information.json"
 BASE_DIR.mkdir(parents=True, exist_ok=True)
 
+# Created when first needed (a download, or telling the user where to put an
+# offline installer), not on import: importing this module used to create
+# Download/ wherever the code lives, including in a source checkout.
 DOWNLOAD_DIR = BASE_DIR / "Download"
-DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def _ensure_download_dir():
+    try:
+        DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        print(f"[WARN] Could not create {DOWNLOAD_DIR}: {e}", flush=True)
 
 VERILATOR_VERSIONS = {
     "5.006": "verilator-5.006.7z",
@@ -131,6 +140,7 @@ def _get_package(filename, url, label=""):
     # truncated file under the final name, which every later run then reused
     # as the "cached" installer.
     partial = DOWNLOAD_DIR / (filename + ".part")
+    _ensure_download_dir()
     print(f"[DOWNLOAD] {label or filename}", flush=True)
     try:
         def _hook(n, bs, total):
@@ -1162,6 +1172,7 @@ def install_verilator(v, upgrade=False):
             print(f"[INFO] Archive not found: {archive}")
             print(f"[INFO] To install Verilator {v}:")
             print(f"[INFO]   1. Get '{fname}' from FOSSEE/senior")
+            _ensure_download_dir()
             print(f"[INFO]   2. Place it in: {DOWNLOAD_DIR}")
             print(f"[INFO] Falling back to latest via MSYS2...")
 
@@ -1288,6 +1299,7 @@ def install_esim(target_version, upgrade=False):
                 installer = matches[0]
                 break
     if not installer:
+        _ensure_download_dir()
         print(f"[ERROR] eSim installer not found. Place it in {DOWNLOAD_DIR}")
         print_status("install_failed", "installer_not_found", target_version)
         return
