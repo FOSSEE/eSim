@@ -8,6 +8,7 @@ from platform_utils import IS_WINDOWS, IS_LINUX, IS_MAC
 from status_protocol import (
     FAILURE_STATES, backend_format, installed_column_text, last_status
 )
+from operation_guard import GUARD
 from PyQt6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QTableWidget, QTableWidgetItem, QHeaderView, QProgressBar,
@@ -151,7 +152,8 @@ class UninstallWindow(QWidget):
         self.setWindowTitle("Uninstall Tools")
         self.setFixedSize(520, 480)
         self.workers  = []
-        self._pending = set()
+        self._queue   = []      # tools still to uninstall, one at a time
+        self._token   = None    # shared operation guard, held while running
         self._build_ui()
 
     def _build_ui(self):
@@ -236,19 +238,39 @@ class UninstallWindow(QWidget):
         if reply != QMessageBox.StandardButton.Yes:
             return
 
+        token = GUARD.acquire("Uninstall of " + ", ".join(selected))
+        if token is None:
+            QMessageBox.information(self, "Operation in progress", GUARD.busy_message())
+            return
+        self._token = token
+
         self.btn_uninstall.setEnabled(False)
         self.btn_toggle.setEnabled(False)
-        self._pending = set(selected)
-
+        # One at a time: uninstallers and package managers running in
+        # parallel conflict with each other.
+        self._queue = list(selected)
         for tool in selected:
-            self.tool_rows[tool]["status"].setText("Uninstalling...")
-            self.tool_rows[tool]["status"].setStyleSheet("color:#3498db;font-weight:bold;")
-            self.log(f"> Uninstalling {tool}...")
-            worker = CommandWorker(tool, [PYTHON, BACKEND, "uninstall", tool, "none"])
-            worker.finished.connect(self._on_done)
-            worker.progress.connect(lambda t, line: self.log(f"  {line}"))
-            self.workers.append(worker)
-            worker.start()
+            self.tool_rows[tool]["status"].setText("Queued")
+            self.tool_rows[tool]["status"].setStyleSheet("color:gray;")
+        self._start_next()
+
+    def _start_next(self):
+        if not self._queue:
+            GUARD.release(self._token)
+            self._token = None
+            self.btn_uninstall.setEnabled(True)
+            self.btn_toggle.setEnabled(True)
+            self.log("\n> All uninstall operations complete.")
+            return
+        tool = self._queue.pop(0)
+        self.tool_rows[tool]["status"].setText("Uninstalling...")
+        self.tool_rows[tool]["status"].setStyleSheet("color:#3498db;font-weight:bold;")
+        self.log(f"> Uninstalling {tool}...")
+        worker = CommandWorker(tool, [PYTHON, BACKEND, "uninstall", tool, "none"])
+        worker.finished.connect(self._on_done)
+        worker.progress.connect(lambda t, line: self.log(f"  {line}"))
+        self.workers.append(worker)
+        worker.start()
 
     def _on_done(self, tool, output):
         r = self.tool_rows.get(tool)
@@ -281,13 +303,13 @@ class UninstallWindow(QWidget):
             r["status"].setStyleSheet("color:#e74c3c;font-weight:bold;")
             self.log(f"[FAIL] {tool} uninstall failed")
 
-        self._pending.discard(tool)
-        if not self._pending:
-            self.btn_uninstall.setEnabled(True)
-            self.btn_toggle.setEnabled(True)
-            self.log("\n> All uninstall operations complete.")
+        self._start_next()
 
     def closeEvent(self, event):
+        if self._token is not None:
+            QMessageBox.warning(self, "Operation in progress", GUARD.close_message())
+            event.ignore()
+            return
         for w in self.workers:
             w.quit()
             w.wait(1000)
@@ -301,6 +323,9 @@ class ToolManagerGUI(QWidget):
         self.workers       = []
         self.sudo_password = None
         self.active_tools  = set()
+        self._sequence       = []    # install/update steps still to run
+        self._sequence_tool  = None  # tool whose step is running now
+        self._sequence_token = None  # shared operation guard, held meanwhile
         self.build_ui()
         self.check_all()
 
@@ -426,7 +451,7 @@ class ToolManagerGUI(QWidget):
 
         if tool in self.active_tools:
             self.log(f"[BUSY] {tool} is already running - please wait")
-            return
+            return False
 
         self.active_tools.add(tool)
         self._set_action_buttons(False)
@@ -437,9 +462,46 @@ class ToolManagerGUI(QWidget):
         worker.progress.connect(lambda t, line: self.log(f"  {line}"))
         self.workers.append(worker)
         worker.start()
+        return True
 
     def _on_worker_done(self, tool):
         self.active_tools.discard(tool)
+        if self._sequence_token is not None and tool == self._sequence_tool:
+            self._start_next_step()
+        if not self.active_tools and self._sequence_token is None:
+            self._set_action_buttons(True)
+
+    def _run_sequence(self, action, steps):
+        """Run install/update steps one after another under the shared guard.
+
+        steps: list of (tool, cmd, log message). Installing several tools in
+        parallel made their installers and package managers conflict, and
+        nothing stopped the main window starting another install meanwhile.
+        """
+        token = GUARD.acquire(f"{action} of " + ", ".join(t for t, _, _ in steps))
+        if token is None:
+            QMessageBox.information(self, "Operation in progress", GUARD.busy_message())
+            return
+        self._sequence_token = token
+        self._sequence = list(steps)
+        self._set_action_buttons(False)
+        for tool, _, _ in steps:
+            self.rows[tool]["status"].setText("Queued")
+            self.rows[tool]["status"].setStyleSheet("color:gray")
+        self._start_next_step()
+
+    def _start_next_step(self):
+        while self._sequence:
+            tool, cmd, message = self._sequence.pop(0)
+            self.log(message)
+            self.rows[tool]["status"].setText("Installing..." if cmd[2] == "install" else "Updating...")
+            self.rows[tool]["status"].setStyleSheet("color:blue")
+            if self.run_cmd(tool, cmd, needs_sudo=True):
+                self._sequence_tool = tool
+                return
+        self._sequence_tool = None
+        GUARD.release(self._sequence_token)
+        self._sequence_token = None
         if not self.active_tools:
             self._set_action_buttons(True)
 
@@ -529,13 +591,12 @@ class ToolManagerGUI(QWidget):
         if IS_LINUX and not self.get_sudo_password():
             QMessageBox.warning(self, "Auth Failed", "Sudo password required.")
             return
+        steps = []
         for tool in selected:
-            r       = self.rows[tool]
-            version = r["combo"].currentText()
-            self.log(f"> Installing {tool} version {version}...")
-            r["status"].setText("Installing...")
-            r["status"].setStyleSheet("color:blue")
-            self.run_cmd(tool, [PYTHON, BACKEND, "install", tool, version], needs_sudo=True)
+            version = self.rows[tool]["combo"].currentText()
+            steps.append((tool, [PYTHON, BACKEND, "install", tool, version],
+                          f"> Installing {tool} version {version}..."))
+        self._run_sequence("Installation", steps)
 
     def update_selected(self):
         selected = [t for t, r in self.rows.items() if r["checkbox"].isChecked()]
@@ -545,19 +606,22 @@ class ToolManagerGUI(QWidget):
         if IS_LINUX and not self.get_sudo_password():
             QMessageBox.warning(self, "Auth Failed", "Sudo password required.")
             return
+        steps = []
         for tool in selected:
-            r       = self.rows[tool]
-            version = r["combo"].currentText()
-            self.log(f"> Updating {tool} to version {version}...")
-            r["status"].setText("Updating...")
-            r["status"].setStyleSheet("color:blue")
-            self.run_cmd(tool, [PYTHON, BACKEND, "update", tool, version], needs_sudo=True)
+            version = self.rows[tool]["combo"].currentText()
+            steps.append((tool, [PYTHON, BACKEND, "update", tool, version],
+                          f"> Updating {tool} to version {version}..."))
+        self._run_sequence("Update", steps)
 
     def open_uninstall_window(self):
         self._uninstall_win = UninstallWindow()
         self._uninstall_win.show()
 
     def closeEvent(self, event):
+        if GUARD.busy:
+            QMessageBox.warning(self, "Operation in progress", GUARD.close_message())
+            event.ignore()
+            return
         for worker in self.workers:
             worker.quit()
             worker.wait(1000)

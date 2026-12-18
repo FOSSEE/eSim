@@ -13,6 +13,7 @@ from PyQt6.QtCore import Qt, QThread, pyqtSignal
 from PyQt6.QtGui import QFont
 from platform_utils import IS_WINDOWS, IS_LINUX, IS_MAC, distro_label
 from status_protocol import backend_format, last_status, status_bar_text
+from operation_guard import GUARD
 
 try:
     from gui_fixed import ToolManagerGUI
@@ -178,6 +179,7 @@ class ToolManagerWindow(QMainWindow):
         super().__init__()
         self.installed_versions = load_installed_versions()
         self._install_worker    = None
+        self._operation_token   = None
         self._status_frame      = None
         self.initUI()
 
@@ -611,7 +613,37 @@ class ToolManagerWindow(QMainWindow):
                 "Digital Mode"
             )
 
+    def _start_operation(self, description):
+        """Take the shared guard, or tell the user what is still running.
+
+        Without it a second Quick Setup click replaced the running worker,
+        and Qt aborts the whole process when a running QThread is destroyed.
+        """
+        token = GUARD.acquire(description)
+        if token is None:
+            QMessageBox.information(self, "Operation in progress", GUARD.busy_message())
+            return False
+        self._operation_token = token
+        # The previous worker has emitted "finished" by now; let its thread
+        # return completely before its last reference is dropped.
+        if self._install_worker is not None:
+            self._install_worker.wait()
+        return True
+
+    def _end_operation(self):
+        GUARD.release(self._operation_token)
+        self._operation_token = None
+
+    def closeEvent(self, event):
+        if GUARD.busy:
+            QMessageBox.warning(self, "Operation in progress", GUARD.close_message())
+            event.ignore()
+            return
+        event.accept()
+
     def _run_install(self, tools, mode_name):
+        if not self._start_operation(f"{mode_name} installation"):
+            return
         self.progress_frame.setVisible(True)
         self.progress_log.setText(f"Starting {mode_name} installation...")
         self.progress_bar.setRange(0, 0)
@@ -627,6 +659,7 @@ class ToolManagerWindow(QMainWindow):
         self.progress_log.setText("\n".join(lines))
 
     def _on_install_done(self, success, mode_name):
+        self._end_operation()
         self.progress_bar.setRange(0, 1)
         self.progress_bar.setValue(1)
         self._refresh_status()
@@ -697,6 +730,8 @@ class ToolManagerWindow(QMainWindow):
 
     def _run_uninstall(self, tools, label):
         """Run uninstall sequentially in a worker thread."""
+        if not self._start_operation(f"Uninstall of {label}"):
+            return
         self.progress_frame.setVisible(True)
         self.progress_log.setText(f"Starting uninstall of {label}...")
         self.progress_bar.setRange(0, 0)
@@ -708,6 +743,7 @@ class ToolManagerWindow(QMainWindow):
         self._install_worker.start()
 
     def _on_uninstall_done(self, success, label):
+        self._end_operation()
         self.progress_bar.setRange(0, 1)
         self.progress_bar.setValue(1)
         self._refresh_status()
