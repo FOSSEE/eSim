@@ -1,0 +1,34 @@
+* CA3079 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+d1 5 net__d1_k eSim_Diode
+d2 net__d1_k 2 eSim_Diode
+d3 5 net__d3_k eSim_Diode
+d4 7 net__d3_k eSim_Diode
+d5 net__d5_a net__d5_k eSim_Diode
+d6 net__d5_k net__d6_k eSim_Diode
+d7 net__d5_a 7 eSim_Diode
+d8 7 net__d6_k eSim_Diode
+d9 net__d9_a net__d10_a eSim_Diode
+d10 net__d10_a net__d10_k eSim_Diode
+d11 net__d11_a net__d11_k eSim_Diode
+q1 net__d9_a net__d6_k net__d5_a eSim_NPN
+q2 net__d11_a net__d10_k 7 eSim_NPN
+q3 net__q3_c net__q3_b net__d6_k eSim_NPN
+q4 net__q3_b 13 net__q3_c eSim_PNP
+q5 net__q5_c 9 net__q3_c eSim_PNP
+q6 net__q3_c net__q5_c 8 eSim_NPN
+q7 net__q7_c net__d11_k 7 eSim_NPN
+q8 net__q8_c net__q7_c net__q8_e eSim_NPN
+q9 net__q8_c net__q8_e 4 eSim_NPN
+r1 net__d5_a net__d6_k 40k
+r2 net__d9_a 2 27k
+r3 net__d11_a 2 10k
+r4 10 2 10k
+r5 7 11 9.6k
+r6 3 2 15
+r7 net__q8_c 3 25
+r8 net__q7_c 2 15k
+r9 5 net__d5_k 5K
+r10 net__q3_c 2 12k
+u1 unconnected__u1_pad1 2 3 4 5 unconnected__u1_pad6 7 8 9 10 11 unconnected__u1_pad12 13 unconnected__u1_pad14 PORT
+.end
