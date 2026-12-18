@@ -1,0 +1,42 @@
+* Subcircuit MC1776C
+.subckt MC1776C offset_null_1 invert noninvert vee offset_null_2 output vcc iset 
+* mc1776c (esim netlist via kicad-cli kicadxml)
+.include PNP.lib
+.include NPN.lib
+c1 net__q17_b net__q12_b 300p
+q1 net__q1_b net__q1_b vcc Q2N2907A
+q2 net__q2_c net__q1_b vcc Q2N2907A
+q3 net__q15_b iset vcc Q2N2907A
+q4 iset iset vcc Q2N2907A
+q5 unconnected__q5_c_pad1 iset vcc Q2N2907A
+q6 net__q16_b iset vcc Q2N2907A
+q7 net__q12_b iset vcc Q2N2907A
+q8 vcc net__q12_c net__q8_e Q2N2222
+q9 net__q12_c net__q8_e net__q9_e Q2N2222
+q10 net__q10_c net__q10_b net__q10_e Q2N2907A
+q11 vee net__q10_c net__q10_b Q2N2907A
+q12 net__q12_c net__q12_b net__q12_e Q2N2222
+q13 net__q10_c net__q10_c net__q12_e Q2N2907A
+q14 net__q10_c net__q14_b vee Q2N2222
+q15 net__q14_b net__q15_b vee Q2N2222
+q16 net__q16_b net__q16_b net__q14_b Q2N2222
+q17 vee net__q17_b net__q16_b Q2N2907A
+q18 net__q1_b invert net__q18_e Q2N2222
+q19 net__q1_b noninvert net__q19_e Q2N2222
+q20 net__q17_b net__q2_c net__q18_e Q2N2907A
+q21 net__q21_c net__q2_c net__q19_e Q2N2907A
+q22 net__q15_b net__q15_b vee Q2N2222
+q23 net__q2_c net__q15_b vee Q2N2222
+q24 net__q17_b net__q21_c offset_null_1 Q2N2222
+q25 net__q21_c net__q21_c offset_null_2 Q2N2222
+r1 net__r1_pad1 net__q9_e 100
+r2 output net__r1_pad1 100
+r3 net__q10_e net__r1_pad1 100
+r4 net__q10_b net__q10_e 50
+r5 net__q12_c net__q12_b 2k
+r6 vee offset_null_1 10k
+r7 vee offset_null_2 10k
+r8 net__q9_e net__q8_e 50
+* Control Statements
+
+.ends MC1776C
