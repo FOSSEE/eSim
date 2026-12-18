@@ -26,7 +26,7 @@ def _fake(*lines):
 @pytest.mark.parametrize("state,code", [
     ("installed", 0),
     ("not_installed", 0),
-    ("wrong_version", 0),
+    ("wrong_version", 0),    # a check that worked: it reports a fact
     ("install_failed", 1),
     ("update_failed", 1),
     ("uninstall_failed", 1),
@@ -34,8 +34,36 @@ def _fake(*lines):
     (None, 1),               # nothing printed: the result is unknown
     ("not_supported", 3),
 ])
-def test_exit_code_for(tmw, state, code):
-    assert tmw.exit_code_for(state) == code
+def test_exit_code_for_check(tmw, state, code):
+    assert tmw.exit_code_for(state, "check") == code
+
+
+@pytest.mark.parametrize("cmd,state,code", [
+    ("install",   "installed",        0),
+    ("install",   "wrong_version",    1),   # requested version not reached
+    ("install",   "not_installed",    1),
+    ("update",    "installed",        0),
+    ("update",    "wrong_version",    1),
+    ("update",    "install_failed",   1),   # updates reuse the install code
+    ("uninstall", "not_installed",    0),
+    ("uninstall", "installed",        1),   # still there
+    ("uninstall", "wrong_version",    1),
+    ("install",   "not_supported",    3),
+    ("uninstall", "not_supported",    3),
+])
+def test_exit_code_for_changes(tmw, cmd, state, code):
+    assert tmw.exit_code_for(state, cmd) == code
+
+
+def test_chocolatey_present_at_another_version_is_not_a_successful_install(tmw, monkeypatch, capsys):
+    # install_chocolatey only runs a check when Chocolatey is already there,
+    # which ends in wrong_version: the requested version was not installed.
+    monkeypatch.setattr(tmw, "find_chocolatey",
+                        lambda target: (r"C:\ProgramData\chocolatey\bin\choco.exe", "1.4.0"))
+
+    assert tmw.main(["install", "chocolatey", "2.2.2"]) == tmw.EXIT_FAILED
+    assert "wrong_version|1.4.0|2.2.2" in capsys.readouterr().out
+    assert tmw.main(["check", "chocolatey", "2.2.2"]) == tmw.EXIT_OK
 
 
 @pytest.mark.parametrize("cmd,lines,code", [
@@ -45,6 +73,9 @@ def test_exit_code_for(tmw, state, code):
     ("uninstall", ["not_installed"],                  0),
     ("uninstall", ["uninstall_failed"],               1),   # used to exit 0
     ("check",     ["not_installed"],                  0),   # a check that worked
+    ("check",     ["wrong_version"],                  0),
+    ("install",   ["wrong_version"],                  1),
+    ("uninstall", ["installed"],                      1),
     ("check",     ["error"],                          1),
     ("install",   [],                                 1),   # no status at all
     ("install",   ["installed", "install_failed"],    1),   # the last line counts

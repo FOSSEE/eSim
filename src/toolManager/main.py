@@ -60,7 +60,8 @@ PYTHON    = sys.executable
 # How to read the backend's status lines (see status_protocol.py).
 STATUS_FORMAT = backend_format(IS_WINDOWS)
 
-# Backend exit code for "not supported on this system" (see tool_manager_linux.py)
+# Backend exit code for "not supported" (this system or this version), as in
+# tool_manager_linux.py and tool_manager_windows.py
 _EXIT_UNSUPPORTED = 3
 
 ANALOG_TOOLS  = ["esim", "kicad", "ngspice"]
@@ -177,7 +178,8 @@ class _PackageWorker(QThread):
                             success = False
                 proc.wait()
                 if proc.returncode == _EXIT_UNSUPPORTED:
-                    self.progress.emit(f"  [WARN] {label} is not supported on this system - skipped.")
+                    self.progress.emit(f"  [WARN] {label} {version} is not supported here "
+                                       "(this system or this version) - skipped.")
                 if proc.returncode != 0:
                     success = False
             except Exception as e:

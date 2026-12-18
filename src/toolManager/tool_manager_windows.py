@@ -48,11 +48,26 @@ def print_status(state, installed, target):
     _print_status_line(state, installed, target)
 
 
-def exit_code_for(state):
-    """Exit code for the last status line of a run (None: none printed)."""
+# The final state that means a command did what was asked. install/update
+# functions report success only as "installed", uninstall functions only as
+# "not_installed". A check succeeds whatever it finds, so it has none here.
+_SUCCESS_STATE = {"install": "installed", "update": "installed",
+                  "uninstall": "not_installed"}
+
+
+def exit_code_for(state, cmd="check"):
+    """Exit code for the last status line of a run (None: none printed).
+
+    For install/update, "wrong_version" or "not_installed" means the
+    requested result was not reached (e.g. Chocolatey already present at
+    another version only runs a check), so it is a failure.
+    """
     if state == "not_supported":
         return EXIT_UNSUPPORTED
     if state is None or state == "error" or state in FAILURE_STATES:
+        return EXIT_FAILED
+    wanted = _SUCCESS_STATE.get(cmd)
+    if wanted is not None and state != wanted:
         return EXIT_FAILED
     return EXIT_OK
 
@@ -1526,7 +1541,7 @@ Note: If KiCad 6 installation via Chocolatey fails, the script will automaticall
             uninstall_fn(args.version)
         else:
             print_status("not_supported", "none", "none")
-    return exit_code_for(_last_state)
+    return exit_code_for(_last_state, args.cmd)
 
 
 if __name__ == "__main__":
