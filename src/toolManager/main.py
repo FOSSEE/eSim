@@ -15,10 +15,17 @@ from platform_utils import IS_WINDOWS, IS_LINUX, IS_MAC, distro_label
 from status_protocol import backend_format, last_status, status_bar_text
 from operation_guard import GUARD
 
+# If the Individual Tools tab cannot be loaded, keep the reason and show it
+# in that tab. Swallowing it used to end in a NameError when the window was
+# built, with the real cause lost.
 try:
     from gui_fixed import ToolManagerGUI
-except ImportError:
-    pass # Will handle gracefully later if missing
+    TOOLS_GUI_ERROR = None
+except Exception as e:
+    import traceback
+    traceback.print_exc()
+    ToolManagerGUI = None
+    TOOLS_GUI_ERROR = f"{type(e).__name__}: {e}"
 
 # ==================== CONFIG ====================
 BASE_DIR = Path(__file__).resolve().parent
@@ -247,7 +254,10 @@ class ToolManagerWindow(QMainWindow):
             QTabBar::tab:hover    { background: #e8e8e8; }
         """)
         tabs.addTab(self._create_installation_tab(), "Quick Setup (Modes)")
-        tabs.addTab(ToolManagerGUI(), "Individual Tools")
+        if ToolManagerGUI is not None:
+            tabs.addTab(ToolManagerGUI(), "Individual Tools")
+        else:
+            tabs.addTab(self._create_tools_unavailable_tab(), "Individual Tools")
         tabs.addTab(self._create_uninstall_tab(),    "Bulk Uninstall")
         tabs.addTab(self._create_about_tab(),        "About")
         self._main_layout.addWidget(tabs)
@@ -477,6 +487,21 @@ class ToolManagerWindow(QMainWindow):
         layout.addLayout(bottom)
         return card
 
+
+    def _create_tools_unavailable_tab(self):
+        w = QWidget()
+        layout = QVBoxLayout(w)
+        msg = QLabel(
+            "The Individual Tools tab could not be loaded:\n\n"
+            f"{TOOLS_GUI_ERROR}\n\n"
+            "Quick Setup and Bulk Uninstall still work."
+        )
+        msg.setWordWrap(True)
+        msg.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        msg.setStyleSheet("color: #c0392b; padding: 20px;")
+        layout.addWidget(msg)
+        layout.addStretch()
+        return w
 
     def _create_uninstall_tab(self):
         tab = QWidget()

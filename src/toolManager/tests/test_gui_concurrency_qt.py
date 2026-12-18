@@ -481,3 +481,30 @@ def test_close_while_checking_stops_after_the_current_tool(env, monkeypatch):
     assert time.monotonic() - t0 < 2.0
     assert not worker.isRunning()
     assert len(status_checks(env)) < len(env.main.TOOL_LABELS)
+
+
+# ------------------------------------- Individual Tools cannot load (BUG-10)
+
+def test_window_opens_and_explains_when_individual_tools_cannot_load(env, monkeypatch):
+    from PyQt6.QtWidgets import QLabel, QTabWidget
+    backend = env.main.BACKEND
+    monkeypatch.setitem(sys.modules, "gui_fixed", None)    # import will fail
+    monkeypatch.delitem(sys.modules, "main")
+    import main as main_without_tools                      # used to NameError
+    monkeypatch.setattr(main_without_tools, "BACKEND", backend)
+
+    win = main_without_tools.ToolManagerWindow()
+    env.windows.append(win)
+    wait_until(lambda: win._status_worker is None)
+
+    tabs = win.findChild(QTabWidget)
+    names = [tabs.tabText(i) for i in range(tabs.count())]
+    assert "Individual Tools" in names
+    tab = tabs.widget(names.index("Individual Tools"))
+    text = " ".join(l.text() for l in tab.findChildren(QLabel))
+    assert "could not be loaded" in text and "ModuleNotFoundError" in text
+
+    # Quick Setup still works without the tab.
+    win._run_install([("kicad", "latest")], "Analog Mode")
+    wait_until(lambda: not env.guard.busy)
+    assert started(env) == ["install kicad"]
