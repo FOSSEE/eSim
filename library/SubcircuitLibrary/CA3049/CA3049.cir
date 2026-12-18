@@ -1,0 +1,10 @@
+* CA3049 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+q1 net__q1_c 1 net__q1_e eSim_NPN
+q2 13 4 net__q1_e eSim_NPN
+q3 net__q1_e 2 3 eSim_NPN
+q4 net__q4_c 10 9 eSim_NPN
+q5 6 11 net__q4_c eSim_NPN
+q6 7 8 net__q4_c eSim_NPN
+u1 1 2 3 4 unconnected__u1_pad5 6 7 8 9 10 11 unconnected__u1_pad12 13 net__q1_c PORT
+.end

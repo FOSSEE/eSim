@@ -1,0 +1,22 @@
+* ca3049 (esim netlist via kicad-cli kicadxml)
+
+.include NPN.lib
+q1 net__q1_c 1 net__q1_e Q2N2222
+q2 13 4 net__q1_e Q2N2222
+q3 net__q1_e 2 3 Q2N2222
+q4 net__q4_c 10 9 Q2N2222
+q5 6 11 net__q4_c Q2N2222
+q6 7 8 net__q4_c Q2N2222
+* u1 1 2 3 4 unconnected__u1_pad5 6 7 8 9 10 11 unconnected__u1_pad12 13 net__q1_c port
+.dc  0e-03 0e-03 0e-03
+
+* Control Statements 
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+.endc
+.end
