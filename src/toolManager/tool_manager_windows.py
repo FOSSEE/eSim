@@ -24,11 +24,37 @@ if _local_path not in sys.path:
 MSYS2_PATH = get_mysys2_path() if IS_WINDOWS else None
 
 from utils import (
-    run_cmd_safe, run_cmd_stream, which, print_status,
+    run_cmd_safe, run_cmd_stream, which,
     DEFAULT_ESIM_DIR, WIN_KICAD_PATHS,
     WIN_NGSPICE_PATHS, WIN_LLVM_PATHS, get_msys2_bash, 
     get_msys2_mingw_bin
 )
+from utils import print_status as _print_status_line
+from status_protocol import FAILURE_STATES
+
+# Exit codes, the same as tool_manager_linux.py; main.py reads them.
+EXIT_OK          = 0
+EXIT_FAILED      = 1
+EXIT_UNSUPPORTED = 3
+
+# The state of the last status line printed: the same line the GUI reads.
+# main() turns it into the exit code, which used to be 0 even on failure.
+_last_state = None
+
+
+def print_status(state, installed, target):
+    global _last_state
+    _last_state = state
+    _print_status_line(state, installed, target)
+
+
+def exit_code_for(state):
+    """Exit code for the last status line of a run (None: none printed)."""
+    if state == "not_supported":
+        return EXIT_UNSUPPORTED
+    if state is None or state == "error" or state in FAILURE_STATES:
+        return EXIT_FAILED
+    return EXIT_OK
 
 if IS_WINDOWS:
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='ignore')
@@ -1424,7 +1450,10 @@ TOOLS = {
     "ghdl":       (check_ghdl_tool,  install_ghdl,       uninstall_ghdl),
 }
 
-if __name__ == "__main__":
+def main(argv=None):
+    """Run one command and return its exit code (see exit_code_for)."""
+    global _last_state
+    _last_state = None
     parser = argparse.ArgumentParser(
         description="COMPLETE Tool Manager - All Tools in One",
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -1466,11 +1495,11 @@ Note: If KiCad 6 installation via Chocolatey fails, the script will automaticall
     parser.add_argument("tool")
     parser.add_argument("version")
     
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     
     if args.tool not in TOOLS:
-        print("not_supported|none|none")
-        sys.exit(0)
+        print_status("not_supported", "none", "none")
+        return EXIT_UNSUPPORTED
     
     check_fn, install_fn, uninstall_fn = TOOLS[args.tool]
 
@@ -1485,3 +1514,8 @@ Note: If KiCad 6 installation via Chocolatey fails, the script will automaticall
             uninstall_fn(args.version)
         else:
             print_status("not_supported", "none", "none")
+    return exit_code_for(_last_state)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
