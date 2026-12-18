@@ -12,6 +12,7 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import Qt, QThread, pyqtSignal
 from PyQt6.QtGui import QFont
 from platform_utils import IS_WINDOWS, IS_LINUX, IS_MAC, distro_label
+from status_protocol import backend_format, last_status, status_bar_text
 
 try:
     from gui_fixed import ToolManagerGUI
@@ -40,6 +41,9 @@ else:
     OS_LABEL = "Linux Edition"
 
 PYTHON    = sys.executable
+
+# How to read the backend's status lines (see status_protocol.py).
+STATUS_FORMAT = backend_format(IS_WINDOWS)
 
 # Backend exit code for "not supported on this system" (see tool_manager_linux.py)
 _EXIT_UNSUPPORTED = 3
@@ -102,16 +106,7 @@ def load_installed_versions():
                 timeout=15,
             )
             output = (result.stdout or "") + (result.stderr or "")
-            for line in output.splitlines():
-                line = line.strip()
-                if line.startswith("installed|"):
-                    parts = line.split("|", 2)
-                    path = parts[2] if len(parts) >= 3 else "installed"
-                    versions[tool] = Path(path).name if path != "none" else "installed"
-                    break
-                elif line.startswith("not_installed|"):
-                    versions[tool] = "Not installed"
-                    break
+            versions[tool] = status_bar_text(last_status(output, STATUS_FORMAT))
         except Exception as e:
             print(f"Check failed for {tool}: {e}")
 

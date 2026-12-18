@@ -5,6 +5,9 @@ import ctypes
 import subprocess
 from pathlib import Path
 from platform_utils import IS_WINDOWS, IS_LINUX, IS_MAC
+from status_protocol import (
+    FAILURE_STATES, backend_format, installed_column_text, last_status
+)
 from PyQt6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QTableWidget, QTableWidgetItem, QHeaderView, QProgressBar,
@@ -29,6 +32,9 @@ elif IS_MAC:
     BACKEND  = BASE_DIR / "tool_manager_macos.py"
 else:
     BACKEND  = BASE_DIR / "tool_manager_linux.py"
+
+# How to read the backend's status lines (see status_protocol.py).
+STATUS_FORMAT = backend_format(IS_WINDOWS)
 
 
 TOOLS = {
@@ -453,25 +459,9 @@ class ToolManagerGUI(QWidget):
 
         QApplication.processEvents()
 
-        known_states = {
-            "installed", "not_installed", "wrong_version",
-            "install_failed", "update_failed", "error",
-            "not_supported", "uninstall_failed"
-        }
-        status_line = None
-        for line in reversed(output.strip().split("\n")):
-            line = line.strip()
-            if not line:
-                continue
-            if "SyntaxWarning" in line or (line.startswith("C:") and ".py:" in line):
-                continue
-            if "|" in line and line.count("|") == 2:
-                parts = line.split("|")
-                if len(parts) == 3 and parts[0].strip() in known_states:
-                    status_line = line
-                    break
+        status = last_status(output, STATUS_FORMAT)
 
-        if not status_line:
+        if status is None:
             self.log(f"{tool}: No status received. Output: {output[:200]}")
             installed_lbl.setText("Error")
             installed_lbl.setStyleSheet("color:red")
@@ -480,16 +470,11 @@ class ToolManagerGUI(QWidget):
             return
 
         try:
-            parts     = status_line.split("|")
-            state     = parts[0].strip()
-            installed = parts[1].strip()
-
-            if installed and installed not in ("none", "unknown"):
-                installed_lbl.setText(installed)
-            elif installed == "unknown":
-                installed_lbl.setText("Installed (ver unknown)")
-            else:
-                installed_lbl.setText("Not installed")
+            state = status.state
+            installed_lbl.setText(installed_column_text(status))
+            if state in FAILURE_STATES or state in ("error", "not_supported"):
+                if status.detail and status.detail != "none":
+                    self.log(f"{tool}: {state} ({status.detail})")
 
             if state == "installed":
                 installed_lbl.setStyleSheet("color:green;font-weight:bold")
@@ -519,7 +504,7 @@ class ToolManagerGUI(QWidget):
             QApplication.processEvents()
 
         except (ValueError, IndexError) as e:
-            self.log(f"{tool}: Parse error: {e}, Line: {status_line}")
+            self.log(f"{tool}: Parse error: {e}, Status: {status}")
             installed_lbl.setText("Parse Error")
             installed_lbl.setStyleSheet("color:red")
             status_lbl.setText("Parse Error")

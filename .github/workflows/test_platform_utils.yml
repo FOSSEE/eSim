@@ -8,6 +8,9 @@ on:
       - 'src/toolManager/utils.py'
       - 'src/toolManager/tool_manager_linux.py'
       - 'src/toolManager/tool_manager_windows.py'
+      - 'src/toolManager/status_protocol.py'
+      - 'src/toolManager/main.py'
+      - 'src/toolManager/gui_fixed.py'
       - 'src/toolManager/tests/**'
       - '.github/workflows/test_platform_utils.yml'
   pull_request:
@@ -16,6 +19,9 @@ on:
       - 'src/toolManager/utils.py'
       - 'src/toolManager/tool_manager_linux.py'
       - 'src/toolManager/tool_manager_windows.py'
+      - 'src/toolManager/status_protocol.py'
+      - 'src/toolManager/main.py'
+      - 'src/toolManager/gui_fixed.py'
       - 'src/toolManager/tests/**'
       - '.github/workflows/test_platform_utils.yml'
 
