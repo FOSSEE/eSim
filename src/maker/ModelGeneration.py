@@ -47,8 +47,14 @@ from .hdl.procs import kill_process_tree
 from .CosimLogger import CosimLog
 from .model_teardown import (
     _ensure_modpath, _append_modpath_line, _prune_modpath)
-from .hdl.ports import (find_modules, reserved_name_reason, top_module_name)
-import hdlparse.verilog_parser as vlog
+from .hdl.ports import (
+    extract_ports, find_modules, reserved_name_reason, top_module_name
+)
+
+try:
+    import hdlparse.verilog_parser as vlog
+except ImportError:
+    vlog = None
 
 
 #: A top module called this carries no identity of its own. It is what
@@ -962,6 +968,81 @@ class ModelGeneration(QtWidgets.QWidget):
         '''
         with open(self.modelpath + self.fname, 'rt') as fh:
             code = fh.read()
+
+        # Python 3.12 environments may not have the legacy hdlparse package.
+        # Use eSim's existing parser in that case; keep the original hdlparse
+        # implementation below unchanged for environments where it is present.
+        if vlog is None:
+            modname = os.path.splitext(self.fname)[0]
+            module_names = find_modules(code)
+            actual_name = next(
+                (name for name in module_names
+                 if name.casefold() == modname.casefold()), None)
+
+            if actual_name is None:
+                Dialogs.critical(
+                    None, "Error Message",
+                    "<b>Error: could not find module '" + modname +
+                    "' in " + self.fname + ".</b>",
+                    QtWidgets.QMessageBox.StandardButton.Ok)
+                self.obj_Appconfig.print_info(
+                    "NgVeri stopped: could not find module '" + modname + "'")
+                return "Error"
+
+            _, ports = extract_ports(code, top=actual_name)
+            connection_lines = []
+            for mode, name, width in ports:
+                if mode not in ('input', 'output', 'inout'):
+                    Dialogs.critical(
+                        None, "Error Message",
+                        "<b>Error: unsupported direction for port '" +
+                        str(name) + "'.</b>",
+                        QtWidgets.QMessageBox.StandardButton.Ok)
+                    self.obj_Appconfig.print_info(
+                        "NgVeri stopped: unsupported port direction")
+                    return "Error"
+
+                if not width:
+                    bits = 1
+                else:
+                    width_match = re.fullmatch(
+                        r'\[\s*(\d+)\s*:\s*(\d+)\s*\]', str(width))
+                    if width_match is None:
+                        Dialogs.critical(
+                            None, "Error Message",
+                            "<b>Error: unsupported width '" + str(width) +
+                            "' for port '" + str(name) +
+                            "'. Use a numeric Verilog range.</b>",
+                            QtWidgets.QMessageBox.StandardButton.Ok)
+                        self.obj_Appconfig.print_info(
+                            "NgVeri stopped: unsupported width for port '" +
+                            str(name) + "'")
+                        return "Error"
+                    msb, lsb = map(int, width_match.groups())
+                    bits = abs(msb - lsb) + 1
+
+                connection_lines.append(
+                    '\t{:20}{:8}{}\n'.format(name, mode, bits))
+
+            # Write only after every port has passed validation.
+            with open(self.modelpath + "connection_info.txt", 'w') as fh:
+                fh.writelines(connection_lines)
+
+            print('Module "{}":'.format(actual_name.lower()))
+            print('  Ports:')
+            for mode, name, width in ports:
+                print('\t{:20}{:8}{}'.format(
+                    name, mode, next(
+                        line.split()[-1] for line in connection_lines
+                        if line.split()[0] == name)))
+
+            if make_symbol:
+                schematicLib = createkicad.AutoSchematic()
+                schematicLib.init(actual_name.lower(), self.modelpath)
+                error = schematicLib.createKicadSymbol()
+                if error == "Error":
+                    return "Error"
+            return "No Error"
 
         # Strip the standalone "wire"/"reg" keywords hdlparse chokes on. A
         # bare substring replace punched holes in any identifier CONTAINING

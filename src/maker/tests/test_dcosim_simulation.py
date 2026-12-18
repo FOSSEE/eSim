@@ -31,6 +31,7 @@ IVERILOG = CosimConfig.iverilog_binary()
 CODEMODELS = CosimConfig.ngspice_codemodel_dir()
 LOADER = CosimConfig.loader_path_var()
 LOADER_DIRS = [d for d in (os.path.dirname(NGSPICE or ""),
+                           CODEMODELS,
                            CosimConfig.iverilog_libdir(),
                            os.path.dirname(CosimConfig.vvp_binary() or ""))
                if d and os.path.isdir(d)]
@@ -342,6 +343,8 @@ def model_library(tmp_path, monkeypatch):
     build_cosim leaves it: <root>/NgVeriCosim/<model>/{<model>.v,
     connection_info}. The d_cosim tree is a SIBLING of the legacy Ngveri tree,
     never inside it -- see CosimConfig.cosim_build_root."""
+    if IVERILOG:
+        monkeypatch.setenv("ESIM_IVERILOG", IVERILOG)
     root = tmp_path / "lib"
     sources = {
         "dccount": (COUNTER_V, ["clk input 1", "rst input 1",

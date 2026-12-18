@@ -177,3 +177,108 @@ def test_the_intermediate_xml_is_always_cleaned_up(project, monkeypatch):
     _fake_export(monkeypatch, EMPTY_XML)
     KicadNetlister.generate_netlist(str(project), 'blk')
     assert not (project / 'blk.netlist.xml').exists()
+
+
+def test_builtin_sine_voltage_source_uses_kicad_simulation_fields(tmp_path):
+    xml = tmp_path / "sine_source.xml"
+    xml.write_text('''<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <components>
+    <comp ref="V1">
+      <value>VSIN</value>
+      <fields>
+        <field name="Sim.Params">dc=0 ampl=1 f=1k ac=1</field>
+        <field name="Sim.Type">SIN</field>
+        <field name="Sim.Device">V</field>
+      </fields>
+    </comp>
+  </components>
+  <nets>
+    <net code="1" name="in"><node ref="V1" pin="1"/></net>
+    <net code="2" name="GND"><node ref="V1" pin="2"/></net>
+  </nets>
+</export>
+''')
+
+    lines = KicadNetlister.xml_to_spice_lines(
+        str(xml), proj_dir=str(tmp_path)
+    )
+
+    assert 'v1 in 0 DC 0 SIN( 0 1 1k 0 0 0 ) AC 1' in lines
+
+def test_builtin_sine_voltage_source_preserves_phase_with_whitespace(
+    tmp_path,
+):
+    xml = tmp_path / "sine_source_phase.xml"
+    xml.write_text('''<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <components>
+    <comp ref="V1">
+      <value>VSIN</value>
+      <fields>
+        <field name="Sim.Params">dc=0 ampl=1 f=1k td=0 theta=2 phase=45 ac=1</field>
+        <field name="Sim.Type">SIN</field>
+        <field name="Sim.Device">V</field>
+      </fields>
+    </comp>
+  </components>
+  <nets>
+    <net code="1" name="in"><node ref="V1" pin="1"/></net>
+    <net code="2" name="GND"><node ref="V1" pin="2"/></net>
+  </nets>
+</export>
+''')
+
+    lines = KicadNetlister.xml_to_spice_lines(
+        str(xml), proj_dir=str(tmp_path)
+    )
+
+    assert (
+        "v1 in 0 DC 0 SIN( 0 1 1k 0 2 45 ) AC 1"
+        in lines
+    )
+
+# -- KiCad executable discovery ----------------------------------------------
+
+def test_kicad_cli_prefers_valid_environment_override(monkeypatch):
+    configured = '/custom/kicad/bin/kicad-cli'
+    monkeypatch.setenv('ESIM_KICAD_CLI', configured)
+    monkeypatch.setattr(
+        KicadNetlister.os.path, 'isfile',
+        lambda path: path == configured
+    )
+    monkeypatch.setattr(
+        KicadNetlister.shutil, 'which',
+        lambda _name: pytest.fail('PATH lookup should not be needed')
+    )
+
+    assert KicadNetlister._kicad_cli() == configured
+
+
+def test_kicad_cli_uses_path_when_no_environment_override(monkeypatch):
+    found = '/usr/bin/kicad-cli'
+    monkeypatch.delenv('ESIM_KICAD_CLI', raising=False)
+    monkeypatch.setattr(KicadNetlister.os.path, 'isfile', lambda _path: False)
+    monkeypatch.setattr(
+        KicadNetlister.shutil, 'which',
+        lambda name: found if name == 'kicad-cli' else None
+    )
+
+    assert KicadNetlister._kicad_cli() == found
+
+
+def test_kicad_cli_checks_windows_installation_folders(monkeypatch, tmp_path):
+    program_files = str(tmp_path)
+    expected = os.path.join(
+        program_files, 'KiCad', '10.0', 'bin', 'kicad-cli.exe'
+    )
+    monkeypatch.delenv('ESIM_KICAD_CLI', raising=False)
+    monkeypatch.setenv('ProgramFiles', program_files)
+    monkeypatch.setattr(KicadNetlister.os, 'name', 'nt')
+    monkeypatch.setattr(KicadNetlister.shutil, 'which', lambda _name: None)
+    monkeypatch.setattr(
+        KicadNetlister.os.path, 'isfile',
+        lambda path: path == expected
+    )
+
+    assert KicadNetlister._kicad_cli() == expected

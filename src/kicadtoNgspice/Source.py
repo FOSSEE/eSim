@@ -1,3 +1,4 @@
+import re
 from PyQt6 import QtWidgets
 from . import TrackWidget
 from projManagement.projectPaths import previous_values_path
@@ -178,14 +179,21 @@ class Source(QtWidgets.QWidget):
                     self.row = self.row + 1
                     self.start = self.count
 
-                    for it in range(4, 9):
+                    sine_match = re.search(r"\bsin\s*\(([^)]*)\)", line[1], re.IGNORECASE)
+                    sine_values = sine_match.group(1).split() if sine_match else []
+
+                    parameter_count = 6 if sine_match else 5
+
+                    for it in range(4, 4 + parameter_count):
                         label = QtWidgets.QLabel(line[it])
                         sinegrid.addWidget(label, self.row, 0)
                         self.entry_var[self.count] = QtWidgets.QLineEdit()
                         self.entry_var[self.count].setMaximumWidth(150)
                         sinegrid.addWidget(
                             self.entry_var[self.count], self.row, 1)
-                        self.entry_var[self.count].setText("")
+                        value_index = it - 4
+                        default_value = sine_values[value_index] if value_index < len(sine_values) else ""
+                        self.entry_var[self.count].setText(default_value)
 
                         try:
                             for child in root:
