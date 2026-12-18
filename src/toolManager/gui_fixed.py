@@ -4,7 +4,12 @@ import sys
 import ctypes
 import subprocess
 from pathlib import Path
-from platform_utils import IS_WINDOWS, IS_LINUX, IS_MAC
+from platform_utils import IS_WINDOWS, IS_LINUX, IS_MAC, distro_label
+from status_protocol import (
+    FAILURE_STATES, backend_format, backend_missing_message,
+    installed_column_text, last_status
+)
+from operation_guard import GUARD
 from PyQt6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QTableWidget, QTableWidgetItem, QHeaderView, QProgressBar,
@@ -15,6 +20,7 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import Qt, QThread, pyqtSignal
 from PyQt6.QtGui import QFont
 import logging
+import threading
 
 
 PYTHON = sys.executable
@@ -29,6 +35,9 @@ elif IS_MAC:
     BACKEND  = BASE_DIR / "tool_manager_macos.py"
 else:
     BACKEND  = BASE_DIR / "tool_manager_linux.py"
+
+# How to read the backend's status lines (see status_protocol.py).
+STATUS_FORMAT = backend_format(IS_WINDOWS)
 
 
 TOOLS = {
@@ -83,18 +92,42 @@ def setup_logging():
     console.setLevel(logging.WARNING)
     logging.getLogger("").addHandler(console)
 
+# Seconds a read-only "check" may take before it is stopped, as in main.py.
+# Installs and updates are not limited: they can legitimately take long.
+CHECK_TIMEOUT = 15
+
+
 class CommandWorker(QThread):
     finished = pyqtSignal(str, str)
     progress = pyqtSignal(str, str)
 
-    def __init__(self, tool, args, password=None):
+    def __init__(self, tool, args, password=None, timeout=None):
         super().__init__()
         self.tool     = tool
         self.args     = args
         self.password = password
+        self.timeout  = timeout     # None: no limit
+
+    def _start_timer(self, process):
+        """Kill *process* after self.timeout seconds; returns (timer, fired)."""
+        fired = threading.Event()
+        if not self.timeout:
+            return None, fired
+
+        def _kill():
+            fired.set()
+            try:
+                process.kill()
+            except OSError:
+                pass
+        timer = threading.Timer(self.timeout, _kill)
+        timer.daemon = True
+        timer.start()
+        return timer, fired
 
     def run(self):
         output_lines = []
+        timer, fired = None, threading.Event()
         try:
             if self.password and IS_LINUX:
                 process = subprocess.Popen(
@@ -106,6 +139,7 @@ class CommandWorker(QThread):
                     encoding="utf-8",
                     errors="ignore"
                 )
+                timer, fired = self._start_timer(process)
                 process.stdin.write(self.password + "\n")
                 process.stdin.flush()
                 process.stdin.close()
@@ -124,6 +158,7 @@ class CommandWorker(QThread):
                     encoding="utf-8",
                     errors="ignore"
                 )
+                timer, fired = self._start_timer(process)
                 for line in process.stdout:
                     line = line.rstrip()
                     if line:
@@ -132,10 +167,17 @@ class CommandWorker(QThread):
                 process.wait()
 
             output = "\n".join(output_lines)
+            if fired.is_set():
+                # A hung check used to keep this thread (and closing the
+                # window, which waits for it) blocked forever.
+                output += f"\nerror|none|timed out after {self.timeout}s"
         except subprocess.TimeoutExpired:
             output = "error|none|Operation timed out"
         except Exception as e:
             output = f"error|none|{str(e)}"
+        finally:
+            if timer is not None:
+                timer.cancel()
 
         self.finished.emit(self.tool, output)
 
@@ -145,7 +187,8 @@ class UninstallWindow(QWidget):
         self.setWindowTitle("Uninstall Tools")
         self.setFixedSize(520, 480)
         self.workers  = []
-        self._pending = set()
+        self._queue   = []      # tools still to uninstall, one at a time
+        self._token   = None    # shared operation guard, held while running
         self._build_ui()
 
     def _build_ui(self):
@@ -229,20 +272,44 @@ class UninstallWindow(QWidget):
         )
         if reply != QMessageBox.StandardButton.Yes:
             return
+        if not BACKEND.exists():
+            QMessageBox.information(self, "Not supported",
+                                    backend_missing_message(distro_label()))
+            return
+
+        token = GUARD.acquire("Uninstall of " + ", ".join(selected))
+        if token is None:
+            QMessageBox.information(self, "Operation in progress", GUARD.busy_message())
+            return
+        self._token = token
 
         self.btn_uninstall.setEnabled(False)
         self.btn_toggle.setEnabled(False)
-        self._pending = set(selected)
-
+        # One at a time: uninstallers and package managers running in
+        # parallel conflict with each other.
+        self._queue = list(selected)
         for tool in selected:
-            self.tool_rows[tool]["status"].setText("Uninstalling...")
-            self.tool_rows[tool]["status"].setStyleSheet("color:#3498db;font-weight:bold;")
-            self.log(f"> Uninstalling {tool}...")
-            worker = CommandWorker(tool, [PYTHON, BACKEND, "uninstall", tool, "none"])
-            worker.finished.connect(self._on_done)
-            worker.progress.connect(lambda t, line: self.log(f"  {line}"))
-            self.workers.append(worker)
-            worker.start()
+            self.tool_rows[tool]["status"].setText("Queued")
+            self.tool_rows[tool]["status"].setStyleSheet("color:gray;")
+        self._start_next()
+
+    def _start_next(self):
+        if not self._queue:
+            GUARD.release(self._token)
+            self._token = None
+            self.btn_uninstall.setEnabled(True)
+            self.btn_toggle.setEnabled(True)
+            self.log("\n> All uninstall operations complete.")
+            return
+        tool = self._queue.pop(0)
+        self.tool_rows[tool]["status"].setText("Uninstalling...")
+        self.tool_rows[tool]["status"].setStyleSheet("color:#3498db;font-weight:bold;")
+        self.log(f"> Uninstalling {tool}...")
+        worker = CommandWorker(tool, [PYTHON, BACKEND, "uninstall", tool, "none"])
+        worker.finished.connect(self._on_done)
+        worker.progress.connect(lambda t, line: self.log(f"  {line}"))
+        self.workers.append(worker)
+        worker.start()
 
     def _on_done(self, tool, output):
         r = self.tool_rows.get(tool)
@@ -275,13 +342,13 @@ class UninstallWindow(QWidget):
             r["status"].setStyleSheet("color:#e74c3c;font-weight:bold;")
             self.log(f"[FAIL] {tool} uninstall failed")
 
-        self._pending.discard(tool)
-        if not self._pending:
-            self.btn_uninstall.setEnabled(True)
-            self.btn_toggle.setEnabled(True)
-            self.log("\n> All uninstall operations complete.")
+        self._start_next()
 
     def closeEvent(self, event):
+        if self._token is not None:
+            QMessageBox.warning(self, "Operation in progress", GUARD.close_message())
+            event.ignore()
+            return
         for w in self.workers:
             w.quit()
             w.wait(1000)
@@ -295,6 +362,9 @@ class ToolManagerGUI(QWidget):
         self.workers       = []
         self.sudo_password = None
         self.active_tools  = set()
+        self._sequence       = []    # install/update steps still to run
+        self._sequence_tool  = None  # tool whose step is running now
+        self._sequence_token = None  # shared operation guard, held meanwhile
         self.build_ui()
         self.check_all()
 
@@ -413,27 +483,70 @@ class ToolManagerGUI(QWidget):
             return False
         return True
 
-    def run_cmd(self, tool, cmd, needs_sudo=False):
+    def run_cmd(self, tool, cmd, needs_sudo=False, timeout=None):
         password = None
         if needs_sudo and IS_LINUX:
             password = self.sudo_password
 
+        if not BACKEND.exists():
+            return False
         if tool in self.active_tools:
             self.log(f"[BUSY] {tool} is already running - please wait")
-            return
+            return False
 
         self.active_tools.add(tool)
         self._set_action_buttons(False)
 
-        worker = CommandWorker(tool, cmd, password)
+        worker = CommandWorker(tool, cmd, password, timeout)
         worker.finished.connect(self.update_row)
         worker.finished.connect(lambda t, o, _tool=tool: self._on_worker_done(_tool))
         worker.progress.connect(lambda t, line: self.log(f"  {line}"))
         self.workers.append(worker)
         worker.start()
+        return True
 
     def _on_worker_done(self, tool):
         self.active_tools.discard(tool)
+        if self._sequence_token is not None and tool == self._sequence_tool:
+            self._start_next_step()
+        if not self.active_tools and self._sequence_token is None:
+            self._set_action_buttons(True)
+
+    def _run_sequence(self, action, steps):
+        """Run install/update steps one after another under the shared guard.
+
+        steps: list of (tool, cmd, log message). Installing several tools in
+        parallel made their installers and package managers conflict, and
+        nothing stopped the main window starting another install meanwhile.
+        """
+        if not BACKEND.exists():
+            QMessageBox.information(self, "Not supported",
+                                    backend_missing_message(distro_label()))
+            return
+        token = GUARD.acquire(f"{action} of " + ", ".join(t for t, _, _ in steps))
+        if token is None:
+            QMessageBox.information(self, "Operation in progress", GUARD.busy_message())
+            return
+        self._sequence_token = token
+        self._sequence = list(steps)
+        self._set_action_buttons(False)
+        for tool, _, _ in steps:
+            self.rows[tool]["status"].setText("Queued")
+            self.rows[tool]["status"].setStyleSheet("color:gray")
+        self._start_next_step()
+
+    def _start_next_step(self):
+        while self._sequence:
+            tool, cmd, message = self._sequence.pop(0)
+            self.log(message)
+            self.rows[tool]["status"].setText("Installing..." if cmd[2] == "install" else "Updating...")
+            self.rows[tool]["status"].setStyleSheet("color:blue")
+            if self.run_cmd(tool, cmd, needs_sudo=True):
+                self._sequence_tool = tool
+                return
+        self._sequence_tool = None
+        GUARD.release(self._sequence_token)
+        self._sequence_token = None
         if not self.active_tools:
             self._set_action_buttons(True)
 
@@ -453,25 +566,9 @@ class ToolManagerGUI(QWidget):
 
         QApplication.processEvents()
 
-        known_states = {
-            "installed", "not_installed", "wrong_version",
-            "install_failed", "update_failed", "error",
-            "not_supported", "uninstall_failed"
-        }
-        status_line = None
-        for line in reversed(output.strip().split("\n")):
-            line = line.strip()
-            if not line:
-                continue
-            if "SyntaxWarning" in line or (line.startswith("C:") and ".py:" in line):
-                continue
-            if "|" in line and line.count("|") == 2:
-                parts = line.split("|")
-                if len(parts) == 3 and parts[0].strip() in known_states:
-                    status_line = line
-                    break
+        status = last_status(output, STATUS_FORMAT)
 
-        if not status_line:
+        if status is None:
             self.log(f"{tool}: No status received. Output: {output[:200]}")
             installed_lbl.setText("Error")
             installed_lbl.setStyleSheet("color:red")
@@ -480,16 +577,11 @@ class ToolManagerGUI(QWidget):
             return
 
         try:
-            parts     = status_line.split("|")
-            state     = parts[0].strip()
-            installed = parts[1].strip()
-
-            if installed and installed not in ("none", "unknown"):
-                installed_lbl.setText(installed)
-            elif installed == "unknown":
-                installed_lbl.setText("Installed (ver unknown)")
-            else:
-                installed_lbl.setText("Not installed")
+            state = status.state
+            installed_lbl.setText(installed_column_text(status))
+            if state in FAILURE_STATES or state in ("error", "not_supported"):
+                if status.detail and status.detail != "none":
+                    self.log(f"{tool}: {state} ({status.detail})")
 
             if state == "installed":
                 installed_lbl.setStyleSheet("color:green;font-weight:bold")
@@ -519,22 +611,32 @@ class ToolManagerGUI(QWidget):
             QApplication.processEvents()
 
         except (ValueError, IndexError) as e:
-            self.log(f"{tool}: Parse error: {e}, Line: {status_line}")
+            self.log(f"{tool}: Parse error: {e}, Status: {status}")
             installed_lbl.setText("Parse Error")
             installed_lbl.setStyleSheet("color:red")
             status_lbl.setText("Parse Error")
             status_lbl.setStyleSheet("color:red")
 
     def check_all(self):
+        if not BACKEND.exists():
+            self.log("[NOT SUPPORTED] " + backend_missing_message(distro_label()))
+            for r in self.rows.values():
+                r["status"].setText("Not supported")
+                r["status"].setStyleSheet("color:gray")
+                r["installed"].setText("—")
+            self._set_action_buttons(False)
+            return
         for tool in self.rows:
-            self.run_cmd(tool, [PYTHON, BACKEND, "check", tool, "none"])
+            self.run_cmd(tool, [PYTHON, BACKEND, "check", tool, "none"],
+                         timeout=CHECK_TIMEOUT)
 
     def check_selected(self):
         for tool, r in self.rows.items():
             if r["checkbox"].isChecked():
                 version = r["combo"].currentText()
                 self.log(f"> Checking {tool} (target: {version})")
-                self.run_cmd(tool, [PYTHON, BACKEND, "check", tool, version])
+                self.run_cmd(tool, [PYTHON, BACKEND, "check", tool, version],
+                             timeout=CHECK_TIMEOUT)
 
     def install_selected(self):
         selected = [t for t, r in self.rows.items() if r["checkbox"].isChecked()]
@@ -544,13 +646,12 @@ class ToolManagerGUI(QWidget):
         if IS_LINUX and not self.get_sudo_password():
             QMessageBox.warning(self, "Auth Failed", "Sudo password required.")
             return
+        steps = []
         for tool in selected:
-            r       = self.rows[tool]
-            version = r["combo"].currentText()
-            self.log(f"> Installing {tool} version {version}...")
-            r["status"].setText("Installing...")
-            r["status"].setStyleSheet("color:blue")
-            self.run_cmd(tool, [PYTHON, BACKEND, "install", tool, version], needs_sudo=True)
+            version = self.rows[tool]["combo"].currentText()
+            steps.append((tool, [PYTHON, BACKEND, "install", tool, version],
+                          f"> Installing {tool} version {version}..."))
+        self._run_sequence("Installation", steps)
 
     def update_selected(self):
         selected = [t for t, r in self.rows.items() if r["checkbox"].isChecked()]
@@ -560,19 +661,22 @@ class ToolManagerGUI(QWidget):
         if IS_LINUX and not self.get_sudo_password():
             QMessageBox.warning(self, "Auth Failed", "Sudo password required.")
             return
+        steps = []
         for tool in selected:
-            r       = self.rows[tool]
-            version = r["combo"].currentText()
-            self.log(f"> Updating {tool} to version {version}...")
-            r["status"].setText("Updating...")
-            r["status"].setStyleSheet("color:blue")
-            self.run_cmd(tool, [PYTHON, BACKEND, "update", tool, version], needs_sudo=True)
+            version = self.rows[tool]["combo"].currentText()
+            steps.append((tool, [PYTHON, BACKEND, "update", tool, version],
+                          f"> Updating {tool} to version {version}..."))
+        self._run_sequence("Update", steps)
 
     def open_uninstall_window(self):
         self._uninstall_win = UninstallWindow()
         self._uninstall_win.show()
 
     def closeEvent(self, event):
+        if GUARD.busy:
+            QMessageBox.warning(self, "Operation in progress", GUARD.close_message())
+            event.ignore()
+            return
         for worker in self.workers:
             worker.quit()
             worker.wait(1000)

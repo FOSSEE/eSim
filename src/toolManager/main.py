@@ -12,11 +12,22 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import Qt, QThread, pyqtSignal
 from PyQt6.QtGui import QFont
 from platform_utils import IS_WINDOWS, IS_LINUX, IS_MAC, distro_label
+from status_protocol import (
+    backend_format, backend_missing_message, last_status, status_bar_text
+)
+from operation_guard import GUARD
 
+# If the Individual Tools tab cannot be loaded, keep the reason and show it
+# in that tab. Swallowing it used to end in a NameError when the window was
+# built, with the real cause lost.
 try:
     from gui_fixed import ToolManagerGUI
-except ImportError:
-    pass # Will handle gracefully later if missing
+    TOOLS_GUI_ERROR = None
+except Exception as e:
+    import traceback
+    traceback.print_exc()
+    ToolManagerGUI = None
+    TOOLS_GUI_ERROR = f"{type(e).__name__}: {e}"
 
 # ==================== CONFIG ====================
 BASE_DIR = Path(__file__).resolve().parent
@@ -39,7 +50,19 @@ else:
     FULL_GUI = BASE_DIR / "updater_gui.py"
     OS_LABEL = "Linux Edition"
 
+# macOS is selected above but tool_manager_macos.py does not exist yet: say
+# so instead of running a missing script for every check and install.
+if not BACKEND.exists():
+    OS_LABEL = f"{distro_label()} (not supported yet)"
+
 PYTHON    = sys.executable
+
+# How to read the backend's status lines (see status_protocol.py).
+STATUS_FORMAT = backend_format(IS_WINDOWS)
+
+# Backend exit code for "not supported" (this system or this version), as in
+# tool_manager_linux.py and tool_manager_windows.py
+_EXIT_UNSUPPORTED = 3
 
 ANALOG_TOOLS  = ["esim", "kicad", "ngspice"]
 DIGITAL_TOOLS = ["esim", "kicad", "ngspice", "ghdl", "verilator", "llvm"]
@@ -86,9 +109,18 @@ def relaunch_as_admin():
         None, "runas", python_exe, f'"{script}"', None, 1
     )
 
-def load_installed_versions():
+CHECK_TIMEOUT = 15   # seconds per backend "check" run
+CHECKING = "Checking..."
+
+
+def load_installed_versions(should_stop=lambda: False):
+    """Run `check` for every tool, one after another. Blocks: call it from
+    StatusWorker, never on the GUI thread. should_stop() is polled between
+    tools so a closing window does not wait for all of them."""
     versions = {k: "Not installed" for k in TOOL_LABELS}
     for tool in TOOL_LABELS:
+        if should_stop():
+            break
         try:
             result = subprocess.run(
                 [PYTHON, str(BACKEND), "check", tool, "none"],
@@ -96,19 +128,10 @@ def load_installed_versions():
                 text=True,
                 encoding="utf-8",
                 errors="ignore",
-                timeout=15,
+                timeout=CHECK_TIMEOUT,
             )
             output = (result.stdout or "") + (result.stderr or "")
-            for line in output.splitlines():
-                line = line.strip()
-                if line.startswith("installed|"):
-                    parts = line.split("|", 2)
-                    path = parts[2] if len(parts) >= 3 else "installed"
-                    versions[tool] = Path(path).name if path != "none" else "installed"
-                    break
-                elif line.startswith("not_installed|"):
-                    versions[tool] = "Not installed"
-                    break
+            versions[tool] = status_bar_text(last_status(output, STATUS_FORMAT))
         except Exception as e:
             print(f"Check failed for {tool}: {e}")
 
@@ -154,12 +177,36 @@ class _PackageWorker(QThread):
                         if "[ERROR]" in line or "_failed|" in line:
                             success = False
                 proc.wait()
+                if proc.returncode == _EXIT_UNSUPPORTED:
+                    self.progress.emit(f"  [WARN] {label} {version} is not supported here "
+                                       "(this system or this version) - skipped.")
                 if proc.returncode != 0:
                     success = False
             except Exception as e:
                 self.progress.emit(f"  [ERROR] {tool}: {e}")
                 success = False
         self.finished.emit(success)
+
+
+class StatusWorker(QThread):
+    """Runs load_installed_versions() off the GUI thread.
+
+    It used to run on the GUI thread at startup, on Refresh and after every
+    install/uninstall, freezing the window for up to 6 x CHECK_TIMEOUT.
+    The result is read from .versions once QThread.finished has fired, so the
+    thread has fully returned before the window drops its reference to it.
+    """
+
+    def __init__(self):
+        super().__init__()
+        self.versions = None
+
+    def run(self):
+        try:
+            self.versions = load_installed_versions(self.isInterruptionRequested)
+        except Exception as e:      # never leave the status bar "Checking..."
+            print(f"Status check failed: {e}")
+            self.versions = None
 
 
 class InstallWorker(_PackageWorker):
@@ -176,10 +223,14 @@ class UninstallWorker(_PackageWorker):
 class ToolManagerWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.installed_versions = load_installed_versions()
+        self.installed_versions = {k: CHECKING for k in TOOL_LABELS}
         self._install_worker    = None
+        self._operation_token   = None
         self._status_frame      = None
+        self._status_worker     = None
+        self._status_pending    = False   # a Refresh arrived while checking
         self.initUI()
+        self._refresh_status()
 
     def initUI(self):
         self.setWindowTitle("eSim Tool Manager")
@@ -212,7 +263,10 @@ class ToolManagerWindow(QMainWindow):
             QTabBar::tab:hover    { background: #e8e8e8; }
         """)
         tabs.addTab(self._create_installation_tab(), "Quick Setup (Modes)")
-        tabs.addTab(ToolManagerGUI(), "Individual Tools")
+        if ToolManagerGUI is not None:
+            tabs.addTab(ToolManagerGUI(), "Individual Tools")
+        else:
+            tabs.addTab(self._create_tools_unavailable_tab(), "Individual Tools")
         tabs.addTab(self._create_uninstall_tab(),    "Bulk Uninstall")
         tabs.addTab(self._create_about_tab(),        "About")
         self._main_layout.addWidget(tabs)
@@ -250,6 +304,8 @@ class ToolManagerWindow(QMainWindow):
         return frame
 
     def _create_status_panel(self):
+        if not BACKEND.exists():
+            return self._create_unsupported_panel()
         frame = QFrame()
         frame.setStyleSheet("""
             QFrame {
@@ -267,7 +323,10 @@ class ToolManagerWindow(QMainWindow):
 
         for key, label in TOOL_LABELS.items():
             ver = self.installed_versions.get(key, "Not installed")
-            if ver != "Not installed":
+            if ver == CHECKING:
+                text = (f"<span style='color:#999;'>●</span> {label} "
+                        f"<span style='color:#999;'>…</span>")
+            elif ver != "Not installed":
                 text = (f"<span style='color:#28a745;'>●</span> {label} "
                         f"<span style='color:#666;'>{ver}</span>")
             else:
@@ -292,7 +351,23 @@ class ToolManagerWindow(QMainWindow):
             QPushButton:hover { background: #dee2e6; }
         """)
         rbtn.clicked.connect(self._refresh_status)
+        if self._status_worker is not None:
+            rbtn.setText("Checking...")
+            rbtn.setEnabled(False)
+        self._refresh_button = rbtn
         layout.addWidget(rbtn)
+        return frame
+
+    def _create_unsupported_panel(self):
+        frame = QFrame()
+        frame.setStyleSheet("QFrame { background: #fff3cd; border-bottom: 1px solid #e0e0e0; }")
+        layout = QHBoxLayout(frame)
+        layout.setContentsMargins(30, 12, 30, 12)
+        lbl = QLabel("⚠ " + backend_missing_message(distro_label()))
+        lbl.setWordWrap(True)
+        lbl.setStyleSheet("color: #856404; background: transparent;")
+        layout.addWidget(lbl)
+        self._refresh_button = None
         return frame
 
     def _create_installation_tab(self):
@@ -436,6 +511,21 @@ class ToolManagerWindow(QMainWindow):
         return card
 
 
+    def _create_tools_unavailable_tab(self):
+        w = QWidget()
+        layout = QVBoxLayout(w)
+        msg = QLabel(
+            "The Individual Tools tab could not be loaded:\n\n"
+            f"{TOOLS_GUI_ERROR}\n\n"
+            "Quick Setup and Bulk Uninstall still work."
+        )
+        msg.setWordWrap(True)
+        msg.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        msg.setStyleSheet("color: #c0392b; padding: 20px;")
+        layout.addWidget(msg)
+        layout.addStretch()
+        return w
+
     def _create_uninstall_tab(self):
         tab = QWidget()
         layout = QVBoxLayout(tab)
@@ -572,7 +662,40 @@ class ToolManagerWindow(QMainWindow):
         return footer
 
     def _refresh_status(self):
-        self.installed_versions = load_installed_versions()
+        """Start a background status check; never blocks the GUI thread.
+
+        A request made while a check is running is remembered and runs once
+        that one ends (repeated Refresh clicks or an install finishing).
+        """
+        if not BACKEND.exists():
+            return                  # nothing to check with
+        if self._status_worker is not None:
+            self._status_pending = True
+            return
+        self._status_pending = False
+        worker = StatusWorker()
+        worker.finished.connect(self._on_status_loaded)
+        self._status_worker = worker
+        self._refresh_button.setText("Checking...")
+        self._refresh_button.setEnabled(False)
+        worker.start()
+
+    def _on_status_loaded(self):
+        worker, self._status_worker = self._status_worker, None
+        if worker is None:          # the window is closing
+            return
+        # "finished" is emitted just before the thread ends; wait() returns
+        # at once and makes dropping the last reference safe.
+        worker.wait()
+        if worker.versions is not None:
+            self.installed_versions = worker.versions
+        elif CHECKING in self.installed_versions.values():
+            self.installed_versions = {k: "Not installed" for k in TOOL_LABELS}
+        self._rebuild_status_panel()
+        if self._status_pending:
+            self._refresh_status()
+
+    def _rebuild_status_panel(self):
         new_panel = self._create_status_panel()
         self._main_layout.replaceWidget(self._status_frame, new_panel)
         self._status_frame.deleteLater()
@@ -611,7 +734,51 @@ class ToolManagerWindow(QMainWindow):
                 "Digital Mode"
             )
 
+    def _start_operation(self, description):
+        """Take the shared guard, or tell the user what is still running.
+
+        Without it a second Quick Setup click replaced the running worker,
+        and Qt aborts the whole process when a running QThread is destroyed.
+        """
+        if not BACKEND.exists():
+            QMessageBox.information(self, "Not supported",
+                                    backend_missing_message(distro_label()))
+            return False
+        token = GUARD.acquire(description)
+        if token is None:
+            QMessageBox.information(self, "Operation in progress", GUARD.busy_message())
+            return False
+        self._operation_token = token
+        # The previous worker has emitted "finished" by now; let its thread
+        # return completely before its last reference is dropped.
+        if self._install_worker is not None:
+            self._install_worker.wait()
+        return True
+
+    def _end_operation(self):
+        GUARD.release(self._operation_token)
+        self._operation_token = None
+
+    def closeEvent(self, event):
+        if GUARD.busy:
+            QMessageBox.warning(self, "Operation in progress", GUARD.close_message())
+            event.ignore()
+            return
+        # Only read-only checks can still be running. Qt aborts the process
+        # if a running QThread is destroyed, so let them end first: the status
+        # worker stops after its current tool, table checks are short.
+        worker, self._status_worker = self._status_worker, None
+        if worker is not None:
+            worker.requestInterruption()
+            worker.wait()
+        for tools_gui in self.findChildren(QWidget):
+            for w in getattr(tools_gui, "workers", []):
+                w.wait()
+        event.accept()
+
     def _run_install(self, tools, mode_name):
+        if not self._start_operation(f"{mode_name} installation"):
+            return
         self.progress_frame.setVisible(True)
         self.progress_log.setText(f"Starting {mode_name} installation...")
         self.progress_bar.setRange(0, 0)
@@ -627,6 +794,7 @@ class ToolManagerWindow(QMainWindow):
         self.progress_log.setText("\n".join(lines))
 
     def _on_install_done(self, success, mode_name):
+        self._end_operation()
         self.progress_bar.setRange(0, 1)
         self.progress_bar.setValue(1)
         self._refresh_status()
@@ -636,7 +804,7 @@ class ToolManagerWindow(QMainWindow):
                 self, "Installation Complete",
                 f"{mode_name} installed successfully!\n\n"
                 "All tools are ready to use.\n"
-                "Click Refresh in the status bar to update version display."
+                "The status bar is being updated."
             )
         else:
             self.progress_log.setText(
@@ -697,6 +865,8 @@ class ToolManagerWindow(QMainWindow):
 
     def _run_uninstall(self, tools, label):
         """Run uninstall sequentially in a worker thread."""
+        if not self._start_operation(f"Uninstall of {label}"):
+            return
         self.progress_frame.setVisible(True)
         self.progress_log.setText(f"Starting uninstall of {label}...")
         self.progress_bar.setRange(0, 0)
@@ -708,6 +878,7 @@ class ToolManagerWindow(QMainWindow):
         self._install_worker.start()
 
     def _on_uninstall_done(self, success, label):
+        self._end_operation()
         self.progress_bar.setRange(0, 1)
         self.progress_bar.setValue(1)
         self._refresh_status()
@@ -716,7 +887,7 @@ class ToolManagerWindow(QMainWindow):
             QMessageBox.information(
                 self, "Uninstall Complete",
                 f"{label} removed successfully.\n\n"
-                "Click Refresh to update the status display."
+                "The status bar is being updated."
             )
         else:
             self.progress_log.setText(
