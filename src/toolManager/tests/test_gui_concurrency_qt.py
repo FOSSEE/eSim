@@ -570,3 +570,18 @@ def test_uninstall_window_explains_instead_of_running_a_missing_backend(no_backe
     assert not env.guard.busy
     QTest.qWait(200)
     assert started(env) == []
+
+
+# ------------------------------------------------- hung table check
+
+def test_a_hung_table_check_times_out_and_the_window_can_close(env, monkeypatch):
+    monkeypatch.setattr(env.gui_fixed, "CHECK_TIMEOUT", 1)
+    monkeypatch.setattr(env.main, "CHECK_TIMEOUT", 1)
+    monkeypatch.setenv("FAKE_CHECK_HANG", "kicad")
+    win, tm = make_main_window(env)            # waits for every table check
+
+    assert tm.rows["kicad"]["installed"].text() == "—"
+    assert "timed out after 1s" in tm.console.toPlainText()
+    t0 = time.monotonic()
+    assert win.close() is True
+    assert time.monotonic() - t0 < 5

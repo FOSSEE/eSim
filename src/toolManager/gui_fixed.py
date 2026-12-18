@@ -20,6 +20,7 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import Qt, QThread, pyqtSignal
 from PyQt6.QtGui import QFont
 import logging
+import threading
 
 
 PYTHON = sys.executable
@@ -91,18 +92,42 @@ def setup_logging():
     console.setLevel(logging.WARNING)
     logging.getLogger("").addHandler(console)
 
+# Seconds a read-only "check" may take before it is stopped, as in main.py.
+# Installs and updates are not limited: they can legitimately take long.
+CHECK_TIMEOUT = 15
+
+
 class CommandWorker(QThread):
     finished = pyqtSignal(str, str)
     progress = pyqtSignal(str, str)
 
-    def __init__(self, tool, args, password=None):
+    def __init__(self, tool, args, password=None, timeout=None):
         super().__init__()
         self.tool     = tool
         self.args     = args
         self.password = password
+        self.timeout  = timeout     # None: no limit
+
+    def _start_timer(self, process):
+        """Kill *process* after self.timeout seconds; returns (timer, fired)."""
+        fired = threading.Event()
+        if not self.timeout:
+            return None, fired
+
+        def _kill():
+            fired.set()
+            try:
+                process.kill()
+            except OSError:
+                pass
+        timer = threading.Timer(self.timeout, _kill)
+        timer.daemon = True
+        timer.start()
+        return timer, fired
 
     def run(self):
         output_lines = []
+        timer, fired = None, threading.Event()
         try:
             if self.password and IS_LINUX:
                 process = subprocess.Popen(
@@ -114,6 +139,7 @@ class CommandWorker(QThread):
                     encoding="utf-8",
                     errors="ignore"
                 )
+                timer, fired = self._start_timer(process)
                 process.stdin.write(self.password + "\n")
                 process.stdin.flush()
                 process.stdin.close()
@@ -132,6 +158,7 @@ class CommandWorker(QThread):
                     encoding="utf-8",
                     errors="ignore"
                 )
+                timer, fired = self._start_timer(process)
                 for line in process.stdout:
                     line = line.rstrip()
                     if line:
@@ -140,10 +167,17 @@ class CommandWorker(QThread):
                 process.wait()
 
             output = "\n".join(output_lines)
+            if fired.is_set():
+                # A hung check used to keep this thread (and closing the
+                # window, which waits for it) blocked forever.
+                output += f"\nerror|none|timed out after {self.timeout}s"
         except subprocess.TimeoutExpired:
             output = "error|none|Operation timed out"
         except Exception as e:
             output = f"error|none|{str(e)}"
+        finally:
+            if timer is not None:
+                timer.cancel()
 
         self.finished.emit(self.tool, output)
 
@@ -449,7 +483,7 @@ class ToolManagerGUI(QWidget):
             return False
         return True
 
-    def run_cmd(self, tool, cmd, needs_sudo=False):
+    def run_cmd(self, tool, cmd, needs_sudo=False, timeout=None):
         password = None
         if needs_sudo and IS_LINUX:
             password = self.sudo_password
@@ -463,7 +497,7 @@ class ToolManagerGUI(QWidget):
         self.active_tools.add(tool)
         self._set_action_buttons(False)
 
-        worker = CommandWorker(tool, cmd, password)
+        worker = CommandWorker(tool, cmd, password, timeout)
         worker.finished.connect(self.update_row)
         worker.finished.connect(lambda t, o, _tool=tool: self._on_worker_done(_tool))
         worker.progress.connect(lambda t, line: self.log(f"  {line}"))
@@ -593,14 +627,16 @@ class ToolManagerGUI(QWidget):
             self._set_action_buttons(False)
             return
         for tool in self.rows:
-            self.run_cmd(tool, [PYTHON, BACKEND, "check", tool, "none"])
+            self.run_cmd(tool, [PYTHON, BACKEND, "check", tool, "none"],
+                         timeout=CHECK_TIMEOUT)
 
     def check_selected(self):
         for tool, r in self.rows.items():
             if r["checkbox"].isChecked():
                 version = r["combo"].currentText()
                 self.log(f"> Checking {tool} (target: {version})")
-                self.run_cmd(tool, [PYTHON, BACKEND, "check", tool, version])
+                self.run_cmd(tool, [PYTHON, BACKEND, "check", tool, version],
+                             timeout=CHECK_TIMEOUT)
 
     def install_selected(self):
         selected = [t for t, r in self.rows.items() if r["checkbox"].isChecked()]
