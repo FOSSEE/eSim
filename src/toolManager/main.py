@@ -94,9 +94,18 @@ def relaunch_as_admin():
         None, "runas", python_exe, f'"{script}"', None, 1
     )
 
-def load_installed_versions():
+CHECK_TIMEOUT = 15   # seconds per backend "check" run
+CHECKING = "Checking..."
+
+
+def load_installed_versions(should_stop=lambda: False):
+    """Run `check` for every tool, one after another. Blocks: call it from
+    StatusWorker, never on the GUI thread. should_stop() is polled between
+    tools so a closing window does not wait for all of them."""
     versions = {k: "Not installed" for k in TOOL_LABELS}
     for tool in TOOL_LABELS:
+        if should_stop():
+            break
         try:
             result = subprocess.run(
                 [PYTHON, str(BACKEND), "check", tool, "none"],
@@ -104,7 +113,7 @@ def load_installed_versions():
                 text=True,
                 encoding="utf-8",
                 errors="ignore",
-                timeout=15,
+                timeout=CHECK_TIMEOUT,
             )
             output = (result.stdout or "") + (result.stderr or "")
             versions[tool] = status_bar_text(last_status(output, STATUS_FORMAT))
@@ -163,6 +172,27 @@ class _PackageWorker(QThread):
         self.finished.emit(success)
 
 
+class StatusWorker(QThread):
+    """Runs load_installed_versions() off the GUI thread.
+
+    It used to run on the GUI thread at startup, on Refresh and after every
+    install/uninstall, freezing the window for up to 6 x CHECK_TIMEOUT.
+    The result is read from .versions once QThread.finished has fired, so the
+    thread has fully returned before the window drops its reference to it.
+    """
+
+    def __init__(self):
+        super().__init__()
+        self.versions = None
+
+    def run(self):
+        try:
+            self.versions = load_installed_versions(self.isInterruptionRequested)
+        except Exception as e:      # never leave the status bar "Checking..."
+            print(f"Status check failed: {e}")
+            self.versions = None
+
+
 class InstallWorker(_PackageWorker):
     def __init__(self, tools):
         super().__init__(tools, "install")
@@ -177,11 +207,14 @@ class UninstallWorker(_PackageWorker):
 class ToolManagerWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.installed_versions = load_installed_versions()
+        self.installed_versions = {k: CHECKING for k in TOOL_LABELS}
         self._install_worker    = None
         self._operation_token   = None
         self._status_frame      = None
+        self._status_worker     = None
+        self._status_pending    = False   # a Refresh arrived while checking
         self.initUI()
+        self._refresh_status()
 
     def initUI(self):
         self.setWindowTitle("eSim Tool Manager")
@@ -269,7 +302,10 @@ class ToolManagerWindow(QMainWindow):
 
         for key, label in TOOL_LABELS.items():
             ver = self.installed_versions.get(key, "Not installed")
-            if ver != "Not installed":
+            if ver == CHECKING:
+                text = (f"<span style='color:#999;'>●</span> {label} "
+                        f"<span style='color:#999;'>…</span>")
+            elif ver != "Not installed":
                 text = (f"<span style='color:#28a745;'>●</span> {label} "
                         f"<span style='color:#666;'>{ver}</span>")
             else:
@@ -294,6 +330,10 @@ class ToolManagerWindow(QMainWindow):
             QPushButton:hover { background: #dee2e6; }
         """)
         rbtn.clicked.connect(self._refresh_status)
+        if self._status_worker is not None:
+            rbtn.setText("Checking...")
+            rbtn.setEnabled(False)
+        self._refresh_button = rbtn
         layout.addWidget(rbtn)
         return frame
 
@@ -574,7 +614,38 @@ class ToolManagerWindow(QMainWindow):
         return footer
 
     def _refresh_status(self):
-        self.installed_versions = load_installed_versions()
+        """Start a background status check; never blocks the GUI thread.
+
+        A request made while a check is running is remembered and runs once
+        that one ends (repeated Refresh clicks or an install finishing).
+        """
+        if self._status_worker is not None:
+            self._status_pending = True
+            return
+        self._status_pending = False
+        worker = StatusWorker()
+        worker.finished.connect(self._on_status_loaded)
+        self._status_worker = worker
+        self._refresh_button.setText("Checking...")
+        self._refresh_button.setEnabled(False)
+        worker.start()
+
+    def _on_status_loaded(self):
+        worker, self._status_worker = self._status_worker, None
+        if worker is None:          # the window is closing
+            return
+        # "finished" is emitted just before the thread ends; wait() returns
+        # at once and makes dropping the last reference safe.
+        worker.wait()
+        if worker.versions is not None:
+            self.installed_versions = worker.versions
+        elif CHECKING in self.installed_versions.values():
+            self.installed_versions = {k: "Not installed" for k in TOOL_LABELS}
+        self._rebuild_status_panel()
+        if self._status_pending:
+            self._refresh_status()
+
+    def _rebuild_status_panel(self):
         new_panel = self._create_status_panel()
         self._main_layout.replaceWidget(self._status_frame, new_panel)
         self._status_frame.deleteLater()
@@ -639,6 +710,16 @@ class ToolManagerWindow(QMainWindow):
             QMessageBox.warning(self, "Operation in progress", GUARD.close_message())
             event.ignore()
             return
+        # Only read-only checks can still be running. Qt aborts the process
+        # if a running QThread is destroyed, so let them end first: the status
+        # worker stops after its current tool, table checks are short.
+        worker, self._status_worker = self._status_worker, None
+        if worker is not None:
+            worker.requestInterruption()
+            worker.wait()
+        for tools_gui in self.findChildren(QWidget):
+            for w in getattr(tools_gui, "workers", []):
+                w.wait()
         event.accept()
 
     def _run_install(self, tools, mode_name):

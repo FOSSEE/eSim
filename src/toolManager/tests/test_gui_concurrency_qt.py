@@ -11,6 +11,8 @@ Before the fix:
   * ticking several tools in Individual Tools installed them in parallel;
   * the main window and Individual Tools could install at the same time;
   * the windows closed while an installation was still running.
+  * the main window ran its six status checks one after another on the GUI
+    thread (startup, Refresh, after every install), freezing the window.
 """
 import os
 import sys
@@ -29,7 +31,20 @@ FAKE_BACKEND = textwrap.dedent('''
     import os, sys, time
     cmd, tool, version = sys.argv[1:4]
     if cmd == "check":
-        print(f"not_installed|none|{version}", flush=True)
+        check_log = os.environ.get("FAKE_CHECK_LOG")
+        if check_log:
+            with open(check_log, "a") as f:
+                f.write(f"{os.path.basename(sys.argv[0])} {tool}\\n")
+        if tool in os.environ.get("FAKE_CHECK_HANG", "").split(","):
+            time.sleep(30)
+        time.sleep(float(os.environ.get("FAKE_CHECK_SECONDS", "0")))
+        if tool in os.environ.get("FAKE_CHECK_FAIL", "").split(","):
+            print("Traceback (most recent call last): boom", flush=True)
+            sys.exit(1)
+        if tool in os.environ.get("FAKE_INSTALLED", "").split(","):
+            print(f"installed|9.9|{version}", flush=True)
+        else:
+            print(f"not_installed|none|{version}", flush=True)
         sys.exit(0)
     log = os.environ["FAKE_BACKEND_LOG"]
     with open(log, "a") as f:
@@ -56,16 +71,20 @@ def qapp():
 @pytest.fixture
 def env(qapp, fresh_import, monkeypatch, tmp_path):
     """Fresh GUI modules wired to the fake backend; QMessageBox auto-answered."""
-    backend = tmp_path / "fake_backend.py"
+    backend = tmp_path / "fake_backend.py"          # used by the main window
     backend.write_text(FAKE_BACKEND)
+    table_backend = tmp_path / "fake_table_backend.py"   # Individual Tools
+    table_backend.write_text(FAKE_BACKEND)
     log = tmp_path / "runs.log"
     monkeypatch.setenv("FAKE_BACKEND_LOG", str(log))
+    check_log = tmp_path / "checks.log"
+    monkeypatch.setenv("FAKE_CHECK_LOG", str(check_log))
 
     for name in _GUI_MODULES:
         monkeypatch.delitem(sys.modules, name, raising=False)
     gui_fixed = fresh_import("gui_fixed", sys.platform)
     main = fresh_import("main", sys.platform)
-    monkeypatch.setattr(gui_fixed, "BACKEND", backend)
+    monkeypatch.setattr(gui_fixed, "BACKEND", table_backend)
     monkeypatch.setattr(main, "BACKEND", backend)
     # Linux asks for a sudo password before installing; not under test here.
     monkeypatch.setattr(gui_fixed.ToolManagerGUI, "get_sudo_password", lambda self: True)
@@ -88,6 +107,7 @@ def env(qapp, fresh_import, monkeypatch, tmp_path):
 
     e = Env()
     e.main, e.gui_fixed, e.messages, e.log = main, gui_fixed, messages, log
+    e.check_log = check_log
     e.guard = sys.modules["operation_guard"].GUARD
     e.windows = []
     yield e
@@ -97,9 +117,10 @@ def env(qapp, fresh_import, monkeypatch, tmp_path):
     for w in e.windows:
         for worker in getattr(w, "workers", []):
             worker.wait(10000)
-        iw = getattr(w, "_install_worker", None)
-        if iw is not None:
-            iw.wait(10000)
+        for attr in ("_install_worker", "_status_worker"):
+            t = getattr(w, attr, None)
+            if t is not None:
+                t.wait(30000)
         w.hide()
         w.deleteLater()
     QTest.qWait(50)
@@ -123,6 +144,7 @@ def make_main_window(env):
     if tm is not None:
         env.windows.append(tm)
         wait_until(lambda: not tm.active_tools)      # startup checks finished
+    wait_until(lambda: win._status_worker is None)   # status bar filled
     return win, tm
 
 
@@ -300,3 +322,162 @@ def test_uninstall_window_removes_tools_one_after_another(env):
     assert uw.tool_rows["kicad"]["status"].text() == "✓ Uninstalled"
     assert uw.btn_uninstall.isEnabled()
     assert uw.close() is True
+
+
+# ------------------------------------------- status bar refresh (BUG-7)
+
+def status_checks(env):
+    """Tools checked by the main window's status bar, in order."""
+    if not env.check_log.exists():
+        return []
+    return [line.split()[1] for line in env.check_log.read_text().splitlines()
+            if line.startswith("fake_backend.py ")]
+
+
+def status_texts(win):
+    from PyQt6.QtWidgets import QLabel
+    return " ".join(l.text() for l in win._status_frame.findChildren(QLabel))
+
+
+class Heartbeat:
+    """Measures the longest gap between 20 ms timer ticks on the GUI thread."""
+
+    def __init__(self):
+        from PyQt6.QtCore import QTimer
+        self.longest, self.ticks, self._last = 0.0, 0, time.monotonic()
+        self.timer = QTimer()
+        self.timer.timeout.connect(self._tick)
+        self.timer.start(20)
+
+    def _tick(self):
+        now = time.monotonic()
+        self.ticks += 1
+        self.longest = max(self.longest, now - self._last)
+        self._last = now
+
+    def stop(self):
+        self.timer.stop()
+
+
+def test_startup_status_check_runs_in_the_background(env, monkeypatch):
+    monkeypatch.setenv("FAKE_CHECK_SECONDS", "0.3")
+    monkeypatch.setenv("FAKE_INSTALLED", "kicad")
+
+    t0 = time.monotonic()
+    win = env.main.ToolManagerWindow()       # used to block 6 x 0.3 s here
+    env.windows.append(win)
+    env.windows.extend(win.findChildren(env.gui_fixed.ToolManagerGUI))
+    assert time.monotonic() - t0 < 1.0
+
+    assert set(win.installed_versions.values()) == {env.main.CHECKING}
+    assert not win._refresh_button.isEnabled()
+
+    wait_until(lambda: win._status_worker is None)
+    assert win.installed_versions["kicad"] == "9.9"
+    assert win.installed_versions["ngspice"] == "Not installed"
+    assert "9.9" in status_texts(win) and "…" not in status_texts(win)
+    assert win._refresh_button.isEnabled()
+
+
+def test_refresh_keeps_the_window_responsive(env, monkeypatch):
+    win, _ = make_main_window(env)
+    monkeypatch.setenv("FAKE_CHECK_SECONDS", "0.3")
+    monkeypatch.setenv("FAKE_INSTALLED", "ngspice")
+
+    beat = Heartbeat()
+    win._refresh_button.click()
+    wait_until(lambda: win._status_worker is None)
+    QTest.qWait(100)       # let pending timer ticks run
+    beat.stop()
+
+    assert beat.ticks > 0
+
+    # Six checks of 0.3 s each ran; the GUI thread never stalled for that long.
+    assert beat.longest < 0.5, f"GUI thread stalled for {beat.longest:.2f}s"
+    assert win.installed_versions["ngspice"] == "9.9"
+
+
+def test_repeated_refresh_clicks_run_one_more_check_not_many(env, monkeypatch):
+    win, _ = make_main_window(env)
+    env.check_log.unlink()
+    monkeypatch.setenv("FAKE_CHECK_SECONDS", "0.1")
+
+    win._refresh_status()
+    for _ in range(5):                       # clicks while a check is running
+        win._refresh_status()
+    wait_until(lambda: win._status_worker is None and not win._status_pending)
+
+    # The running check, then exactly one follow-up for all five requests.
+    assert len(status_checks(env)) == 2 * len(env.main.TOOL_LABELS)
+
+
+def test_failed_and_timed_out_checks_still_finish(env, monkeypatch):
+    monkeypatch.setattr(env.main, "CHECK_TIMEOUT", 0.5)
+    win, _ = make_main_window(env)
+    monkeypatch.setenv("FAKE_INSTALLED", "esim")
+    monkeypatch.setenv("FAKE_CHECK_FAIL", "kicad")
+    monkeypatch.setenv("FAKE_CHECK_HANG", "ngspice")
+
+    win._refresh_status()
+    wait_until(lambda: win._status_worker is None, timeout=15)
+
+    assert win.installed_versions["esim"] == "9.9"
+    assert win.installed_versions["kicad"] == "Not installed"
+    assert win.installed_versions["ngspice"] == "Not installed"
+    assert env.main.CHECKING not in win.installed_versions.values()
+    assert win._refresh_button.isEnabled()
+
+
+def test_an_unexpected_worker_error_does_not_leave_checking(env, monkeypatch):
+    def boom(*args, **kwargs):
+        raise RuntimeError("unexpected")
+    monkeypatch.setattr(env.main, "load_installed_versions", boom)
+
+    win = env.main.ToolManagerWindow()
+    env.windows.append(win)
+    env.windows.extend(win.findChildren(env.gui_fixed.ToolManagerGUI))
+    wait_until(lambda: win._status_worker is None)
+
+    assert env.main.CHECKING not in win.installed_versions.values()
+    assert win._refresh_button.isEnabled()
+
+
+def test_refresh_during_an_install_does_not_take_the_guard(env):
+    win, _ = make_main_window(env)
+    win._run_install([("kicad", "latest")], "Analog Mode")
+    win._refresh_status()
+
+    assert env.guard.busy                    # still the install's guard
+    wait_until(lambda: not env.guard.busy)
+    assert started(env) == ["install kicad"]
+    assert "Operation in progress" not in titles(env, "information")
+
+
+def test_status_is_refreshed_in_the_background_after_an_install(env, monkeypatch):
+    win, _ = make_main_window(env)
+    monkeypatch.setenv("FAKE_INSTALLED", "kicad")
+    monkeypatch.setenv("FAKE_CHECK_SECONDS", "0.2")
+
+    win._run_install([("kicad", "latest")], "Analog Mode")
+    wait_until(lambda: not env.guard.busy)
+    assert win._status_worker is not None    # refresh started, not run inline
+    wait_until(lambda: win._status_worker is None)
+    assert win.installed_versions["kicad"] == "9.9"
+
+
+def test_close_while_checking_stops_after_the_current_tool(env, monkeypatch):
+    monkeypatch.setenv("FAKE_CHECK_SECONDS", "0.5")
+    win = env.main.ToolManagerWindow()
+    env.windows.append(win)
+    env.windows.extend(win.findChildren(env.gui_fixed.ToolManagerGUI))
+    win.show()
+    QTest.qWait(100)
+    worker = win._status_worker
+    assert worker is not None and worker.isRunning()
+
+    t0 = time.monotonic()
+    assert win.close() is True
+    # Waited for the running check, not all six (6 x 0.5 s).
+    assert time.monotonic() - t0 < 2.0
+    assert not worker.isRunning()
+    assert len(status_checks(env)) < len(env.main.TOOL_LABELS)
