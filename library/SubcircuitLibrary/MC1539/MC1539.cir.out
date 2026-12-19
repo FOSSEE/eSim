@@ -1,0 +1,53 @@
+* mc1539 (esim netlist via kicad-cli kicadxml)
+
+.include PNP.lib
+.include D.lib
+.include NPN.lib
+d1 net__d1_a net__d1_k 1N4148
+d2 output net__d1_k 1N4148
+d3 net__d1_k output 1N4148
+d4 net__d1_k net__d4_k 1N4148
+d5 net__d4_k net__d5_k 1N4148
+d6 net__d6_a net__d6_k 1N4148
+d7 net__d6_k net__d6_a 1N4148
+i1 vcc input_lag_1 300u
+i2 vcc input_lag_2 300u
+q1 net__q1_c net__q1_b output_lag Q2N2907A
+q2 net__q1_c output_lag net__d1_a Q2N2222
+q3 vcc net__d1_a net__q3_e Q2N2222
+q4 vee net__q4_b net__q4_e Q2N2907A
+q5 vee net__d5_k net__q4_b Q2N2907A
+q6 net__d5_k net__q6_b net__q6_e Q2N2222
+q7 net__q1_b input_lag_1 net__q7_e Q2N2222
+q8 vcc input_lag_2 net__q8_e Q2N2222
+q9 net__q9_c net__q9_b net__q9_e Q2N2222
+q10 input_lag_1 net__d6_k net__q10_e Q2N2222
+q11 input_lag_2 net__d6_a net__q11_e Q2N2222
+r1 net__q1_b vcc 5.3k
+r2 net__q1_c vcc 1k
+r3 output net__q3_e 40
+r4 net__q4_e output 40
+r5 vee net__q6_e 10k
+r6 net__r6_pad1 net__q8_e 1k
+r7 net__r6_pad1 net__q7_e 1k
+r8 net__q6_b net__r6_pad1 26k
+r9 net__q6_b net__q9_b 650
+r10 net__q9_b vee 11k
+r11 net__q9_e vee 6k
+r12 net__q9_c net__q10_e 500
+r13 net__q9_c net__q11_e 500
+r14 net__d6_k inv_inp 1k
+r15 net__d6_a non_inv_inp 1k
+* u1 input_lag_1 inv_inp non_inv_inp vee output_lag output vcc input_lag_2 port
+.tran 1e-06 5e-03 0e-00
+
+* Control Statements 
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+.endc
+.end

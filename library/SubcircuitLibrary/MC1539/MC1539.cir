@@ -1,0 +1,39 @@
+* MC1539 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+d1 net__d1_a net__d1_k eSim_Diode
+d2 output net__d1_k eSim_Diode
+d3 net__d1_k output eSim_Diode
+d4 net__d1_k net__d4_k eSim_Diode
+d5 net__d4_k net__d5_k eSim_Diode
+d6 net__d6_a net__d6_k eSim_Diode
+d7 net__d6_k net__d6_a eSim_Diode
+i1 vcc input_lag_1 300u
+i2 vcc input_lag_2 300u
+q1 net__q1_c net__q1_b output_lag eSim_PNP
+q2 net__q1_c output_lag net__d1_a eSim_NPN
+q3 vcc net__d1_a net__q3_e eSim_NPN
+q4 vee net__q4_b net__q4_e eSim_PNP
+q5 vee net__d5_k net__q4_b eSim_PNP
+q6 net__d5_k net__q6_b net__q6_e eSim_NPN
+q7 net__q1_b input_lag_1 net__q7_e eSim_NPN
+q8 vcc input_lag_2 net__q8_e eSim_NPN
+q9 net__q9_c net__q9_b net__q9_e eSim_NPN
+q10 input_lag_1 net__d6_k net__q10_e eSim_NPN
+q11 input_lag_2 net__d6_a net__q11_e eSim_NPN
+r1 net__q1_b vcc 5.3k
+r2 net__q1_c vcc 1k
+r3 output net__q3_e 40
+r4 net__q4_e output 40
+r5 vee net__q6_e 10k
+r6 net__r6_pad1 net__q8_e 1k
+r7 net__r6_pad1 net__q7_e 1k
+r8 net__q6_b net__r6_pad1 26k
+r9 net__q6_b net__q9_b 650
+r10 net__q9_b vee 11k
+r11 net__q9_e vee 6k
+r12 net__q9_c net__q10_e 500
+r13 net__q9_c net__q11_e 500
+r14 net__d6_k inv_inp 1k
+r15 net__d6_a non_inv_inp 1k
+u1 input_lag_1 inv_inp non_inv_inp vee output_lag output vcc input_lag_2 PORT
+.end
