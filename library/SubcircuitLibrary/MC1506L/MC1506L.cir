@@ -1,0 +1,134 @@
+* MC1506L (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+d1 net__d1_a net__d1_k eSim_Diode
+d3 net__d3_a net__d3_k eSim_Diode
+d4 vee net__d3_k eSim_Diode
+d5 net__d5_a net__d5_k eSim_Diode
+d6 net__d6_a net__d5_a eSim_Diode
+d7 net__d7_a net__d6_a eSim_Diode
+d8 gnd net__d7_a eSim_Diode
+d9 gnd net__d10_a eSim_Diode
+d10 net__d10_a net__d10_k eSim_Diode
+d11 net__d10_k net__d11_k eSim_Diode
+d12 net__d11_k net__d12_k eSim_Diode
+d13 net__d13_a net__d13_k eSim_Diode
+d14 net__d14_a net__d13_a eSim_Diode
+d15 net__d15_a net__d14_a eSim_Diode
+d16 net__d13_k 0 eSim_Diode
+d17 net__d15_a a1 eSim_Diode
+d18 output net__d18_k eSim_Diode
+d19 net__d19_a net__d19_k eSim_Diode
+d20 net__d19_k net__d20_k eSim_Diode
+d21 net__d20_k net__d21_k eSim_Diode
+d22 net__d21_k 0 eSim_Diode
+d23 net__d19_a a2 eSim_Diode
+d24 output net__d24_k eSim_Diode
+d25 net__d25_a net__d25_k eSim_Diode
+d26 net__d25_k net__d26_k eSim_Diode
+d27 net__d26_k net__d27_k eSim_Diode
+d28 net__d27_k 0 eSim_Diode
+d29 net__d25_a a3 eSim_Diode
+d30 output net__d30_k eSim_Diode
+d31 net__d31_a net__d31_k eSim_Diode
+d32 net__d31_k net__d32_k eSim_Diode
+d33 net__d32_k net__d33_k eSim_Diode
+d34 net__d33_k 0 eSim_Diode
+d35 net__d31_a a4 eSim_Diode
+d36 output net__d36_k eSim_Diode
+d37 net__d37_a net__d37_k eSim_Diode
+d38 net__d37_k net__d38_k eSim_Diode
+d39 net__d38_k net__d39_k eSim_Diode
+d40 net__d39_k 0 eSim_Diode
+d41 net__d37_a a5 eSim_Diode
+d42 output net__d42_k eSim_Diode
+d43 net__d43_a net__d43_k eSim_Diode
+d44 net__d43_k net__d44_k eSim_Diode
+d45 net__d44_k net__d45_k eSim_Diode
+d46 net__d45_k 0 eSim_Diode
+d47 net__d43_a a6 eSim_Diode
+d48 output net__d48_k eSim_Diode
+q1 net__q1_c net__q1_b net__q1_e eSim_NPN
+q2 vref_pos net__q1_b net__q2_e eSim_NPN
+q3 vref_pos comp net__q1_b eSim_NPN
+q4 net__q4_c net__q4_b vee eSim_NPN
+q5 comp net__q4_b vee eSim_NPN
+q6 0 net__q4_c net__q4_b eSim_NPN
+q7 net__q4_c vref_pos net__q7_e eSim_PNP
+q8 comp vref_neg net__q7_e eSim_PNP
+q9 net__q7_e net__q10_b vcc_14 eSim_PNP
+q10 net__q10_c net__q10_b vcc_14 eSim_PNP
+q11 vee net__q10_c net__q10_b eSim_PNP
+q12 net__q10_c net__d1_k net__q12_e eSim_NPN
+q13 vcc_14 net__d3_a net__q13_e eSim_NPN
+q14 net__d5_k net__d1_k vee eSim_NPN
+q15 net__q15_c net__d1_k vee eSim_NPN
+q16 vee net__q16_b net__q16_e eSim_PNP
+q17 vee net__d5_k net__q16_b eSim_PNP
+q18 vcc net__d13_k net__d18_k eSim_NPN
+q19 net__d18_k net__q19_b net__q19_e eSim_NPN
+q20 net__d18_k net__q19_e net__q20_e eSim_NPN
+q21 net__q19_b net__q10_b vcc eSim_PNP
+q22 vcc net__d21_k net__d24_k eSim_NPN
+q23 net__d24_k net__q23_b net__q23_e eSim_NPN
+q24 net__d24_k net__q24_b net__q23_b eSim_NPN
+q25 net__q24_b net__q10_b vcc eSim_PNP
+q26 vcc net__d27_k net__d30_k eSim_NPN
+q27 net__d30_k net__q27_b net__q27_e eSim_NPN
+q28 net__d30_k net__q28_b net__q27_b eSim_NPN
+q29 net__q28_b net__q10_b vcc eSim_PNP
+q30 vcc net__d33_k net__d36_k eSim_NPN
+q31 net__d36_k net__q31_b net__q31_e eSim_NPN
+q32 net__d36_k net__q32_b net__q31_b eSim_NPN
+q33 net__q32_b net__q10_b vcc eSim_PNP
+q34 vcc net__d39_k net__d42_k eSim_NPN
+q35 net__d42_k net__q35_b net__q35_e eSim_NPN
+q36 net__d42_k net__q36_b net__q35_b eSim_NPN
+q37 net__q36_b net__q10_b vcc eSim_PNP
+q38 vcc net__d45_k net__d48_k eSim_NPN
+q39 net__d48_k net__q39_b net__q39_e eSim_NPN
+q40 net__d48_k net__q40_b net__q39_b eSim_NPN
+q41 net__q40_b net__q10_b vcc eSim_PNP
+q42 net__q42_c net__q10_b vcc eSim_PNP
+q43 net__q19_b net__q20_e net__q15_c eSim_NPN
+q44 net__q24_b net__q23_e net__q15_c eSim_NPN
+q45 net__q28_b net__q27_e net__q15_c eSim_NPN
+q46 net__q32_b net__q31_e net__q15_c eSim_NPN
+q47 net__q36_b net__q35_e net__q15_c eSim_NPN
+q48 net__q40_b net__q39_e net__q15_c eSim_NPN
+q49 net__q42_c net__q49_b net__q15_c eSim_NPN
+q50 0 net__q50_b net__q49_b eSim_NPN
+q51 0 net__q42_c net__q50_b eSim_NPN
+q52 net__d1_k net__d1_k vee eSim_NPN
+r1 vee net__q12_e 1.5k
+r2 vee net__q1_e 400
+r3 vee net__q2_e 400
+r4 net__d1_a net__q13_e 5.6k
+r5 net__q15_c net__d12_k 100
+r6 net__r20_pad2 net__q1_c 400
+r7 net__d15_a vcc 4k
+r8 net__q16_e net__d13_k 6k
+r9 net__d19_a vcc 4k
+r10 net__q16_e net__d21_k 6k
+r11 net__q20_e net__q1_c 800
+r12 net__d25_a vcc 4k
+r13 net__q16_e net__d27_k 6k
+r14 net__d31_a vcc 4k
+r15 net__q16_e net__d33_k 6k
+r16 net__d37_a vcc 4k
+r17 net__q16_e net__d39_k 6k
+r18 net__d43_a vcc 4k
+r19 net__q16_e net__d45_k 6k
+r20 net__q23_e net__r20_pad2 800
+r21 net__r21_pad1 net__r20_pad2 400
+r22 net__r22_pad1 net__r21_pad1 400
+r23 net__r23_pad1 net__r22_pad1 400
+r24 net__r24_pad1 net__r23_pad1 400
+r25 net__q39_e net__r24_pad1 800
+r26 net__q49_b net__r24_pad1 800
+r27 net__q35_e net__r23_pad1 800
+r28 net__q31_e net__r22_pad1 800
+r29 net__q27_e net__r21_pad1 800
+r32 net__d3_a vcc_14 20k
+u1 unconnected__u1_pad1 gnd vee output a1 a2 a3 a4 a5 a6 vcc vref_pos vref_neg comp PORT
+v10 vcc_14 0 5
+.end

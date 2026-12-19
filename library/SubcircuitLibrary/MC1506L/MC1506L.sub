@@ -1,0 +1,140 @@
+* Subcircuit MC1506L
+.subckt MC1506L unconnected__u1_pad1 gnd vee output a1 a2 a3 a4 a5 a6 vcc vref_pos vref_neg comp 
+* mc1506l (esim netlist via kicad-cli kicadxml)
+.include PNP.lib
+.include ZenerD1N750.lib
+.include NPN.lib
+.include D.lib
+d1 net__d1_a net__d1_k 1N4148
+d3 net__d3_a net__d3_k 1N4148
+d4 vee net__d3_k D1N750
+d5 net__d5_a net__d5_k 1N4148
+d6 net__d6_a net__d5_a 1N4148
+d7 net__d7_a net__d6_a 1N4148
+d8 gnd net__d7_a 1N4148
+d9 gnd net__d10_a 1N4148
+d10 net__d10_a net__d10_k 1N4148
+d11 net__d10_k net__d11_k 1N4148
+d12 net__d11_k net__d12_k 1N4148
+d13 net__d13_a net__d13_k 1N4148
+d14 net__d14_a net__d13_a 1N4148
+d15 net__d15_a net__d14_a 1N4148
+d16 net__d13_k 0 1N4148
+d17 net__d15_a a1 1N4148
+d18 output net__d18_k 1N4148
+d19 net__d19_a net__d19_k 1N4148
+d20 net__d19_k net__d20_k 1N4148
+d21 net__d20_k net__d21_k 1N4148
+d22 net__d21_k 0 1N4148
+d23 net__d19_a a2 1N4148
+d24 output net__d24_k 1N4148
+d25 net__d25_a net__d25_k 1N4148
+d26 net__d25_k net__d26_k 1N4148
+d27 net__d26_k net__d27_k 1N4148
+d28 net__d27_k 0 1N4148
+d29 net__d25_a a3 1N4148
+d30 output net__d30_k 1N4148
+d31 net__d31_a net__d31_k 1N4148
+d32 net__d31_k net__d32_k 1N4148
+d33 net__d32_k net__d33_k 1N4148
+d34 net__d33_k 0 1N4148
+d35 net__d31_a a4 1N4148
+d36 output net__d36_k 1N4148
+d37 net__d37_a net__d37_k 1N4148
+d38 net__d37_k net__d38_k 1N4148
+d39 net__d38_k net__d39_k 1N4148
+d40 net__d39_k 0 1N4148
+d41 net__d37_a a5 1N4148
+d42 output net__d42_k 1N4148
+d43 net__d43_a net__d43_k 1N4148
+d44 net__d43_k net__d44_k 1N4148
+d45 net__d44_k net__d45_k 1N4148
+d46 net__d45_k 0 1N4148
+d47 net__d43_a a6 1N4148
+d48 output net__d48_k 1N4148
+q1 net__q1_c net__q1_b net__q1_e Q2N2222
+q2 vref_pos net__q1_b net__q2_e Q2N2222
+q3 vref_pos comp net__q1_b Q2N2222
+q4 net__q4_c net__q4_b vee Q2N2222
+q5 comp net__q4_b vee Q2N2222
+q6 0 net__q4_c net__q4_b Q2N2222
+q7 net__q4_c vref_pos net__q7_e Q2N2907A
+q8 comp vref_neg net__q7_e Q2N2907A
+q9 net__q7_e net__q10_b vcc_14 Q2N2907A
+q10 net__q10_c net__q10_b vcc_14 Q2N2907A
+q11 vee net__q10_c net__q10_b Q2N2907A
+q12 net__q10_c net__d1_k net__q12_e Q2N2222
+q13 vcc_14 net__d3_a net__q13_e Q2N2222
+q14 net__d5_k net__d1_k vee Q2N2222
+q15 net__q15_c net__d1_k vee Q2N2222
+q16 vee net__q16_b net__q16_e Q2N2907A
+q17 vee net__d5_k net__q16_b Q2N2907A
+q18 vcc net__d13_k net__d18_k Q2N2222
+q19 net__d18_k net__q19_b net__q19_e Q2N2222
+q20 net__d18_k net__q19_e net__q20_e Q2N2222
+q21 net__q19_b net__q10_b vcc Q2N2907A
+q22 vcc net__d21_k net__d24_k Q2N2222
+q23 net__d24_k net__q23_b net__q23_e Q2N2222
+q24 net__d24_k net__q24_b net__q23_b Q2N2222
+q25 net__q24_b net__q10_b vcc Q2N2907A
+q26 vcc net__d27_k net__d30_k Q2N2222
+q27 net__d30_k net__q27_b net__q27_e Q2N2222
+q28 net__d30_k net__q28_b net__q27_b Q2N2222
+q29 net__q28_b net__q10_b vcc Q2N2907A
+q30 vcc net__d33_k net__d36_k Q2N2222
+q31 net__d36_k net__q31_b net__q31_e Q2N2222
+q32 net__d36_k net__q32_b net__q31_b Q2N2222
+q33 net__q32_b net__q10_b vcc Q2N2907A
+q34 vcc net__d39_k net__d42_k Q2N2222
+q35 net__d42_k net__q35_b net__q35_e Q2N2222
+q36 net__d42_k net__q36_b net__q35_b Q2N2222
+q37 net__q36_b net__q10_b vcc Q2N2907A
+q38 vcc net__d45_k net__d48_k Q2N2222
+q39 net__d48_k net__q39_b net__q39_e Q2N2222
+q40 net__d48_k net__q40_b net__q39_b Q2N2222
+q41 net__q40_b net__q10_b vcc Q2N2907A
+q42 net__q42_c net__q10_b vcc Q2N2907A
+q43 net__q19_b net__q20_e net__q15_c Q2N2222
+q44 net__q24_b net__q23_e net__q15_c Q2N2222
+q45 net__q28_b net__q27_e net__q15_c Q2N2222
+q46 net__q32_b net__q31_e net__q15_c Q2N2222
+q47 net__q36_b net__q35_e net__q15_c Q2N2222
+q48 net__q40_b net__q39_e net__q15_c Q2N2222
+q49 net__q42_c net__q49_b net__q15_c Q2N2222
+q50 0 net__q50_b net__q49_b Q2N2222
+q51 0 net__q42_c net__q50_b Q2N2222
+q52 net__d1_k net__d1_k vee Q2N2222
+r1 vee net__q12_e 1.5k
+r2 vee net__q1_e 400
+r3 vee net__q2_e 400
+r4 net__d1_a net__q13_e 5.6k
+r5 net__q15_c net__d12_k 100
+r6 net__r20_pad2 net__q1_c 400
+r7 net__d15_a vcc 4k
+r8 net__q16_e net__d13_k 6k
+r9 net__d19_a vcc 4k
+r10 net__q16_e net__d21_k 6k
+r11 net__q20_e net__q1_c 800
+r12 net__d25_a vcc 4k
+r13 net__q16_e net__d27_k 6k
+r14 net__d31_a vcc 4k
+r15 net__q16_e net__d33_k 6k
+r16 net__d37_a vcc 4k
+r17 net__q16_e net__d39_k 6k
+r18 net__d43_a vcc 4k
+r19 net__q16_e net__d45_k 6k
+r20 net__q23_e net__r20_pad2 800
+r21 net__r21_pad1 net__r20_pad2 400
+r22 net__r22_pad1 net__r21_pad1 400
+r23 net__r23_pad1 net__r22_pad1 400
+r24 net__r24_pad1 net__r23_pad1 400
+r25 net__q39_e net__r24_pad1 800
+r26 net__q49_b net__r24_pad1 800
+r27 net__q35_e net__r23_pad1 800
+r28 net__q31_e net__r22_pad1 800
+r29 net__q27_e net__r21_pad1 800
+r32 net__d3_a vcc_14 20k
+v10 vcc_14 0 5
+* Control Statements
+
+.ends MC1506L
