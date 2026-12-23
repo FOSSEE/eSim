@@ -1,0 +1,27 @@
+* ic_ucc27511 (esim netlist via kicad-cli kicadxml)
+
+.include UCC27511_R4.sub
+c1 gate 0 1.8n
+r1 outh gate 10
+r2 outl gate 0.001
+v1 vdd 0 12
+v2 vin 0 pulse(0 5 200n 1n 1n 300n 800n)
+x1 vdd outh outl 0 0 vin UCC27511_R4
+.tran 0.0000000001e-00 0.0000024e-00 0e-00
+
+* Control Statements 
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+if $?rawfile
+write
+end
+if $?batchmode
+quit
+end
+.endc
+.end

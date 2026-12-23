@@ -1,0 +1,61 @@
+* Behavioral UCC27511 model R4, written for this project. DBV package pins 1 to 6.
+* Reference: UCC27511 datasheet (SLUSAW9F), sections 8.5, 8.6 and 9.3.5. No manufacturer model code.
+* The RC delay, slew rate and boost time are fitted values.
+* Supply current: fitted at 3.4 V and 12 V, 25 C. Not modelled: noise, damage, process and temperature.
+.subckt UCC27511_R4 VDD OUTH OUTL GN INM INP
+XCTRL VDD GN INP INM RAWEN UCC27511_CONTROL_R1
+.func sf(v) {min(max((v-4.5)/7.5,0),1)}
+.func rlow(v) {.45-.075*sf(v)}
+BP0 P0 GN V=(V(XCTRL.PS,GN)>.5)
+BM0 M0 GN V=(V(XCTRL.MS,GN)>.5)
+CPD PD GN 1p
+CMD MD GN 1p
+BPD GN PD I=(V(P0,GN)-V(PD,GN))*1p/((13n-2n*sf(V(VDD,GN)))/.69314718056)
+BMD GN MD I=(V(M0,GN)-V(MD,GN))*1p/((17n-6n*sf(V(VDD,GN)))/.69314718056)
+BEN EN GN V=(V(PD,GN)>.5)*(V(MD,GN)<.5)*(V(XCTRL.US,GN)>.5)
+CTARGET TARGET GN 1p
+BTARGET GN TARGET I=(V(EN,GN)-V(TARGET,GN))*1p/((V(EN,GN)>.5)?((15n-9.5n*sf(V(VDD,GN)))/2.19722457734):(6.5n/2.19722457734))
+RBOOST EN TRACK 1k
+CBOOST TRACK GN 10p
+BBOOST BOOST GN V=V(EN,GN)*(V(TRACK,GN)<.9)
+BHI VDD OUTH I=V(EN,GN)*4*tanh(max(V(TARGET,GN)*V(VDD,GN)-V(OUTH,GN),0)/(4*(5*(1-V(BOOST,GN))+2.7*rlow(V(VDD,GN))*V(BOOST,GN))))
+BLO OUTL GN I=(1-V(EN,GN))*8*tanh(max(V(OUTL,GN)-V(TARGET,GN)*V(VDD,GN),0)/(8*rlow(V(VDD,GN))))
+RHO OUTH GN 1T
+RLO OUTL GN 1T
+* This start-up current compensates the input resistor currents when the inputs
+* are tied to VDD or GN, as in table 8.5. The active 160 uA is fitted to Figure 7.
+* A 90 pF internal charge fits Figure 6 at 12 V, 500 pF and 500 kHz.
+* Both current equations are nominal and are not fitted over the full supply range.
+BIQ VDD GN I=(V(XCTRL.US,GN)>.5)?160u:(min(max(V(VDD,GN)/3.4,0),1)*(58u+10.2173913043u*(V(XCTRL.PS,GN)>.5)+2u*(V(XCTRL.MS,GN)>.5)-10u*(V(XCTRL.PS,GN)>.5)*(V(XCTRL.MS,GN)>.5)))
+* The P-channel output conducts back to VDD while the supply falls.
+* Assumed 5 ohm symmetric channel, not fitted to the off-state body diode.
+BRETURN OUTH VDD I=V(EN,GN)*max(V(OUTH,VDD),0)/5
+BSW VDD GN I=90p*max(ddt(V(TARGET,GN)*V(VDD,GN)),0)
+* Output diodes follow datasheet section 9.3.5, page 20. Their values
+* (Is=1n, N=1, Rs=0.2, Cjo=0) are assumptions and not a measured clamp curve.
+* In reverse conduction the low-side channel uses the nominal ROL.
+DOUTH OUTH VDD OUTPUT_DIODE_ASSUMED
+DOUTL GN OUTL OUTPUT_DIODE_ASSUMED
+.model OUTPUT_DIODE_ASSUMED D(Is=1n N=1 Rs=.2 Cjo=0)
+BLOWREV GN OUTL I=(1-V(EN,GN))*max(V(GN,OUTL),0)/rlow(V(VDD,GN))
+.ends UCC27511_R4
+
+* Nominal control block.
+* Internal ports: VDD GN INP INM ENABLE. These are not package pins.
+* Datasheet section 8.5: input thresholds 2.2 V and 1.2 V, UVLO 4.2 V and 3.9 V typical.
+* Input resistors from datasheet Figure 19: 230k pull-down and 200k pull-up, nominal.
+* This block has no delay, output stage or supply current.
+.subckt UCC27511_CONTROL_R1 VDD GN INP INM ENABLE
+VREF REF GN 1
+RP INP GN 230k
+RM INM VDD 200k
+SP REF PS INP GN INPUT_HYST
+SM REF MS INM GN INPUT_HYST
+SU REF US VDD GN UV_HYST
+RPS PS GN 1G
+RMS MS GN 1G
+RUS US GN 1G
+BENA ENABLE GN V=V(PS,GN)*(1-V(MS,GN))*V(US,GN)
+.model INPUT_HYST SW(Ron=1 Roff=1T Vt=1.7 Vh=.5)
+.model UV_HYST SW(Ron=1 Roff=1T Vt=4.05 Vh=.15)
+.ends UCC27511_CONTROL_R1
