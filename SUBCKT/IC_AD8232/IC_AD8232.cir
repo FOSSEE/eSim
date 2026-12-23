@@ -1,0 +1,17 @@
+* IC_AD8232 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+c1 hpdrive hpsense 1u
+c2 rld rldfb 1n
+c3 out 0 20p
+r1 hpsense iaout 10Meg
+r2 rld rldfb 1Meg
+r3 sw refout 10Meg
+r4 out 0 100k
+r5 lodp 0 1Meg
+r6 lodm 0 1Meg
+v1 vdd 0 3
+v2 refin 0 1.5
+v3 inp 0 DC
+v4 inn 0 DC
+x1 hpdrive inp inn rldfb rld sw iaout refout out out lodm lodp vdd 0 vdd 0 vdd refin iaout hpsense AD8232_ESIM
+.end
