@@ -1,0 +1,4 @@
+.subckt buck_thermal_hysteresis_r3 enable sense
+SOTP enable 0 sense 0 OTP
+.model OTP SW(Ron=.001 Roff=1e12 Vt=85 Vh=10)
+.ends buck_thermal_hysteresis_r3

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "description": "cold start R3 controls",
+  "preamble": [
+    ".ic v(tj)=25 v(xth.th1)=25 v(xth.th2)=25 v(xth.th3)=25 v(xth.th4)=25 v(tc)=25",
+    ".ic v(sense)=25.0 v(softstart)=0",
+    ".options method=gear maxord=2",
+    ".temp 25"
+  ],
+  "control": [
+    "set noaskquit",
+    "set numdgt=12",
+    "option reltol=0.001 vntol=1e-6 abstol=1e-9",
+    "save v(out) i(lout) v(d) v(s) v(g) v(xmpower.dp) v(xmpower.sp) v(xmpower.gp) v(xmpower.body) @m.xmpower.mpower[id] @m.xmpower.mpower[rd] i(vdl) i(vgsense) v(tj) i(v.xmpower.vheat) v(sense) v(enable) v(softstart) v(pwm) i(vdh) v(xth.th1) v(xth.th2) v(xth.th3) v(xth.th4) v(tc) v(xmpower.tjdevice) v(xmpower.tjbody)",
+    "tran 1e-07 0.004 0 1e-07",
+    "set filetype=binary",
+    "print allv > plot_data_v.txt",
+    "print alli > plot_data_i.txt",
+    "write simulation.raw all"
+  ]
+}

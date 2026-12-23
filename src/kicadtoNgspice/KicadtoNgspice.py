@@ -16,6 +16,7 @@
 #      REVISION: Tuesday 25 April 2023
 # =========================================================================
 
+from io import StringIO
 import os
 import re
 import tempfile
@@ -34,6 +35,7 @@ from . import Microcontroller
 from . import Source
 from . import SubcircuitTab
 from . import TrackWidget
+from . import thermal_profiles
 from .Processing import PrcocessNetlist
 from projManagement.projectPaths import previous_values_path
 
@@ -1442,6 +1444,17 @@ class MainWindow(QtWidgets.QWidget):
         print("=============================================================")
         print("Creating Final netlist")
 
+        project_dir = os.path.dirname(self.kicadFile)
+        profile = thermal_profiles.load_profile(project_dir)
+        if profile is not None:
+            if any('d_cosim' in str(line).lower()
+                   for line in store_schematicInfo):
+                raise ValueError(
+                    "Thermal profiles support analog transient simulation "
+                    "only."
+                )
+            thermal_profiles.validate_analysis(project_dir, profile)
+
         # Two or more d_cosim blocks become ONE device running a generated
         # wrapper that instantiates all of them. Icarus's engine is
         # process-global and single-shot, so a second device would segfault
@@ -1538,7 +1551,7 @@ class MainWindow(QtWidgets.QWidget):
 
         # Start creating final netlist cir.out file
         outfile = self.kicadFile + ".out"
-        out = open(outfile, "w")
+        out = StringIO() if profile is not None else open(outfile, "w")
         out.writelines(self.infoline)
         out.writelines('\n')
         # Verilog co-simulators loaded by the d_cosim code model (Icarus
@@ -1620,6 +1633,8 @@ class MainWindow(QtWidgets.QWidget):
             out.writelines('end\n')
         out.writelines('.endc\n')
         out.writelines('.end\n')
+        if profile is not None:
+            thermal_profiles.write_netlist(outfile, out.getvalue(), profile)
         out.close()
 
     def createSubFile(self, subPath):

@@ -1,0 +1,1 @@
+(sym_lib_table (lib (name "Electrothermal")(type "KiCad")(uri "${KIPRJMOD}/IntegratedBuck.kicad_sym")(options "")(descr "Integrated buck symbols")))
