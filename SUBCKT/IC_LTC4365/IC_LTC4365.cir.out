@@ -1,0 +1,34 @@
+* ic_ltc4365 (esim netlist via kicad-cli kicadxml)
+
+.include DEMO_BACK_TO_BACK.sub
+.include LTC4365_TS8_R4.sub
+c1 out 0 22u
+r1 vin uv 90k
+r2 uv 0 10k
+r3 vin ov 350k
+r4 ov 0 10k
+r5 pu fault 10k
+r6 out 0 12
+v1 vin 0 pulse(12 24 50m 1u 1u 10m 200m)
+v2 shdn 0 2.5
+v3 pu 0 5
+x1 vin uv ov 0 shdn fault out gate LTC4365_TS8_R4
+x2 vin gate out 0 DEMO_BACK_TO_BACK
+.tran 0.000002e-00 0.110e-00 0e-00
+
+* Control Statements 
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+if $?rawfile
+write
+end
+if $?batchmode
+quit
+end
+.endc
+.end

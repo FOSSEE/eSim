@@ -1,0 +1,9 @@
+.subckt DEMO_BACK_TO_BACK VIN GATE VOUT GN
+M1 VIN GATE COMMON COMMON TEST_N
+M2 VOUT GATE COMMON COMMON TEST_N
+.model TEST_N NMOS(Level=1 Vto=2 Kp=2 Lambda=.01 Rd=.02 Rs=.02 Is=1e-12)
+CG GATE GN 2.2n
+* Numerical shared-source DC path and storage; not characterized MOSFET parasitics.
+RNUM COMMON GN 1G
+CNUM COMMON GN 10p
+.ends DEMO_BACK_TO_BACK
