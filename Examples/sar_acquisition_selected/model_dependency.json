@@ -1,0 +1,14 @@
+{
+  "project": "sar_acquisition_selected",
+  "description": "SAR ADC input",
+  "references": {
+    "xamp": "opa320q1_esim",
+    "xadc": "adc_acq_eq"
+  },
+  "model_folder": "opa320q1_esim",
+  "required_file": "OPAx320-Q1_TI_original.lib",
+  "sha256": "a272838427e8988bdc662887238d2698d23feb0d39400a2c4c4a929f10c29460",
+  "manufacturer_page": "https://www.ti.com/product/OPA320-Q1",
+  "vendor_archive_id": "SBOMBW3",
+  "vendor_archive_member": "OPAx320-Q1.LIB"
+}
