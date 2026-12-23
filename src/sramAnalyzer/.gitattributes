@@ -1,0 +1,2 @@
+# Saved SRAM runs are checked against the exact bytes of this file.
+core/butterfly_geometry.py -text
