@@ -1,0 +1,113 @@
+* AD8232_ESIM R4: 20-pin nominal functional extension, 2026-10-19
+* Engineering wrapper by project author; NOT an official ADI model release.
+* Requires AD8232_core_esim.cir loaded first. Standard ngspice elements only.
+* Package pin order 1..20; original ADI copyright remains in separate core.
+* Read the README before interpreting electrical accuracy.
+.SUBCKT AD8232_ESIM HPDRIVE INP INN RLDFB RLD SW OPAMP_P REFOUT OPAMP_N OUT LODM LODP SDN ACDC FR GN VP REFIN IAOUT HPSENSE
+* Ideal input isolation lets shutdown remove external bias/reference loading.
+EIP cip GN INP GN 1
+EIN cin GN INN GN 1
+EREF crefin GN REFIN GN 1
+EVP cvp GN VP GN 1
+* Keep the internal always-powered beta core in a defined feedback configuration
+* when external outputs are isolated; this does not model power-down states.
+* R4: continuous op-amp feedback selection; retain proven R2 HP switch pair.
+BHPIDLE hpidle GN V=V(cref,GN)+0.01*(V(chpd,cref)+0.003+V(cip,cin))
+BOPPA copp OPAMP_P I=V(copp,OPAMP_P)*(1e-12+V(en))
+BOPPB copp cref I=V(copp,cref)*(1e-12+V(disable))
+BOPNA copn OPAMP_N I=V(copn,OPAMP_N)*(1e-12+V(en))
+BOPNB copn cout I=V(copn,cout)*(1e-12+V(disable))
+RHPSA chps HPSENSE R={if(V(en)>0.5,1000,1e12)} noisy=0
+RHPSB chps hpidle R={if(V(disable)>0.5,1000,1e12)} noisy=0
+BDISABLE disable 0 V=1-V(en)
+.MODEL FEEDBACK_ISO SW(Ron=1 Roff=1e12 Vt=0.5 Vh=0.01)
+XCORE chpd cip cin RLDFB crld dummy_sw copp cref copn cout dummy_lm dummy_lp dummy_sdn dummy_ac dummy_fr GN cvp crefin cia chps sat AD8232_CORE_ESIM
+* The six dummy beta ports are left at GN (their dummy resistors are removed).
+RD1 dummy_sw GN 1
+RD2 dummy_lm GN 1
+RD3 dummy_lp GN 1
+RD4 dummy_sdn GN 1
+RD5 dummy_ac GN 1
+RD6 dummy_fr GN 1
+BENA entarget 0 V=if(V(SDN,GN)>0.5*V(VP,GN),1,0)
+RENA entarget en 1k
+CENA en 0 1n
+.nodeset V(en)=1
+* Functional quiescent current only. Output load power is not reflected here.
+BIQ VP GN I=40n+169.96u*V(en)
+BIBP GN INP I=50p*V(en)
+BIBN INN GN I=50p*V(en)
+BIREF REFIN GN I=100p*V(en)
+* Continuous 1 us enable response avoids discontinuous charge transfer.
+BHP HPDRIVE chpd I=V(HPDRIVE,chpd)*(1e-9+V(en))
+BRLD RLD crld I=V(RLD,crld)*(1e-9+V(en))
+BREF REFOUT cref I=V(REFOUT,cref)*(1e-9+V(en))
+BOUT OUT cout I=V(OUT,cout)*(1e-9+V(en))
+BIA IAOUT cia I=V(IAOUT,cia)*(1e-9+V(en))
+XCTRL INP INN VP GN SDN ACDC FR sat IAOUT HPSENSE SW REFOUT LODM LODP AD8232_ESIM_CTRL
+.ENDS AD8232_ESIM
+
+* Separately testable engineering control layer. All internal logic = 0/1 V.
+.SUBCKT AD8232_ESIM_CTRL IP IN VP GN SDN ACDC FR SAT IA HPS SWP REF LM LP
+B_EN en 0 V=if(V(SDN,GN)>0.5*V(VP,GN),1,0)
+B_AC acmode 0 V=if(V(ACDC,GN)>1.3,1,0)
+VLOG one 0 1
+* DC threshold rising at VP-0.50 V, falling at VP-0.56 V.
+B_CP cp 0 V=V(IP,VP)+0.53
+B_CM cm 0 V=V(IN,VP)+0.53
+SCP one dp cp 0 DC_SCHMITT
+SCM one dm cm 0 DC_SCHMITT
+RDP dp 0 1Meg
+RDM dm 0 1Meg
+.MODEL DC_SCHMITT SW(Ron=1 Roff=1e12 Vt=0 Vh=0.03)
+BDPBUF dpdrive 0 V=if(V(dp)>0.5,1,0)
+BDMBUF dmdrive 0 V=if(V(dm)>0.5,1,0)
+RTP dpdrive dpf 721.3475
+RTM dmdrive dmf 721.3475
+CTP dpf 0 1n
+CTM dmf 0 1n
+* Approximate 0.5 us propagation at the 50% decision level (RC, not pure delay).
+* AC synchronous detector. Square injection is 200 nA peak-to-peak at 100 kHz.
+BCLOCK clk 0 V=if(V(acmode)>0.5,tanh(50*sin(628318.530717959*time)),0)
+BINJECT IN IP I=if(V(en)*V(acmode)>0.5,100n*V(clk),0)
+BDEMOD demod 0 V=if(V(en)*V(acmode)>0.5,V(IP,IN)*V(clk),0)
+RAC demod env 79.35k
+CAC env 0 1n
+* 1.5 V / 100 nA = 15 Mohm engineering nominal (datasheet range 10..20 M).
+BACDET acdet 0 V=if(V(env)>1.5,1,0)
+BLP lpbool 0 V=if(V(en)>0.5,if(V(acmode)>0.5,V(acdet),if(V(dpf)>0.5,1,0)),0)
+BLM lmbool 0 V=if(V(en)>0.5,if(V(acmode)>0.5,0,if(V(dmf)>0.5,1,0)),0)
+BLPO lptarget GN V=V(lpbool)*V(VP,GN)
+BLMO lmtarget GN V=V(lmbool)*V(VP,GN)
+RLP lptarget LP 100
+RLM lmtarget LM 100
+* Pre-limiter overload proxy is required because the beta core terminal clamps
+* do not reach the datasheet comparator's 50 mV window. This is disclosed.
+BPERMIT permit 0 V=if(V(en)>0.5,if(V(FR,GN)>1.3,if(V(lpbool)+V(lmbool)<0.5,1,0),0),0)
+BSAT saturated 0 V=if(V(SAT,GN)<0.05,1,if(V(SAT,VP)>-0.05,1,0))
+BCLR clear 0 V=1-V(permit)
+* Ordinary-SPICE relaxation timer; the attempted XSPICE one-shot crashed the
+* Windows ngspice 47 build used for testing.
+* Ctimer ramps from 0 to 1 V in 110.002 ms. A hysteretic reset discharges it.
+* Below 10 uV, an absent overload stops the next cycle; once started it holds.
+BCHARGE 0 timer I=if(V(permit)>0.5,if(V(resetting)<0.5,if(V(saturated)>0.5,9.090743804658n,if(V(timer)>10u,9.090743804658n,0)),0),0)
+CTIMER timer 0 1n
+RTLEAK timer 0 1e15
+SRESET timer 0 timer 0 TIMER_RESET
+SFLAG one resetting timer 0 TIMER_FLAG
+RFLAG resetting 0 1Meg
+SINHIBIT timer 0 clear 0 TIMER_CLEAR
+.MODEL TIMER_RESET SW(Ron=45 Roff=1e15 Vt=0.5000025 Vh=0.4999975)
+.MODEL TIMER_FLAG SW(Ron=1 Roff=1e12 Vt=0.5000025 Vh=0.4999975)
+.MODEL TIMER_CLEAR SW(Ron=0.1 Roff=1e15 Vt=0.5 Vh=0.01)
+BS1 s1 0 V=if(V(permit)>0.5,if(V(resetting)<0.5,if(V(timer)>18.18148760932u,1,0),0),0)
+BS2 s2 0 V=if(V(s1)>0.5,if(V(timer)<0.5000090907438,1,0),0)
+BBUSY busy 0 V=if(V(timer)>10u,1,if(V(resetting)>0.5,1,0))
+RFR1 s1 s1g 100
+CFR1 s1g 0 1n
+RFR2 s2 s2g 100
+CFR2 s2g 0 1n
+* 100 ns conductance edges aid convergence without changing ms-scale timing.
+BFR1 HPS IA I=V(HPS,IA)*(1e-12+1e-4*V(s1g))
+BFR2 SWP REF I=V(SWP,REF)*(1e-12+1e-4*V(s2g))
+.ENDS AD8232_ESIM_CTRL

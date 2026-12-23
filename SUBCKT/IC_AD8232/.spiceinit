@@ -1,0 +1,4 @@
+* Project-local compatibility, read before the circuit is parsed.
+set ngbehavior=psa
+set filetype=ascii
+set noaskquit

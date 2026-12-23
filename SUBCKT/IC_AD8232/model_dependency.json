@@ -1,0 +1,11 @@
+{
+  "project": "IC_AD8232",
+  "description": "AD8232",
+  "references": {
+    "x1": "AD8232_ESIM"
+  },
+  "model_folder": "AD8232_ESIM",
+  "required_file": "AD8232_ESIM.sub",
+  "sha256": "23b850df7d9cf93da3df630239edc20497f0b0a4fd0fc8d20a04e55192709c64",
+  "manufacturer_page": "https://www.analog.com/en/products/ad8232.html"
+}
