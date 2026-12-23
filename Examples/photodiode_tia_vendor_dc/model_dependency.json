@@ -1,0 +1,14 @@
+{
+  "project": "photodiode_tia_vendor_dc",
+  "description": "Photodiode TIA",
+  "references": {
+    "xpd": "bpw34_eq",
+    "xamp": "opa380_esim"
+  },
+  "model_folder": "opa380_esim",
+  "required_file": "OPA380.LIB",
+  "sha256": "a7d69ddb569293e68eb43ad91510e5e2fde3799acbff6ab351d642fc6bd7677b",
+  "manufacturer_page": "https://www.ti.com/product/OPA380",
+  "vendor_archive_id": "SBOC035B",
+  "vendor_archive_member": "OPA380.LIB"
+}

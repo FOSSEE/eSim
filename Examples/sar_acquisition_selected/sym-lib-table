@@ -1,0 +1,1 @@
+(sym_lib_table (lib (name "SARAcq") (type "KiCad") (uri "${KIPRJMOD}/SARAcq.kicad_sym") (options "") (descr "Project owned acquisition symbols")))

@@ -1,0 +1,4 @@
+.subckt opa380_esim inp inn vp vn out
+.include "OPA380.LIB"
+XCORE inp inn vp vn out OPA380
+.ends opa380_esim

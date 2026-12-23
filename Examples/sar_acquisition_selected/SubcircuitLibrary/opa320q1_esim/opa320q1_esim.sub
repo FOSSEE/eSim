@@ -1,0 +1,8 @@
+* Project-owned adapter; original TI bytes remain unchanged.
+.subckt opa320q1_esim inp inn vp vn out
+.include "OPAx320-Q1_TI_original.lib"
+XCORE inp inn vp vn out OPAx320-Q1
+.ends opa320q1_esim
+
+* Application capture configuration: named nodes of this example only.
+.save v(src) v(inp) v(amp) v(pin) v(sh) v(gate) v(reset) i(vp)

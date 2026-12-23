@@ -1,0 +1,10 @@
+* BPW34 engineering equivalent; see README.md.
+* Ports:anode,cathode,optical control voltage in watts.
+* IS2nA at5V and RSH1Tohm are assumptions, not measured5V parameters.
+* Native dark shot/RSH noise exist; ideal Gphoto has no photon shot noise.
+.subckt bpw34_eq a k p_w
+Gphoto k a p_w 0 0.6666666666666667
+Ddet a k BPW34_FIT
+Rsh a k 1e12
+.model BPW34_FIT D (IS=2e-9 N=1 RS=0 TT=0 TNOM=25 CJO=70p VJ=0.43859649122807 M=0.5)
+.ends bpw34_eq

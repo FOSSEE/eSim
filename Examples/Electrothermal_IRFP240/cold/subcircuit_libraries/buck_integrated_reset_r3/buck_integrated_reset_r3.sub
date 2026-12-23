@@ -1,0 +1,4 @@
+.subckt buck_integrated_reset_r3 p n cp cn
+SRESET p n cp cn RESET
+.model RESET SW(Ron=.01 Roff=1e12 Vt=.5 Vh=.05)
+.ends buck_integrated_reset_r3

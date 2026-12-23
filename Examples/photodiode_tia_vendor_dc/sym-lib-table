@@ -1,0 +1,1 @@
+(sym_lib_table (lib (name "PhotoTIA") (type "KiCad") (uri "${KIPRJMOD}/PhotoTIA.kicad_sym") (options "") (descr "Photodiode TIA project symbols")))

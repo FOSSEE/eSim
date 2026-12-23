@@ -1,0 +1,1 @@
+(sym_lib_table (lib (name "Pilot") (type "KiCad") (uri "${KIPRJMOD}/Pilot.kicad_sym") (options "") (descr "Pilot symbols")))

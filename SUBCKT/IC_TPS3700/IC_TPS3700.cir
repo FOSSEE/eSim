@@ -1,0 +1,10 @@
+* IC_TPS3700 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+c1 vdd 0 100n
+r1 vdd outa 10k
+r2 vdd outb 10k
+v1 vdd 0 5
+v2 ina 0 pulse
+v3 inb 0 pulse
+x1 outa 0 ina inb vdd outb TPS3700_PULSE_R9
+.end

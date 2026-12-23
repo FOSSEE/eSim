@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<KicadtoNgspice>
+  <analysis>
+    <ac>
+      <field1>true</field1>
+      <field2>false</field2>
+      <field3>false</field3>
+      <field4 />
+      <field5 />
+      <field6 />
+      <field7>Hz</field7>
+      <field8>Hz</field8>
+    </ac>
+    <dc>
+      <field1>V3</field1>
+      <field2>0</field2>
+      <field3>0.0001</field3>
+      <field4>0.005</field4>
+      <field5>0</field5>
+      <field6>Volts or Amperes</field6>
+      <field7>Volts or Amperes</field7>
+      <field8>Volts or Amperes</field8>
+      <field9 />
+      <field10 />
+      <field11 />
+      <field12 />
+      <field13>Volts or Amperes</field13>
+      <field14>Volts or Amperes</field14>
+      <field15>Volts or Amperes</field15>
+    </dc>
+    <tran>
+      <field1>0</field1>
+      <field2>50</field2>
+      <field3>50</field3>
+      <field4>sec</field4>
+      <field5>ns</field5>
+      <field6>us</field6>
+    </tran>
+  </analysis>
+  <source />
+  <subcircuit>
+    <x1>
+      <field1 />
+    </x1>
+  </subcircuit>
+</KicadtoNgspice>

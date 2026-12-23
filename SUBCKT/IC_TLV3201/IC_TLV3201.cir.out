@@ -1,0 +1,21 @@
+* ic_tlv3201 (esim netlist via kicad-cli kicadxml)
+
+.include TLV3201_TI_NOMINAL.sub
+cl out 0 15p
+rl out 0 1g
+xu1 out 0 inp inn vcc TLV3201_TI_NOMINAL
+vinp inp 0 pulse(2.48 2.52 200n 1n 1n 500n 1u)
+vref inn 0  dc 2.5
+vsup vcc 0  dc 5
+.tran 0.1e-09 2e-06 0e-00
+
+* Control Statements 
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+.endc
+.end

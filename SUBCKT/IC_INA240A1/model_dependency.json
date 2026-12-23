@@ -1,0 +1,13 @@
+{
+  "project": "IC_INA240A1",
+  "description": "INA240A1",
+  "references": {
+    "x1": "INA240A1_ESIM_LR1_IO"
+  },
+  "model_folder": "INA240A1_ESIM_LR1_IO",
+  "required_file": "source/ina240a1_esim_lr1.lib",
+  "sha256": "6aeb5f829c8a80166308612def28c777ec9f1af21893fd91bbb4b1118552375e",
+  "manufacturer_page": "https://www.ti.com/product/INA240",
+  "vendor_archive_id": "SBOMBE4",
+  "vendor_archive_member": "ina240a1.lib"
+}

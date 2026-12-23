@@ -1,0 +1,29 @@
+* ic_ina826 (esim netlist via kicad-cli kicadxml)
+
+.include INA826.sub
+en inn 0 diff 0 -0.5
+ep inp 0 diff 0 0.5
+rg rgm rgp 5488.888888888889
+rl out 0 10k
+xu1 inp inn rgp rgm vdd vss out 0 INA826
+vd diff 0  dc 0
+vn vss 0 -15
+vp vdd 0 15
+.dc vd -0.001e-00 0.001e-00 0.00004e-00
+
+* Control Statements
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+if $?rawfile
+write
+end
+if $?batchmode
+quit
+end
+.endc
+.end

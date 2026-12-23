@@ -1,0 +1,3 @@
+set filetype=ascii
+set noaskquit
+option method=gear maxord=2 temp=25 reltol=1e-6 abstol=1e-13 vntol=1e-8

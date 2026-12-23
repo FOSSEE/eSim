@@ -1,0 +1,10 @@
+* IC_TMUX1101 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+c1 out 0 20p
+c2 vdd 0 100n
+r1 out 0 1k
+v1 vdd 0 3.3
+v2 in 0 sine
+v3 sel 0 pulse
+x1 out in 0 sel vdd TMUX1101_R3
+.end

@@ -1,0 +1,132 @@
+* Behavioral LTC6992-1 model R8, written for this project. No manufacturer model code.
+* Unofficial approximation for nominal conditions. See the README for its limits.
+* Package pins (TSOT-23): 1 MOD, 2 GND, 3 SET, 4 DIV, 5 V+, 6 OUT.
+.subckt LTC6992_1_R8 MOD GN SET DIV VP OUT
+* Ideal SET voltage with current measurement, so RSET is a real external part.
+BEN enabled GN V=if(V(VP,GN)>1.95,1,0)
+BSET setdrive GN V=V(enabled,GN)
+VSENSE setdrive SET 0
+BFMASTER fmaster GN V=if(V(enabled,GN)>0.5,if(I(VSENSE)>500n,5e10*max(I(VSENSE),0)/max(V(SET,GN),1m),0),0)
+* DIV code: candidate value, stable-input timer in master cycles, and one-hot stored state.
+BRAW rawcode GN V=min(15,max(0,floor(16*V(DIV,GN)/max(V(VP,GN),0.1))))
+BCAND GN candidate I=(V(rawcode,GN)-V(candidate,GN))
+CCAND candidate GN 1n
+BTIMER GN stablecycles I=if(time>0,if(V(enabled,GN)>0.5,if(abs(V(rawcode,GN)-V(candidate,GN))<1m,1n*V(fmaster,GN),-V(stablecycles,GN)/0.05),-V(stablecycles,GN)/0.05),-V(stablecycles,GN)/0.05)
+CTIMER stablecycles GN 1n IC=0
+RTIMER stablecycles GN 1e15
+BCOMMIT commit GN V=if(time<=0,1,if(V(awake,GN)<0.5,1,if(abs(V(rawcode,GN)-V(candidate,GN))<1m,if(V(stablecycles,GN)>=16*(abs(V(rawcode,GN)-V(code,GN))+6),1,0),0)))
+BH0 GN h0 I=if(V(commit,GN)>0.5,if(abs(V(rawcode,GN)-0)<0.1,1-V(h0,GN),-V(h0,GN)),0)
+CH0 h0 GN 1n
+RH0 h0 GN 1e15
+BH1 GN h1 I=if(V(commit,GN)>0.5,if(abs(V(rawcode,GN)-1)<0.1,1-V(h1,GN),-V(h1,GN)),0)
+CH1 h1 GN 1n
+RH1 h1 GN 1e15
+BH2 GN h2 I=if(V(commit,GN)>0.5,if(abs(V(rawcode,GN)-2)<0.1,1-V(h2,GN),-V(h2,GN)),0)
+CH2 h2 GN 1n
+RH2 h2 GN 1e15
+BH3 GN h3 I=if(V(commit,GN)>0.5,if(abs(V(rawcode,GN)-3)<0.1,1-V(h3,GN),-V(h3,GN)),0)
+CH3 h3 GN 1n
+RH3 h3 GN 1e15
+BH4 GN h4 I=if(V(commit,GN)>0.5,if(abs(V(rawcode,GN)-4)<0.1,1-V(h4,GN),-V(h4,GN)),0)
+CH4 h4 GN 1n
+RH4 h4 GN 1e15
+BH5 GN h5 I=if(V(commit,GN)>0.5,if(abs(V(rawcode,GN)-5)<0.1,1-V(h5,GN),-V(h5,GN)),0)
+CH5 h5 GN 1n
+RH5 h5 GN 1e15
+BH6 GN h6 I=if(V(commit,GN)>0.5,if(abs(V(rawcode,GN)-6)<0.1,1-V(h6,GN),-V(h6,GN)),0)
+CH6 h6 GN 1n
+RH6 h6 GN 1e15
+BH7 GN h7 I=if(V(commit,GN)>0.5,if(abs(V(rawcode,GN)-7)<0.1,1-V(h7,GN),-V(h7,GN)),0)
+CH7 h7 GN 1n
+RH7 h7 GN 1e15
+BH8 GN h8 I=if(V(commit,GN)>0.5,if(abs(V(rawcode,GN)-8)<0.1,1-V(h8,GN),-V(h8,GN)),0)
+CH8 h8 GN 1n
+RH8 h8 GN 1e15
+BH9 GN h9 I=if(V(commit,GN)>0.5,if(abs(V(rawcode,GN)-9)<0.1,1-V(h9,GN),-V(h9,GN)),0)
+CH9 h9 GN 1n
+RH9 h9 GN 1e15
+BH10 GN h10 I=if(V(commit,GN)>0.5,if(abs(V(rawcode,GN)-10)<0.1,1-V(h10,GN),-V(h10,GN)),0)
+CH10 h10 GN 1n
+RH10 h10 GN 1e15
+BH11 GN h11 I=if(V(commit,GN)>0.5,if(abs(V(rawcode,GN)-11)<0.1,1-V(h11,GN),-V(h11,GN)),0)
+CH11 h11 GN 1n
+RH11 h11 GN 1e15
+BH12 GN h12 I=if(V(commit,GN)>0.5,if(abs(V(rawcode,GN)-12)<0.1,1-V(h12,GN),-V(h12,GN)),0)
+CH12 h12 GN 1n
+RH12 h12 GN 1e15
+BH13 GN h13 I=if(V(commit,GN)>0.5,if(abs(V(rawcode,GN)-13)<0.1,1-V(h13,GN),-V(h13,GN)),0)
+CH13 h13 GN 1n
+RH13 h13 GN 1e15
+BH14 GN h14 I=if(V(commit,GN)>0.5,if(abs(V(rawcode,GN)-14)<0.1,1-V(h14,GN),-V(h14,GN)),0)
+CH14 h14 GN 1n
+RH14 h14 GN 1e15
+BH15 GN h15 I=if(V(commit,GN)>0.5,if(abs(V(rawcode,GN)-15)<0.1,1-V(h15,GN),-V(h15,GN)),0)
+CH15 h15 GN 1n
+RH15 h15 GN 1e15
+BCODE code GN V=if(V(h0,GN)>=max(V(h1,GN),max(V(h2,GN),max(V(h3,GN),max(V(h4,GN),max(V(h5,GN),max(V(h6,GN),max(V(h7,GN),max(V(h8,GN),max(V(h9,GN),max(V(h10,GN),max(V(h11,GN),max(V(h12,GN),max(V(h13,GN),max(V(h14,GN),V(h15,GN))))))))))))))),0,if(V(h1,GN)>=max(V(h2,GN),max(V(h3,GN),max(V(h4,GN),max(V(h5,GN),max(V(h6,GN),max(V(h7,GN),max(V(h8,GN),max(V(h9,GN),max(V(h10,GN),max(V(h11,GN),max(V(h12,GN),max(V(h13,GN),max(V(h14,GN),V(h15,GN)))))))))))))),1,if(V(h2,GN)>=max(V(h3,GN),max(V(h4,GN),max(V(h5,GN),max(V(h6,GN),max(V(h7,GN),max(V(h8,GN),max(V(h9,GN),max(V(h10,GN),max(V(h11,GN),max(V(h12,GN),max(V(h13,GN),max(V(h14,GN),V(h15,GN))))))))))))),2,if(V(h3,GN)>=max(V(h4,GN),max(V(h5,GN),max(V(h6,GN),max(V(h7,GN),max(V(h8,GN),max(V(h9,GN),max(V(h10,GN),max(V(h11,GN),max(V(h12,GN),max(V(h13,GN),max(V(h14,GN),V(h15,GN)))))))))))),3,if(V(h4,GN)>=max(V(h5,GN),max(V(h6,GN),max(V(h7,GN),max(V(h8,GN),max(V(h9,GN),max(V(h10,GN),max(V(h11,GN),max(V(h12,GN),max(V(h13,GN),max(V(h14,GN),V(h15,GN))))))))))),4,if(V(h5,GN)>=max(V(h6,GN),max(V(h7,GN),max(V(h8,GN),max(V(h9,GN),max(V(h10,GN),max(V(h11,GN),max(V(h12,GN),max(V(h13,GN),max(V(h14,GN),V(h15,GN)))))))))),5,if(V(h6,GN)>=max(V(h7,GN),max(V(h8,GN),max(V(h9,GN),max(V(h10,GN),max(V(h11,GN),max(V(h12,GN),max(V(h13,GN),max(V(h14,GN),V(h15,GN))))))))),6,if(V(h7,GN)>=max(V(h8,GN),max(V(h9,GN),max(V(h10,GN),max(V(h11,GN),max(V(h12,GN),max(V(h13,GN),max(V(h14,GN),V(h15,GN)))))))),7,if(V(h8,GN)>=max(V(h9,GN),max(V(h10,GN),max(V(h11,GN),max(V(h12,GN),max(V(h13,GN),max(V(h14,GN),V(h15,GN))))))),8,if(V(h9,GN)>=max(V(h10,GN),max(V(h11,GN),max(V(h12,GN),max(V(h13,GN),max(V(h14,GN),V(h15,GN)))))),9,if(V(h10,GN)>=max(V(h11,GN),max(V(h12,GN),max(V(h13,GN),max(V(h14,GN),V(h15,GN))))),10,if(V(h11,GN)>=max(V(h12,GN),max(V(h13,GN),max(V(h14,GN),V(h15,GN)))),11,if(V(h12,GN)>=max(V(h13,GN),max(V(h14,GN),V(h15,GN))),12,if(V(h13,GN)>=max(V(h14,GN),V(h15,GN)),13,if(V(h14,GN)>=V(h15,GN),14,15)))))))))))))))
+BNDIV ndiv GN V=4^min(V(code,GN),15-V(code,GN))
+* Count master cycles for the nominal 500-cycle start-up time.
+BCSTART GN started I=if(time>0,if(V(enabled,GN)>0.5,1n*V(fmaster,GN)/500,0),0)
+CSTART started GN 1n IC=0
+RSTART started GN 1e15
+BRESET started GN I=if(V(enabled,GN)<0.5,V(started,GN)/1k,0)
+* 20 ps smoothing of the start-up step, centered at 500 master cycles.
+BAWAKE awake GN V=0.5*(1+tanh((V(started,GN)-1)/max(max(V(fmaster,GN),1)*20p/500,1e-15)))
+* Oscillator phase by integration, without XSPICE parts or compiled libraries.
+BCPHASE GN phase I=V(awake,GN)*1n*V(fmaster,GN)/V(ndiv,GN)
+CPHASE phase GN 1n IC=0
+RPHASE phase GN 1e15
+BPHRESET phase GN I=if(V(enabled,GN)<0.5,V(phase,GN)/1k,0)
+* Typical MOD input capacitance (datasheet Rev. D, page 5). DC input current is zero.
+CMOD MOD GN 2.5p
+* Duty-cycle response fitted to datasheet Figures 10 and 11.
+* Two real poles with signed weights, fitted to the DIV = 1, 50% curve in Figure 10.
+* The response at other duty cycles and divider settings is not verified.
+BDEMAND demand GN V=min(1,max(0,1.25*V(MOD,GN)/max(V(SET,GN),1m)-0.125))
+* Smooth change to a second fit at high duty cycle: the 80% curve differs from 25% and 50%.
+BHIGHBLEND highblend GN V=min(1,max(0,(V(demand,GN)-0.6)/0.15))
+BMODFAST GN modfast I=1n*max(V(fmaster,GN),1)*(V(demand,GN)-V(modfast,GN))/(0.825+V(highblend,GN)*(0.475-0.825))
+CMODFAST modfast GN 1n
+BMODSLOW GN modslow I=1n*max(V(fmaster,GN),1)*(V(demand,GN)-V(modslow,GN))/(1.8+V(highblend,GN)*(4.2-1.8))
+CMODSLOW modslow GN 1n
+* Bounded interpolation between the two fitted responses.
+* Flat around 50%. The 25% case uses the slow response.
+BMODGAIN modgain GN V=(1-V(highblend,GN))*2.975*min(1,max(0,(min(V(demand,GN),1-V(demand,GN))-0.3)/0.1))+V(highblend,GN)*0.75
+BDUTY duty GN V=min(1,max(0,V(modgain,GN)*V(modfast,GN)+(1-V(modgain,GN))*V(modslow,GN)))
+BSAW saw GN V=V(phase,GN)-floor(V(phase,GN))
+* A smooth periodic comparison avoids sudden steps at the storage node.
+* 20 ps is only numerical smoothing, not jitter or a real delay.
+BEPS epsphase GN V=max(V(fmaster,GN)/V(ndiv,GN),1)*20p
+BBIT bit GN V=if(V(duty,GN)<=0,0,if(V(duty,GN)>=1,0.5+0.5,0.5*(1+tanh((cos(6.283185307179586*(V(phase,GN)-V(duty,GN)/2))-cos(3.141592653589793*V(duty,GN)))/max(6.283185307179586*sin(3.141592653589793*V(duty,GN))*V(epsphase,GN),1e-15)))))
+* The first inverted pulse is at least a quarter period, as in the datasheet.
+* The exact spread of start-up pulses is not modelled.
+BFIRST invfirst GN V=if(V(duty,GN)<=0,1,if(V(duty,GN)>=1,0,0.5*(1+tanh((max(0.25,1-V(duty,GN))-V(phase,GN))/V(epsphase,GN)))))
+BFIRSTEND firstend GN V=0.5*(1+tanh((V(phase,GN)-1)/V(epsphase,GN)))
+BPWM pwm_logic GN V=V(awake,GN)*if(V(code,GN)<8,V(bit,GN),(1-V(firstend,GN))*V(invfirst,GN)+V(firstend,GN)*(1-V(bit,GN)))
+* State storage: the 50 ps time constant is numerical, not a real edge time.
+* Datasheet Rev. D, page 22: the output freezes below about 500 nA of SET current.
+BHOLD GN held I=-(1-V(awake,GN))*V(held,GN)/0.05+V(awake,GN)*if(I(VSENSE)>500n,(V(pwm_logic,GN)-V(held,GN))/0.05,0)
+CHOLD held GN 1n IC=0
+RHOLD held GN 1e15
+* A continuous drive avoids a second sudden step at the 50 ps storage node.
+* 10% to 90% edge times fitted to the typical 5 pF values (datasheet page 5).
+* First-order edges without overshoot.
+BTR tr_nom GN V=if(V(VP,GN)<=3.3,2.7n+(min(3.3,max(2.25,V(VP,GN)))-2.25)*(1.7n-2.7n)/1.05,1.7n+(min(5.5,V(VP,GN))-3.3)*(1.1n-1.7n)/2.2)
+BTF tf_nom GN V=if(V(VP,GN)<=3.3,2.4n+(min(3.3,max(2.25,V(VP,GN)))-2.25)*(1.6n-2.4n)/1.05,1.6n+(min(5.5,V(VP,GN))-3.3)*(1.0n-1.6n)/2.2)
+BTARGET target GN V=V(VP,GN)*min(1,max(0,V(held,GN)))
+BEDGE GN edge I=1n*(V(target,GN)-V(edge,GN))*2.19722457733622/max(if(V(target,GN)>V(edge,GN),V(tr_nom,GN),V(tf_nom,GN)),0.1n)
+CEDGE edge GN 1n
+REDGE edge GN 1e15
+BDRIVE drive GN V=V(edge,GN)
+* Nominal 30 ohm output resistance. No current limit or short-circuit protection.
+ROUT drive OUT 30
+* Supply current interpolated between the typical values on datasheet page 4.
+* Supply-current change with temperature is not modelled.
+BIQFRAC iqfrac GN V=min(1,max(0,(V(fmaster,GN)-62500)/937500))
+BIQLO iqlo GN V=105u+V(iqfrac,GN)*(if(V(ndiv,GN)<2,225u,if(V(ndiv,GN)<5,225u,215u))-105u)
+BIQHI iqhi GN V=120u+V(iqfrac,GN)*(if(V(ndiv,GN)<2,365u,if(V(ndiv,GN)<5,350u,325u))-120u)
+BIQNOM iqnom GN V=V(iqlo,GN)+min(1,max(0,(V(VP,GN)-2.25)/3.25))*(V(iqhi,GN)-V(iqlo,GN))
+* The datasheet values include a 5 pF load, so its switching current is subtracted before the real load current is added.
+* Output current is drawn from the external supply and not created from ground.
+BQ VP GN I=if(V(enabled,GN)>0.5,max(0,V(iqnom,GN)-if(V(duty,GN)>0,if(V(duty,GN)<1,5p*V(VP,GN)*V(fmaster,GN)/V(ndiv,GN),0),0))+max(-I(BDRIVE),0),0)
+.ends LTC6992_1_R8

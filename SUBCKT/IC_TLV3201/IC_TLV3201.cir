@@ -1,0 +1,9 @@
+* IC_TLV3201 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+cl out 0 15p
+rl out 0 1G
+xu1 out 0 inp inn vcc TLV3201_TI_NOMINAL
+vinp inp 0 pulse
+vref inn 0 dc 2.5
+vsup vcc 0 dc 5
+.end

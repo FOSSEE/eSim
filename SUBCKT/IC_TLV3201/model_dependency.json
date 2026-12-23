@@ -1,0 +1,13 @@
+{
+  "project": "IC_TLV3201",
+  "description": "TLV3201",
+  "references": {
+    "xu1": "TLV3201_TI_NOMINAL"
+  },
+  "model_folder": "TLV3201_TI_NOMINAL",
+  "required_file": "tlv3201.lib",
+  "sha256": "5d65bdba03bae84be5207cb9151597e1815f96174cebcb5915d982596186f3b9",
+  "manufacturer_page": "https://www.ti.com/product/TLV3201",
+  "vendor_archive_id": "SBOMBT6",
+  "vendor_archive_member": "tlv3201.lib"
+}
