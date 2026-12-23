@@ -1,0 +1,5 @@
+* Seven-port interface to the locally derived model.
+.subckt INA240A1_ESIM_LR1_IO OUT INP INN REF1 REF2 VCC GND
+XCORE OUT INP INN REF1 REF2 VCC GND INA240A1_ESIM_LR1
+.ends INA240A1_ESIM_LR1_IO
+.include "source/ina240a1_esim_lr1.lib"

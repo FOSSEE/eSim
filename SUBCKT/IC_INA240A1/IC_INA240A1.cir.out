@@ -1,0 +1,22 @@
+* ic_ina240a1 (esim netlist via kicad-cli kicadxml)
+
+.include INA240A1_ESIM_LR1_IO.sub
+r1 out 0 10k
+v1 vcc 0 5
+v2 inn 0 12
+v3 inp inn 0
+v4 ref1 0 0
+v5 ref2 0 0
+x1 out inp inn ref1 ref2 vcc 0 INA240A1_ESIM_LR1_IO
+.dc V3 0e-00 0.005e-00 0.0001e-00
+
+* Control Statements
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+.endc
+.end
