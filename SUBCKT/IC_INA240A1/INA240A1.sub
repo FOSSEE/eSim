@@ -1,0 +1,40 @@
+* Behavioral INA240A1 current-sense amplifier model (20 V/V), written for this project.
+* Reference: INA240 datasheet (SBOS662C), typical values at 25 C. No manufacturer model code.
+* Package pins (TSSOP-8): 2 IN+, 3 IN-, 4 GND, 5 VS, 6 REF2, 7 REF1, 8 OUT.
+* Node VCC is package VS and node VEE is package GND.
+.subckt INA240A1 OUT INP INN REF1 REF2 VCC VEE
+* Input offset voltage; the datasheet typical value is 5 uV.
+.param VOS=0
+* ---------------------------------------------------------------- inputs
+* input bias current 90 uA into each input (typ, VCM = 12 V)
+IBP INP VEE 90u
+IBN INN VEE 90u
+* reference divider: output midpoint = (REF1 + REF2)/2, 50 k each (block diagram)
+RR1 REF1 rmid 50k
+RR2 REF2 rmid 50k
+* ------------------------------------------------- input-referred errors
+* CMRR: 132 dB at DC (2.51e-7 V/V) rising with a zero at 560 Hz to 93 dB at 50 kHz
+BCM cm VEE V=0.5*(V(INP,VEE)+V(INN,VEE))
+* derivative term from a real capacitor so it also acts in AC analysis
+CD cm cd 1n
+VD0 cd VEE 0
+BECM ecm VEE V=2.512e-7*(V(cm,VEE)-12)+7.1e-11*I(VD0)/1n
+* PSRR 1 uV/V; reference-voltage rejection 20 uV/V (A1)
+BERR err VEE V=VOS+V(ecm,VEE)+1u*(V(VCC,VEE)-5)+20u*(V(rmid,VEE)-0.5*V(VCC,VEE))
+* input-referred noise 40 nV/rtHz: thermal noise of 96.6 kohm (4kTR at 27 C)
+* (no current flows in RN, so its voltage noise appears at node vn)
+RN vn VEE 96.6k
+* ------------------------------------------------ gain, pole, slew limit
+* target output, then a single 400 kHz pole with 2 V/us slew limit
+BT tgt VEE V=20*(V(INP,INN)+V(err,VEE)+V(vn,VEE))+V(rmid,VEE)
+BA VEE amp I=1n*2e6*tanh((V(tgt,VEE)-V(amp,VEE))/(2e6*0.3979e-6))
+CA amp VEE 1n
+RA amp VEE 1e12
+* ------------------------------------------------------- output stage
+* swing: 50 mV from VCC, 1 mV from VEE (typ, 10 kohm load); 0.1 ohm output resistance
+BCL ol VEE V=min(max(V(amp,VEE),1m+0.0004),V(VCC,VEE)-0.05-0.0004)
+BOUT od VEE V=V(ol,VEE)
+ROUT od OUT 0.1
+* ------------------------------------------------------- supply current
+BIQ VCC VEE I=1.8m*0.5*(1+tanh((V(VCC,VEE)-2)/0.1))
+.ends INA240A1
