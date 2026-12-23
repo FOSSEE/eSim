@@ -1,0 +1,12 @@
+* IC_LTC1540 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+c1 ref 0 10n
+c2 out 0 100p
+c3 vcc 0 100n
+r1 ref hyst 51k
+r2 hyst 0 2.4Meg
+r3 out 0 10k
+v1 vcc 0 5
+v2 inp 0 pulse
+x1 0 0 inp ref hyst ref vcc out LTC1540_ESIM_R1
+.end
