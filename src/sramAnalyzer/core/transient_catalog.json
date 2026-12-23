@@ -1,0 +1,2068 @@
+{
+  "executable_sha256": "827647244bc491a2fed128504fb64d52ca3ff8cfec39c01dbc8cf46c5108de39",
+  "model_inventory": {
+    "root": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+    "section": "tt",
+    "method": "Static selected-library include closure; conditional branches are a conservative union",
+    "files": [
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_mim_m3\\sky130_fd_pr__cap_mim_m3_1.model.spice",
+        "sha256": "fdfadaae5e309ac66985a7fc145ab43e8b5366d67cd91d6b776a2c3c9d2b6f91",
+        "bytes": 1245
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_mim_m3\\sky130_fd_pr__cap_mim_m3_2.model.spice",
+        "sha256": "ce89c40073f3658f88dad377c013e0a0a34a216f5559777b5f2c98a96dc2ce26",
+        "bytes": 1245
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_var_lvt\\sky130_fd_pr__cap_var_lvt.model.spice",
+        "sha256": "8cd232c663315e960ec3b2b7734b288ffe99ad3e70be3875e14f41d78bb7f65a",
+        "bytes": 4393
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_02p7x06p1_m1m2m3m4_shieldl1\\sky130_fd_pr__cap_vpp_02p7x06p1_m1m2m3m4_shieldl1_fingercap.model.spice",
+        "sha256": "5667de3f9d1771024ebbfdc55ba83c2e2deee1c9b92e50b10a1906ab38d12b08",
+        "bytes": 2233
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_02p7x11p1_m1m2m3m4_shieldl1\\sky130_fd_pr__cap_vpp_02p7x11p1_m1m2m3m4_shieldl1_fingercap.model.spice",
+        "sha256": "abbb086fefd679db27fa222577e8cfaaf4dac52dcd719fc191c3200a8fa9bdc5",
+        "bytes": 2239
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_02p7x21p1_m1m2m3m4_shieldl1\\sky130_fd_pr__cap_vpp_02p7x21p1_m1m2m3m4_shieldl1_fingercap.model.spice",
+        "sha256": "bc58e1d87fabfbe1f7c85b576b8d88e8d429a5198c7fedf31ae74c7f1a336add",
+        "bytes": 2239
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_02p7x41p1_m1m2m3m4_shieldl1\\sky130_fd_pr__cap_vpp_02p7x41p1_m1m2m3m4_shieldl1_fingercap.model.spice",
+        "sha256": "8b52d11be1c6a4dead8b1112fc9e889f0ef0b350cfdbeef6eab76f2e0fa39745",
+        "bytes": 2239
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_02p9x06p1_m1m2m3m4_shieldl1\\sky130_fd_pr__cap_vpp_02p9x06p1_m1m2m3m4_shieldl1_fingercap2.model.spice",
+        "sha256": "34c73f5dc0b25e7e911a64f119513264629dca0857449efcb20ee92ea4a0c30c",
+        "bytes": 2238
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_04p4x04p6_m1m2_noshield\\sky130_fd_pr__cap_vpp_04p4x04p6_m1m2_noshield_o1nhv.model.spice",
+        "sha256": "d539c1de280a0203555ab57247549921418e8c639dd2c6b08b41f00b43803afd",
+        "bytes": 1799
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_04p4x04p6_m1m2_noshield\\sky130_fd_pr__cap_vpp_04p4x04p6_m1m2_noshield_o1phv.model.spice",
+        "sha256": "f0b702244b3e72f21f69981dcc044c550234f30fc2e36171045c66ed6a40f138",
+        "bytes": 1771
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_04p4x04p6_m1m2m3_shieldl1\\sky130_fd_pr__cap_vpp_04p4x04p6_m1m2m3_shieldl1.model.spice",
+        "sha256": "5c2bd753ec87150f0d7735c72694db5c6168fc5494673fc881cba9742854f41e",
+        "bytes": 2063
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_04p4x04p6_m1m2m3_shieldl1m5_floatm4\\sky130_fd_pr__cap_vpp_04p4x04p6_m1m2m3_shieldl1m5_floatm4.model.spice",
+        "sha256": "9cd50eec5de2cbcb01ec1b6c1505d406a82d1acc4be011a979ade0e0cbcabe4f",
+        "bytes": 2296
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_05p9x05p9_m1m2m3m4_shieldl1\\sky130_fd_pr__cap_vpp_05p9x05p9_m1m2m3m4_shieldl1_wafflecap.model.spice",
+        "sha256": "739e25d9942e190540d725711a45058e0dc5e80d77e7a3cad9f4df81c56a6db8",
+        "bytes": 2230
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_06p8x06p1_l1m1m2m3_shieldpom4\\sky130_fd_pr__cap_vpp_06p8x06p1_l1m1m2m3_shieldpom4.model.spice",
+        "sha256": "98c8daf1285647e2f17af847cfcc143a580c2851d117da687faa75ee1874de65",
+        "bytes": 2286
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_06p8x06p1_m1m2m3_shieldl1m4\\sky130_fd_pr__cap_vpp_06p8x06p1_m1m2m3_shieldl1m4.model.spice",
+        "sha256": "d2e90cfd8356e33b52d0ad761a0aa1d0f0712082244d10fb4139664837889779",
+        "bytes": 2036
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_08p6x07p8_l1m1m2_noshield\\sky130_fd_pr__cap_vpp_08p6x07p8_l1m1m2_noshield_o1.model.spice",
+        "sha256": "91fb54344f781b4ed83a588f8a8e1c3cdcc7433184355421698b59623c41d3c6",
+        "bytes": 1748
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_08p6x07p8_m1m2m3_shieldl1\\sky130_fd_pr__cap_vpp_08p6x07p8_m1m2m3_shieldl1.model.spice",
+        "sha256": "6f1b3978d792994bd8ff66608dc64c4df7f4eb79ab0f6efc861b7aa83e1872dd",
+        "bytes": 2060
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_08p6x07p8_m1m2m3_shieldl1m5_floatm4\\sky130_fd_pr__cap_vpp_08p6x07p8_m1m2m3_shieldl1m5_floatm4.model.spice",
+        "sha256": "be4d8281ed86aaf1b1be60084f02dbf7b121d59ba0a24acb72d66c3a3abf61c8",
+        "bytes": 2316
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p3x11p3_m1m2m3m4_shieldl1\\sky130_fd_pr__cap_vpp_11p3x11p3_m1m2m3m4_shieldl1_wafflecap.model.spice",
+        "sha256": "294eaa8326f3338f14cda90a3a39e2ab34ef9ccf4c1c1f914ab2ac10e715ed0e",
+        "bytes": 2245
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p3x11p8_l1m1m2m3m4_shieldm5\\sky130_fd_pr__cap_vpp_11p3x11p8_l1m1m2m3m4_shieldm5_nhv.model.spice",
+        "sha256": "356505bb281f7cb2ec5df0fa2b7b3a209bd16ae93392adee1d4493dffde7f4be",
+        "bytes": 2248
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p3x11p8_l1m1m2m3m4_shieldm5\\sky130_fd_pr__cap_vpp_11p3x11p8_l1m1m2m3m4_shieldm5_nhv__base.model.spice",
+        "sha256": "84808b25e264c7905b89a92d12d38385d4f32c5f587bf268b80755065c8cc5ba",
+        "bytes": 8193
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_l1m1m2m3_shieldm4\\sky130_fd_pr__cap_vpp_11p5x11p7_l1m1m2m3_shieldm4.model.spice",
+        "sha256": "b1666dbeb1ae6f4937900524d3b620815fc0cdeb19782536b4ff0e2c06e3df0d",
+        "bytes": 2220
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_l1m1m2m3_shieldpom4\\sky130_fd_pr__cap_vpp_11p5x11p7_l1m1m2m3_shieldpom4.model.spice",
+        "sha256": "676a1549d0bf83ece26162dd9a37a58136f07682e122d0c785ae8b7bdc0653f2",
+        "bytes": 2304
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_l1m1m2m3m4_shieldm5\\sky130_fd_pr__cap_vpp_11p5x11p7_l1m1m2m3m4_shieldm5.model.spice",
+        "sha256": "7710a12e99c750841df77b352eb240e818a995e20474ebad70021e4a739adab2",
+        "bytes": 2619
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_l1m1m2m3m4_shieldpom5\\sky130_fd_pr__cap_vpp_11p5x11p7_l1m1m2m3m4_shieldpom5.model.spice",
+        "sha256": "80722d5749c3c2644342f7fee626f60cfcdd15c1867e6d4bb42dd788f7be9070",
+        "bytes": 2801
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_l1m1m2m3m4_shieldpom5\\sky130_fd_pr__cap_vpp_11p5x11p7_l1m1m2m3m4_shieldpom5_x.model.spice",
+        "sha256": "f89d47926dc338b522bb9b22ea42a0af65ab9f3f88e33bea6ba8b6903f0ff603",
+        "bytes": 2902
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_m1m2m3_shieldl1\\sky130_fd_pr__cap_vpp_11p5x11p7_m1m2m3_shieldl1.model.spice",
+        "sha256": "9f0c9ed8a29862879694a90bdae22ff8446844a9479133d77de2c0790151d574",
+        "bytes": 2067
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_m1m2m3_shieldl1m5_floatm4\\sky130_fd_pr__cap_vpp_11p5x11p7_m1m2m3_shieldl1m5_floatm4.model.spice",
+        "sha256": "b4f0e48b187334a1d043a79ef4e08a4bfb35870748521e54906a63ed5730eebc",
+        "bytes": 2302
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_m1m2m3m4_shieldl1m5\\sky130_fd_pr__cap_vpp_11p5x11p7_m1m2m3m4_shieldl1m5.model.spice",
+        "sha256": "6b59f00cb7050984f65dd5bd4d4df8b656c0e790804c5196eaeae64d18c88e8b",
+        "bytes": 2535
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_m1m2m3m4_shieldm5\\sky130_fd_pr__cap_vpp_11p5x11p7_m1m2m3m4_shieldm5.model.spice",
+        "sha256": "f0458f3115849e70e25e3fbcbe84917c5a96cf28e94c5e73738705d809c90c04",
+        "bytes": 2481
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_m1m4_noshield\\sky130_fd_pr__cap_vpp_11p5x11p7_m1m4_noshield.model.spice",
+        "sha256": "304a49a678160f5cad186bbd8f75d24ca051209876d33e2ecc0e2fda2df52815",
+        "bytes": 2321
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_44p7x23p1_pol1m1m2m3m4m5_noshield\\sky130_fd_pr__cap_vpp_44p7x23p1_pol1m1m2m3m4m5_noshield.model.spice",
+        "sha256": "9c51ae7a30dc108b6bfe05847199fb94d4e38d8f8ba3bdaad0bca47d4cf30c69",
+        "bytes": 2649
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\diode_pd2nw_05v5\\sky130_fd_pr__diode_pd2nw_05v5.model.spice",
+        "sha256": "59f69c44b2fd6173ce6c2643988e65d6663b646e98cebdf827ff8de4838558c7",
+        "bytes": 2025
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\diode_pd2nw_05v5_hvt\\sky130_fd_pr__diode_pd2nw_05v5_hvt.model.spice",
+        "sha256": "eb9b1904c084e7ecd6a284aa6c900b7970b95b1fec820f7b7c9d9cae25ec4298",
+        "bytes": 2028
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\diode_pd2nw_05v5_lvt\\sky130_fd_pr__diode_pd2nw_05v5_lvt.model.spice",
+        "sha256": "073750275f23dcb1e93415f691b679d8655321ddecf233248afb56302c203f9c",
+        "bytes": 2035
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\diode_pd2nw_11v0\\sky130_fd_pr__diode_pd2nw_11v0.model.spice",
+        "sha256": "4ec1a72023b74ba992fe81d565b215369ebf78a4e66f256b804611ad0bfe2fa9",
+        "bytes": 2019
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\diode_pw2nd_05v5\\sky130_fd_pr__diode_pw2nd_05v5.model.spice",
+        "sha256": "81df8f4fc4d915d5a79becad25ee79a0abf8db6a3453fa2d54ffe92918c2045c",
+        "bytes": 1999
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\diode_pw2nd_05v5_lvt\\sky130_fd_pr__diode_pw2nd_05v5_lvt.model.spice",
+        "sha256": "d508cc4cf89f71b2857b12f491477661dac423380b6cb92ca90af9140b70a4f7",
+        "bytes": 2013
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\diode_pw2nd_05v5_nvt\\sky130_fd_pr__diode_pw2nd_05v5_nvt.model.spice",
+        "sha256": "db7fba0ae5fe3b9a2ddf70efb4badcdf379e47d2feab1092f082b0449803ef1f",
+        "bytes": 2021
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\diode_pw2nd_11v0\\sky130_fd_pr__diode_pw2nd_11v0.model.spice",
+        "sha256": "1162fca710d6bfa440a51288bbb49e3b100496d13baad9a4acc905774ddfe9ef",
+        "bytes": 2037
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\esd_nfet_01v8\\sky130_fd_pr__esd_nfet_01v8.pm3.spice",
+        "sha256": "df4429f05a3eac77727893e2fab36809673a2525d6e9a87767a6a0ff7f7f09e1",
+        "bytes": 18259
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\esd_nfet_01v8\\sky130_fd_pr__esd_nfet_01v8__tt.corner.spice",
+        "sha256": "2fe2461e85a325fc5856da7b47cfd98333af4c7a8c1efa036c7af414e568d77d",
+        "bytes": 4497
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\esd_nfet_05v0_nvt\\sky130_fd_pr__esd_nfet_05v0_nvt.pm3.spice",
+        "sha256": "595d9710b646c7384d06ebe370f8e327ae681cd4d4b46b0a8af951af19db5859",
+        "bytes": 22438
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\esd_nfet_g5v0d10v5\\sky130_fd_pr__esd_nfet_g5v0d10v5.pm3.spice",
+        "sha256": "2f66e5c2b0c38f32474c4ac5a3b2d047acaa589f9ef0243bc0afd1d975e2e1f5",
+        "bytes": 68376
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\esd_nfet_g5v0d10v5\\sky130_fd_pr__esd_nfet_g5v0d10v5__tt.corner.spice",
+        "sha256": "61500e742b5dd0eb4eda5721dba5f1567f36c940b950484e50ce7078d73fa315",
+        "bytes": 16392
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\esd_pfet_g5v0d10v5\\sky130_fd_pr__esd_pfet_g5v0d10v5.pm3.spice",
+        "sha256": "cefa23f13a11e4c37be97e7ab04958b543786802721f6b57c3bbd1083e21ca55",
+        "bytes": 49985
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\esd_pfet_g5v0d10v5\\sky130_fd_pr__esd_pfet_g5v0d10v5__tt.corner.spice",
+        "sha256": "ceed8cc24d9ec0291dbdd74adad28178b2e5c1730021ae6757354b71d1f70683",
+        "bytes": 12283
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_01v8\\sky130_fd_pr__nfet_01v8__mismatch.corner.spice",
+        "sha256": "24a3b29d7d7f26f99098811c31eb5497950a3aed520ab83768a96f35467fe818",
+        "bytes": 962
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_01v8\\sky130_fd_pr__nfet_01v8__tt.corner.spice",
+        "sha256": "0c03b2e5727c414942f1d2b27e19a68724fb84be90b2c73b361ad41779311130",
+        "bytes": 66384
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_01v8\\sky130_fd_pr__nfet_01v8__tt.pm3.spice",
+        "sha256": "3d706d50cf2e57175aea78bcf27e4ee07d9f750b154a4b06e6090531364a831b",
+        "bytes": 1109307
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_01v8_lvt\\sky130_fd_pr__nfet_01v8_lvt__mismatch.corner.spice",
+        "sha256": "1855038a2ad2fe3989b64a17128d47daaa3dbc15d0f4db2c4526988923daa311",
+        "bytes": 1105
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_01v8_lvt\\sky130_fd_pr__nfet_01v8_lvt__tt.corner.spice",
+        "sha256": "716b48c11275bb1edbb228807f1b8849453884adf498ac7c57a31b9295335f2b",
+        "bytes": 787
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_01v8_lvt\\sky130_fd_pr__nfet_01v8_lvt__tt.pm3.spice",
+        "sha256": "5aa88993ad3ca9c34a3191b545dc7b4cfaa0dcd348439a92a60040f9d22a43a2",
+        "bytes": 594909
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_03v3_nvt\\sky130_fd_pr__nfet_03v3_nvt.pm3.spice",
+        "sha256": "548a1b6f7bef1a908bdbe64b327738a81e75f9cb324ea789d970387f208daf80",
+        "bytes": 63755
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_03v3_nvt\\sky130_fd_pr__nfet_03v3_nvt__mismatch.corner.spice",
+        "sha256": "7599645e55814a3e7bce5894743eed38f183bc07588fe52256df16f5e829411c",
+        "bytes": 978
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_03v3_nvt\\sky130_fd_pr__nfet_03v3_nvt__tt.corner.spice",
+        "sha256": "6ac550dbda38845d879cb665dbbf3a2acc874e833fa53abf1e2d3b8bb7d331b4",
+        "bytes": 11153
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_05v0_nvt\\sky130_fd_pr__nfet_05v0_nvt.pm3.spice",
+        "sha256": "10fbd2d47c8f4ade1b9e2b47ca41e3d15e18e6752d59cdd4515ae3a39da8643d",
+        "bytes": 77777
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_05v0_nvt\\sky130_fd_pr__nfet_05v0_nvt__mismatch.corner.spice",
+        "sha256": "70d58bb6a2e003e3a40714e801f14f84ddfb37457d7e99b7ad831f162d06a84e",
+        "bytes": 1097
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_05v0_nvt\\sky130_fd_pr__nfet_05v0_nvt__tt.corner.spice",
+        "sha256": "ad6f98b01ba312f9817a9154d12bb73bcf1e323c2a8a599fd26bafda54397b28",
+        "bytes": 13498
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_g5v0d10v5\\sky130_fd_pr__nfet_g5v0d10v5__mismatch.corner.spice",
+        "sha256": "dc0527eebdde0321d062a73472cacfc168a1b07bf60ba7214bc1b169f6e404bc",
+        "bytes": 1267
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_g5v0d10v5\\sky130_fd_pr__nfet_g5v0d10v5__tt.corner.spice",
+        "sha256": "c6220fd1b3ed009078cc3bfe66f6fabccddd5b33653c8efd8c9c4b344253cd25",
+        "bytes": 810
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_g5v0d10v5\\sky130_fd_pr__nfet_g5v0d10v5__tt.pm3.spice",
+        "sha256": "4552045d9df048f36742b667c0672b5fd4417d5593f462178015f6646a6fef50",
+        "bytes": 568442
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_g5v0d16v0\\sky130_fd_pr__nfet_g5v0d16v0.pm3.spice",
+        "sha256": "c994e8819903dca4d523eac78991ecbc0d5619390705c9eface6c8f0109177e2",
+        "bytes": 37516
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_g5v0d16v0\\sky130_fd_pr__nfet_g5v0d16v0__subcircuit.pm3.spice",
+        "sha256": "c2ec7036e5d8e5b37588985806692bed2031f658c6951204fd29d48488d22a31",
+        "bytes": 1526
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_g5v0d16v0\\sky130_fd_pr__nfet_g5v0d16v0__tt_discrete.corner.spice",
+        "sha256": "4345c8cad35b7e1b703d73db2d727a5c490ca60c9082546224a304f7cfd6a646",
+        "bytes": 7629
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8\\sky130_fd_pr__pfet_01v8__mismatch.corner.spice",
+        "sha256": "f4d560668712678ea60641de923fce7691e64acda951949f840986837c31741a",
+        "bytes": 1322
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8\\sky130_fd_pr__pfet_01v8__tt.corner.spice",
+        "sha256": "641d251a08bf9ddcfc67ba4bd4698ae1978d09447eb6ebf90055fdf3d21917ab",
+        "bytes": 796
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8\\sky130_fd_pr__pfet_01v8__tt.pm3.spice",
+        "sha256": "bf40d8c358fc11998f60f3734208dce44c206b0007a51c7bb5680f55d41a5c55",
+        "bytes": 787521
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8_hvt\\sky130_fd_pr__pfet_01v8_hvt__mismatch.corner.spice",
+        "sha256": "05e258ab6724c8276cc058f6dba732e8024c5f0bb79ff3131ca219143491d631",
+        "bytes": 1039
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8_hvt\\sky130_fd_pr__pfet_01v8_hvt__tt.corner.spice",
+        "sha256": "69401f9b657f9ebb20d201d39e3fbf36b68628307d6fa982168fa51db3e77b03",
+        "bytes": 88134
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8_hvt\\sky130_fd_pr__pfet_01v8_hvt__tt.pm3.spice",
+        "sha256": "f575eef5caea7f9638fa7e1b0078aedcf6d8513f5499b5bb79399186557881f2",
+        "bytes": 1314282
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8_lvt\\sky130_fd_pr__pfet_01v8_lvt__mismatch.corner.spice",
+        "sha256": "6fa9be51a32f2f66d8d0858159e1db7b72e37adca31020af8b1a0c2df6e72cb9",
+        "bytes": 1218
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8_lvt\\sky130_fd_pr__pfet_01v8_lvt__tt.corner.spice",
+        "sha256": "ddb3ddcd4ccb85c1f68c51e41fd1d999d04de5d2836b43217841efd79912888a",
+        "bytes": 787
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8_lvt\\sky130_fd_pr__pfet_01v8_lvt__tt.pm3.spice",
+        "sha256": "6fb9d55a5a9c5591d70a895fa9fe2297371759118886f091cf4129ad2f3f2218",
+        "bytes": 308473
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8_mvt\\sky130_fd_pr__pfet_01v8_mvt.pm3.spice",
+        "sha256": "814b1a0f5ca637c9243989f413599961f31b4dc506672a780b47026e77ec6d27",
+        "bytes": 14832
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_g5v0d10v5\\sky130_fd_pr__pfet_g5v0d10v5__mismatch.corner.spice",
+        "sha256": "dc85a36daef58633d44b11431161ef82db1f8f0f1c597e2bbe6bf984597f6d38",
+        "bytes": 1187
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_g5v0d10v5\\sky130_fd_pr__pfet_g5v0d10v5__tt.corner.spice",
+        "sha256": "52707b93246551402e9467132ce3d9cb4939d810cd910aa9968dbd534e3f7907",
+        "bytes": 810
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_g5v0d10v5\\sky130_fd_pr__pfet_g5v0d10v5__tt.pm3.spice",
+        "sha256": "c438f61902b269fea15355003564c83840661945ac5da8c9dd0d910d3223f21b",
+        "bytes": 648866
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_g5v0d16v0\\sky130_fd_pr__pfet_g5v0d16v0.pm3.spice",
+        "sha256": "f45c9e769ac6c98ee05732a599455bcc62d75f0b81ce946915fe720088167562",
+        "bytes": 19819
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_g5v0d16v0\\sky130_fd_pr__pfet_g5v0d16v0__parasitic__diode_pw2dn.model.spice",
+        "sha256": "c278a4607da5dd07f0f4c36e5f5c7eba25e3d7a6179671253972fe8711fd1076",
+        "bytes": 2085
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_g5v0d16v0\\sky130_fd_pr__pfet_g5v0d16v0__subcircuit.pm3.spice",
+        "sha256": "7c090387a77c2a75c0c6eaff8c6e91eabb5ed9ed75390218f4f4ed7b4c291e71",
+        "bytes": 1432
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_g5v0d16v0\\sky130_fd_pr__pfet_g5v0d16v0__tt.corner.spice",
+        "sha256": "a4d9c6839b8668a058a325a8c6f510d8c041396a8500295dd1febbcd61bc99c0",
+        "bytes": 5120
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pnp_05v5\\sky130_fd_pr__pnp_05v5_W0p68L0p68.model.spice",
+        "sha256": "881b884920cc176a8d62f731bcd4aafe982fb37559e1a1251a81ec5211cfeb46",
+        "bytes": 2246
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_generic_nd\\sky130_fd_pr__res_generic_nd.model.spice",
+        "sha256": "69ac9426c1e2dd1abb3cdefb77b7a813fd6c23272b7bcf5e77a730f533a8e692",
+        "bytes": 890
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_generic_pd\\sky130_fd_pr__res_generic_pd.model.spice",
+        "sha256": "c953cb9b1158ceb37684bfa4a587692e4f884fa8a4fcfcf89f6584898d6c8ada",
+        "bytes": 916
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_high_po\\sky130_fd_pr__res_high_po.model.spice",
+        "sha256": "5d5f46fc322ff3aa83222a588c712b758a3863b8aed3eea6ca637b120ddf411f",
+        "bytes": 2352
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_high_po\\sky130_fd_pr__res_high_po_0p35.model.spice",
+        "sha256": "b734c53d9317e2b9397c4322bfba943c15c8fad6450164dd8205b537344f0d2a",
+        "bytes": 2324
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_high_po\\sky130_fd_pr__res_high_po_0p69.model.spice",
+        "sha256": "cdc156f6d1f0009d7e7783fe692395a27568e29fbf3acc2f493233d0ee43a0d3",
+        "bytes": 2296
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_high_po\\sky130_fd_pr__res_high_po_1p41.model.spice",
+        "sha256": "10e284a92450c4e6f7cb0662d3580f156bf8f037aa99991a7f04ba24399aad1d",
+        "bytes": 2261
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_high_po\\sky130_fd_pr__res_high_po_2p85.model.spice",
+        "sha256": "dc066401f00c16ae38ed9946163e9d1ba480dd6d88cb5edd45bffef55474cd4a",
+        "bytes": 2279
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_high_po\\sky130_fd_pr__res_high_po_5p73.model.spice",
+        "sha256": "7474ba669a8144316c2e4a79523a99643ea331bbc7e53b9efc3cb33a03fb254d",
+        "bytes": 2271
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_iso_pw\\sky130_fd_pr__res_iso_pw.model.spice",
+        "sha256": "7aede60031eb688db1b22030296115f0dcb12ec6b528181a024c17d421f5726b",
+        "bytes": 974
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_xhigh_po\\sky130_fd_pr__res_xhigh_po.model.spice",
+        "sha256": "abc7e6d4bfd3ff1ab9a8bdca62f2afbb280c8fda057382a521cf73a31ca204da",
+        "bytes": 2322
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_xhigh_po\\sky130_fd_pr__res_xhigh_po_0p35.model.spice",
+        "sha256": "940ed59e4935e9f8bda6fe493bf0e5a33f7d7a6961f73fdb15e666637fa50f83",
+        "bytes": 1047
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_xhigh_po\\sky130_fd_pr__res_xhigh_po_0p69.model.spice",
+        "sha256": "d35a4b6371a9bd678f7fa1dabfbcfdbd3f29059ab5073516b4e55b6f92cb6b32",
+        "bytes": 1047
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_xhigh_po\\sky130_fd_pr__res_xhigh_po_1p41.model.spice",
+        "sha256": "c5993a674226d7878ac8a7400db00a26bfd25db3bd35c7b9a9da29db8ca11c14",
+        "bytes": 1047
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_xhigh_po\\sky130_fd_pr__res_xhigh_po_2p85.model.spice",
+        "sha256": "ecce036dde19fe4f0404652375a0ef549df115f393696f4c55639fde33cd9a47",
+        "bytes": 1047
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_xhigh_po\\sky130_fd_pr__res_xhigh_po_5p73.model.spice",
+        "sha256": "d4e13ad468f778656baf3438a3a2e7c5a6f64644678995f6ab6ec7e2e1636e3b",
+        "bytes": 1047
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_xhigh_po\\sky130_fd_pr__res_xhigh_po__base.model.spice",
+        "sha256": "b757b1ff2e14fe28d3380a173b29235b7db5ec12a7298c55dc87a7807d07e884",
+        "bytes": 2416
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_01v8\\sky130_fd_pr__rf_nfet_01v8.pm3.spice",
+        "sha256": "dd1d04c190d31692e149c9a59f0901a6e9ea2666e43f842178d329ec840ccb8d",
+        "bytes": 9653
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_01v8\\sky130_fd_pr__rf_nfet_01v8__mismatch.corner.spice",
+        "sha256": "ca52edda038b4cf56f39c9a6335d91bccabb4a3b12b6f98895060c4b37d68a98",
+        "bytes": 1169
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_01v8\\sky130_fd_pr__rf_nfet_01v8_b.pm3.spice",
+        "sha256": "f0d94e10ea94b2a01356e184a86a277517afd0a1c624ce6be032881fd18bbaf8",
+        "bytes": 111348
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_01v8\\sky130_fd_pr__rf_nfet_01v8_b__tt.corner.spice",
+        "sha256": "0cdef6b84f4779b97623b2dab53f5a51b97128e46906bb088fcc1960bfbc5ac2",
+        "bytes": 16855
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_01v8_lvt\\sky130_fd_pr__rf_nfet_01v8_lvt.pm3.spice",
+        "sha256": "0bb1e7a3df76f120ba9b3afaaf125eab8c7c112d9fe0f62e0759ac0cd0c4626f",
+        "bytes": 8326
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_01v8_lvt\\sky130_fd_pr__rf_nfet_01v8_lvt__mismatch.corner.spice",
+        "sha256": "f199d4f4e906ba3939aebe2a06752fd24bc749b61332fcdc5f69d7954b5372b4",
+        "bytes": 856
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_01v8_lvt\\sky130_fd_pr__rf_nfet_01v8_lvt_b.pm3.spice",
+        "sha256": "c918ee60de250d59a7b45567184d08923103dd971e4d305a2b0f896fd54fe5de",
+        "bytes": 114848
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_01v8_lvt\\sky130_fd_pr__rf_nfet_01v8_lvt_b__tt.corner.spice",
+        "sha256": "d48d5b1be4fe96b97e80115b25e38d1a5d324cb5b817faceabe2f364df9e4b77",
+        "bytes": 19491
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_g5v0d10v5\\sky130_fd_pr__rf_nfet_g5v0d10v5.pm3.spice",
+        "sha256": "cc1cd3b324345059e5d21abf48c731ba740ad1d5b7ac073ec015ba2817b8ae1c",
+        "bytes": 4885
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_g5v0d10v5\\sky130_fd_pr__rf_nfet_g5v0d10v5__mismatch.corner.spice",
+        "sha256": "690b2ec77d983a488c1cfffbd4bb5b1d29a0de833304e56bbfbc6041baa3a751",
+        "bytes": 2067
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_g5v0d10v5\\sky130_fd_pr__rf_nfet_g5v0d10v5_b.pm3.spice",
+        "sha256": "faf210cac64ae1e7e45579c4157c293106d7527011d67fc7f496332a41700914",
+        "bytes": 54778
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_g5v0d10v5\\sky130_fd_pr__rf_nfet_g5v0d10v5_b__tt.corner.spice",
+        "sha256": "120c2c096ff8702947b7f8593a0591cb66cd2a7228f97d97068e68c9ded393d3",
+        "bytes": 9277
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_pfet_01v8\\sky130_fd_pr__rf_pfet_01v8.pm3.spice",
+        "sha256": "089d6c9a4cc5fc7aa4cc2da6ed62fe843cdc4e387faa92efb59f7681c5d785b7",
+        "bytes": 14970
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_pfet_01v8\\sky130_fd_pr__rf_pfet_01v8__mismatch.corner.spice",
+        "sha256": "329b992466fa736b42ee32d5f15fc163410f7745bc57a9aa57a77bb732dfaaab",
+        "bytes": 1520
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_pfet_01v8\\sky130_fd_pr__rf_pfet_01v8_b.pm3.spice",
+        "sha256": "1a21e8803fafe5e1847194daf5bd06d9894f885eb5c53adb7ac53ab4c40da2d6",
+        "bytes": 111523
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_pfet_01v8\\sky130_fd_pr__rf_pfet_01v8_b__tt.corner.spice",
+        "sha256": "06457396b67c95ffa49b13984171e9d4c3ac58b0f31a329d5f936a9f4a6052ee",
+        "bytes": 17280
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_pfet_01v8_mvt\\sky130_fd_pr__rf_pfet_01v8_mvt.pm3.spice",
+        "sha256": "c1994983307665666126446655157fc4cf458a5e43b464bd74e1a12e6e9b790c",
+        "bytes": 3906
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_pfet_01v8_mvt\\sky130_fd_pr__rf_pfet_01v8_mvt__mismatch.corner.spice",
+        "sha256": "4be07e841b5c0e6534c25b823133aaa1b9f9689afdd780b66305e82a4460f636",
+        "bytes": 826
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_pfet_01v8_mvt\\sky130_fd_pr__rf_pfet_01v8_mvt__tt_discrete.corner.spice",
+        "sha256": "9bee72f69e98fa6b3d5bdbdeb8ff72b3b65d7c2a882deee547a981d3b4338980",
+        "bytes": 3989
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_nfet_latch\\sky130_fd_pr__special_nfet_latch.pm3.spice",
+        "sha256": "afb0147f06ff2c5fd61c47bb216d188a968546368718485f2f8ded116ef5b6f7",
+        "bytes": 5967
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_nfet_latch\\sky130_fd_pr__special_nfet_latch__mismatch.corner.spice",
+        "sha256": "2fa340dc33350ac2aefedccc380019570a23ac0ad03d269817f8c8ac21cf9749",
+        "bytes": 958
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_nfet_pass\\sky130_fd_pr__special_nfet_pass.pm3.spice",
+        "sha256": "a5a7eed9edc79987f60df32d847a4df4365a940f6f3a6975ffca7d0922fe5218",
+        "bytes": 5937
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_nfet_pass\\sky130_fd_pr__special_nfet_pass__mismatch.corner.spice",
+        "sha256": "6211325195acde110081a7ebe0485df31921a5185a9d2147f5e616e1985aec55",
+        "bytes": 953
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_nfet_pass_flash\\sky130_fd_pr__special_nfet_pass_flash.pm3.spice",
+        "sha256": "b2a0d4e1e604b98668476743f803b23d9766c640db6e8a0e1168830a3c5e1340",
+        "bytes": 10044
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_nfet_pass_flash\\sky130_fd_pr__special_nfet_pass_flash__mismatch.corner.spice",
+        "sha256": "3e1ac9dc32bad9a21b4ca34bc3c9d3d3f63f0458feed4b74a3ee30126c5faebc",
+        "bytes": 991
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_nfet_pass_lvt\\sky130_fd_pr__special_nfet_pass_lvt.pm3.spice",
+        "sha256": "39842e800b75323218fcb1f9d4d768811bdbf4719bf0495c8530820ba571997e",
+        "bytes": 7058
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_nfet_pass_lvt\\sky130_fd_pr__special_nfet_pass_lvt__tt.corner.spice",
+        "sha256": "9f736cd439c64f0a1b49348e54fb6f023ecaab4708d97f8475c8a0e74cd4672e",
+        "bytes": 1869
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_pfet_pass\\sky130_fd_pr__special_pfet_pass.pm3.spice",
+        "sha256": "289730604f0256b0fce2df186080b02164f15342c91521e9bd2c71e60b037b20",
+        "bytes": 9669
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_pfet_pass\\sky130_fd_pr__special_pfet_pass__mismatch.corner.spice",
+        "sha256": "bb99a70b955889fed57f81f0eb63a935c4a969a9d71c8386f407099a9c914b65",
+        "bytes": 955
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "sha256": "5739aa5c696842bff5e4cd2774fb27a25dc64c92a7086632763e06647bccb0de",
+        "bytes": 4728
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_mim.model.spice",
+        "sha256": "6ff7bab72541f9a22e5cf7aa6eb8f2a8dc2a0a200e64d4872dfff1b83c7d4b37",
+        "bytes": 757
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_mos.model.spice",
+        "sha256": "66698d75bb10ca2e22ce01085043057b36d6f173bfaa58fc3a5ac6cfab529cb0",
+        "bytes": 889
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "sha256": "62977814ca5cf81690fdb38883d198695e9a19e4eba86fd7a7a29baf4ff344d1",
+        "bytes": 3329
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_pq.model.spice",
+        "sha256": "32d268a6e67713857726364fe636b71d303da5f098ea1aa19fa4fb2d45b99117",
+        "bytes": 1806
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\nonfet.spice",
+        "sha256": "63fdbb8e8fee2a45bf91dd5a56748a00874b741e66beec8649b024859d4dd755",
+        "bytes": 1745
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\rf.spice",
+        "sha256": "ee7ceea4763ca7750d9981d73cb55bc2a07ebeb6e7c45a930bfa170d9974091c",
+        "bytes": 970
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\specialized_cells.spice",
+        "sha256": "7b548b6ff94313822d33841d546061f1694eda0fb969fde003c44540133f6db8",
+        "bytes": 6982
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\head.spice",
+        "sha256": "0c2499173f578cf0084df58a03872072e76f34c25a085cfbd24cca8c23bcb1ef",
+        "bytes": 21
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\parameters\\lod.spice",
+        "sha256": "6200b50c14eebb68d8009ca68e452d4c045e2d25d7438ee417c155883527fd7c",
+        "bytes": 3597
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\parameters\\typical.spice",
+        "sha256": "315e71e2896bfbfad4f2ed0d86ff28cc1e44f56eb12eaf2371fb672de1507c6d",
+        "bytes": 348053
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\parasitics\\sky130_fd_pr__model__parasitic__diode_ps2dn.model.spice",
+        "sha256": "53b6a8dd585b53914a1e38bfde715caaf75041ca2dcae8d5b298e1475af2bbc2",
+        "bytes": 2076
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\parasitics\\sky130_fd_pr__model__parasitic__diode_ps2nw.model.spice",
+        "sha256": "4fce9daa0e7720bfeea801924e7f1d183de34530277148565c2293608bd1e0a8",
+        "bytes": 2069
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\parasitics\\sky130_fd_pr__model__parasitic__diode_pw2dn.model.spice",
+        "sha256": "f95ab0e9ede7b5a141a11ab3c5a24ae120f0ac31eab5eb0906b83a6b4f2d7cee",
+        "bytes": 2076
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\parasitics\\sky130_fd_pr__model__parasitic__res_po.model.spice",
+        "sha256": "5e65d93416a1bdf22ac2b876d43c03de9ced5f0f7bd7686afeb132cc78e429e4",
+        "bytes": 1124
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\r+c.mrp1monte.spice",
+        "sha256": "83305c73c30a6994ed1c8528fb720c33681234fb7eeb33de31c563d3bfbf4fa2",
+        "bytes": 1579
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\r+c\\res_typical__cap_typical.spice",
+        "sha256": "3b1f8cbce726e224bb4afb365393f07140e4f7287d61662bd42cd096d9403d1b",
+        "bytes": 937
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\r+c\\res_typical__cap_typical__lin.spice",
+        "sha256": "aa793ec63ab459d26ef90afefde9601494ba6d4baa7311d6890d643b5c6cccc1",
+        "bytes": 2029
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "sha256": "f5fbc01dce8a14735355c44c28eb3c99befe8cf73e42cb07bece86dcf8472c48",
+        "bytes": 20730
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__linear.model.spice",
+        "sha256": "229eae8e63e49373e8e6e33ececb455fafb7203f052887a723453c2c6e511d87",
+        "bytes": 2130
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__r+c.model.spice",
+        "sha256": "a88510f1299c8b8daa7b53bfc2fe38ec6111d4e79a2c9065c574d6edd8485cfb",
+        "bytes": 8593
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sonos_e\\begin_of_life\\mm.spice",
+        "sha256": "8a4c2d8b90947a09aa671c7336345c3d26f72d668991ef9034e7c003a34d8873",
+        "bytes": 292
+      },
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sonos_p\\begin_of_life\\mm.spice",
+        "sha256": "051c18598854776f43ec7194503d4d8046e768ac78d3a0012c6ef697e6de0a8b",
+        "bytes": 161
+      }
+    ],
+    "edges": [
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 20,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_01v8\\sky130_fd_pr__nfet_01v8__tt.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_01v8\\sky130_fd_pr__nfet_01v8__tt.corner.spice",
+        "line": 1474,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_01v8\\sky130_fd_pr__nfet_01v8__tt.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 21,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_01v8_lvt\\sky130_fd_pr__nfet_01v8_lvt__tt.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_01v8_lvt\\sky130_fd_pr__nfet_01v8_lvt__tt.corner.spice",
+        "line": 19,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_01v8_lvt\\sky130_fd_pr__nfet_01v8_lvt__tt.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 22,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8\\sky130_fd_pr__pfet_01v8__tt.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8\\sky130_fd_pr__pfet_01v8__tt.corner.spice",
+        "line": 20,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8\\sky130_fd_pr__pfet_01v8__tt.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 23,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_03v3_nvt\\sky130_fd_pr__nfet_03v3_nvt__tt.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_03v3_nvt\\sky130_fd_pr__nfet_03v3_nvt__tt.corner.spice",
+        "line": 234,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_03v3_nvt\\sky130_fd_pr__nfet_03v3_nvt.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 24,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_05v0_nvt\\sky130_fd_pr__nfet_05v0_nvt__tt.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_05v0_nvt\\sky130_fd_pr__nfet_05v0_nvt__tt.corner.spice",
+        "line": 280,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_05v0_nvt\\sky130_fd_pr__nfet_05v0_nvt.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_05v0_nvt\\sky130_fd_pr__nfet_05v0_nvt.pm3.spice",
+        "line": 16,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\esd_nfet_05v0_nvt\\sky130_fd_pr__esd_nfet_05v0_nvt.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 25,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\esd_nfet_01v8\\sky130_fd_pr__esd_nfet_01v8__tt.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\esd_nfet_01v8\\sky130_fd_pr__esd_nfet_01v8__tt.corner.spice",
+        "line": 96,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\esd_nfet_01v8\\sky130_fd_pr__esd_nfet_01v8.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 26,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8_lvt\\sky130_fd_pr__pfet_01v8_lvt__tt.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8_lvt\\sky130_fd_pr__pfet_01v8_lvt__tt.corner.spice",
+        "line": 19,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8_lvt\\sky130_fd_pr__pfet_01v8_lvt__tt.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 27,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8_hvt\\sky130_fd_pr__pfet_01v8_hvt__tt.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8_hvt\\sky130_fd_pr__pfet_01v8_hvt__tt.corner.spice",
+        "line": 1793,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8_hvt\\sky130_fd_pr__pfet_01v8_hvt__tt.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 28,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\esd_pfet_g5v0d10v5\\sky130_fd_pr__esd_pfet_g5v0d10v5__tt.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\esd_pfet_g5v0d10v5\\sky130_fd_pr__esd_pfet_g5v0d10v5__tt.corner.spice",
+        "line": 235,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\esd_pfet_g5v0d10v5\\sky130_fd_pr__esd_pfet_g5v0d10v5.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 29,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_g5v0d10v5\\sky130_fd_pr__pfet_g5v0d10v5__tt.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_g5v0d10v5\\sky130_fd_pr__pfet_g5v0d10v5__tt.corner.spice",
+        "line": 20,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_g5v0d10v5\\sky130_fd_pr__pfet_g5v0d10v5__tt.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 30,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_g5v0d16v0\\sky130_fd_pr__pfet_g5v0d16v0__tt.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 31,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_g5v0d10v5\\sky130_fd_pr__nfet_g5v0d10v5__tt.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_g5v0d10v5\\sky130_fd_pr__nfet_g5v0d10v5__tt.corner.spice",
+        "line": 20,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_g5v0d10v5\\sky130_fd_pr__nfet_g5v0d10v5__tt.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 32,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_g5v0d16v0\\sky130_fd_pr__nfet_g5v0d16v0__tt_discrete.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_g5v0d16v0\\sky130_fd_pr__nfet_g5v0d16v0__tt_discrete.corner.spice",
+        "line": 161,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_g5v0d16v0\\sky130_fd_pr__nfet_g5v0d16v0__subcircuit.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_g5v0d16v0\\sky130_fd_pr__nfet_g5v0d16v0__tt_discrete.corner.spice",
+        "line": 162,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_g5v0d16v0\\sky130_fd_pr__nfet_g5v0d16v0.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 33,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\esd_nfet_g5v0d10v5\\sky130_fd_pr__esd_nfet_g5v0d10v5__tt.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\esd_nfet_g5v0d10v5\\sky130_fd_pr__esd_nfet_g5v0d10v5__tt.corner.spice",
+        "line": 313,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\esd_nfet_g5v0d10v5\\sky130_fd_pr__esd_nfet_g5v0d10v5.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 34,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\nonfet.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 36,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_01v8\\sky130_fd_pr__nfet_01v8__mismatch.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 37,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8\\sky130_fd_pr__pfet_01v8__mismatch.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 38,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_01v8_lvt\\sky130_fd_pr__nfet_01v8_lvt__mismatch.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 39,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8_lvt\\sky130_fd_pr__pfet_01v8_lvt__mismatch.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 40,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8_hvt\\sky130_fd_pr__pfet_01v8_hvt__mismatch.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 41,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_g5v0d10v5\\sky130_fd_pr__nfet_g5v0d10v5__mismatch.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 42,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_g5v0d10v5\\sky130_fd_pr__pfet_g5v0d10v5__mismatch.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 43,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_05v0_nvt\\sky130_fd_pr__nfet_05v0_nvt__mismatch.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 44,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\nfet_03v3_nvt\\sky130_fd_pr__nfet_03v3_nvt__mismatch.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 46,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\r+c\\res_typical__cap_typical.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\r+c\\res_typical__cap_typical.spice",
+        "line": 46,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__r+c.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__r+c.model.spice",
+        "line": 86,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\r+c.mrp1monte.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__r+c.model.spice",
+        "line": 152,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_generic_nd\\sky130_fd_pr__res_generic_nd.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__r+c.model.spice",
+        "line": 153,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_generic_pd\\sky130_fd_pr__res_generic_pd.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\r+c\\res_typical__cap_typical.spice",
+        "line": 47,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\parameters\\typical.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 47,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\r+c\\res_typical__cap_typical__lin.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 49,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\specialized_cells.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\specialized_cells.spice",
+        "line": 130,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_nfet_latch\\sky130_fd_pr__special_nfet_latch__mismatch.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\specialized_cells.spice",
+        "line": 131,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_nfet_pass\\sky130_fd_pr__special_nfet_pass__mismatch.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\specialized_cells.spice",
+        "line": 132,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_nfet_pass_flash\\sky130_fd_pr__special_nfet_pass_flash__mismatch.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\specialized_cells.spice",
+        "line": 133,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_pfet_pass\\sky130_fd_pr__special_pfet_pass__mismatch.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\specialized_cells.spice",
+        "line": 134,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_nfet_pass_lvt\\sky130_fd_pr__special_nfet_pass_lvt__tt.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_nfet_pass_lvt\\sky130_fd_pr__special_nfet_pass_lvt__tt.corner.spice",
+        "line": 39,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_nfet_pass_lvt\\sky130_fd_pr__special_nfet_pass_lvt.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 51,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 3,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\parameters\\lod.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 34,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\parasitics\\sky130_fd_pr__model__parasitic__diode_ps2nw.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 35,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\diode_pw2nd_05v5\\sky130_fd_pr__diode_pw2nd_05v5.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 36,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\diode_pd2nw_05v5\\sky130_fd_pr__diode_pd2nw_05v5.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 37,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\diode_pd2nw_05v5_hvt\\sky130_fd_pr__diode_pd2nw_05v5_hvt.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 38,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\diode_pw2nd_11v0\\sky130_fd_pr__diode_pw2nd_11v0.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 39,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\diode_pd2nw_11v0\\sky130_fd_pr__diode_pd2nw_11v0.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 40,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\diode_pw2nd_05v5_nvt\\sky130_fd_pr__diode_pw2nd_05v5_nvt.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 41,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\diode_pw2nd_05v5_lvt\\sky130_fd_pr__diode_pw2nd_05v5_lvt.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 42,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\diode_pd2nw_05v5_lvt\\sky130_fd_pr__diode_pd2nw_05v5_lvt.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 43,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\parasitics\\sky130_fd_pr__model__parasitic__diode_pw2dn.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 44,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\parasitics\\sky130_fd_pr__model__parasitic__diode_ps2dn.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 45,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_g5v0d16v0\\sky130_fd_pr__pfet_g5v0d16v0__parasitic__diode_pw2dn.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 47,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pnp_05v5\\sky130_fd_pr__pnp_05v5_W0p68L0p68.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 48,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_g5v0d16v0\\sky130_fd_pr__pfet_g5v0d16v0.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 49,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_g5v0d16v0\\sky130_fd_pr__pfet_g5v0d16v0__subcircuit.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 50,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_var_lvt\\sky130_fd_pr__cap_var_lvt.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 51,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_iso_pw\\sky130_fd_pr__res_iso_pw.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 52,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_08p6x07p8_l1m1m2_noshield\\sky130_fd_pr__cap_vpp_08p6x07p8_l1m1m2_noshield_o1.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 53,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_mim.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_mim.model.spice",
+        "line": 16,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_mim_m3\\sky130_fd_pr__cap_mim_m3_1.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_mim.model.spice",
+        "line": 17,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_mim_m3\\sky130_fd_pr__cap_mim_m3_2.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 54,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_mos.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_mos.model.spice",
+        "line": 20,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_04p4x04p6_m1m2_noshield\\sky130_fd_pr__cap_vpp_04p4x04p6_m1m2_noshield_o1nhv.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_mos.model.spice",
+        "line": 21,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_04p4x04p6_m1m2_noshield\\sky130_fd_pr__cap_vpp_04p4x04p6_m1m2_noshield_o1phv.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 55,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sonos_p\\begin_of_life\\mm.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 56,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sonos_e\\begin_of_life\\mm.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 58,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\head.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 59,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_nfet_pass\\sky130_fd_pr__special_nfet_pass.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 60,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_nfet_latch\\sky130_fd_pr__special_nfet_latch.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 61,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_pfet_pass\\sky130_fd_pr__special_pfet_pass.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 62,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\special_nfet_pass_flash\\sky130_fd_pr__special_nfet_pass_flash.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 63,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_pq.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_pq.model.spice",
+        "line": 24,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_08p6x07p8_m1m2m3_shieldl1\\sky130_fd_pr__cap_vpp_08p6x07p8_m1m2m3_shieldl1.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_pq.model.spice",
+        "line": 25,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_04p4x04p6_m1m2m3_shieldl1\\sky130_fd_pr__cap_vpp_04p4x04p6_m1m2m3_shieldl1.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_pq.model.spice",
+        "line": 26,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_m1m2m3_shieldl1\\sky130_fd_pr__cap_vpp_11p5x11p7_m1m2m3_shieldl1.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_pq.model.spice",
+        "line": 27,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_l1m1m2m3_shieldm4\\sky130_fd_pr__cap_vpp_11p5x11p7_l1m1m2m3_shieldm4.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_pq.model.spice",
+        "line": 28,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_l1m1m2m3_shieldpom4\\sky130_fd_pr__cap_vpp_11p5x11p7_l1m1m2m3_shieldpom4.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_pq.model.spice",
+        "line": 29,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_06p8x06p1_l1m1m2m3_shieldpom4\\sky130_fd_pr__cap_vpp_06p8x06p1_l1m1m2m3_shieldpom4.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_pq.model.spice",
+        "line": 30,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_06p8x06p1_m1m2m3_shieldl1m4\\sky130_fd_pr__cap_vpp_06p8x06p1_m1m2m3_shieldl1m4.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 64,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 23,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_l1m1m2m3m4_shieldm5\\sky130_fd_pr__cap_vpp_11p5x11p7_l1m1m2m3m4_shieldm5.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 24,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_l1m1m2m3m4_shieldpom5\\sky130_fd_pr__cap_vpp_11p5x11p7_l1m1m2m3m4_shieldpom5.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 25,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_m1m2m3m4_shieldl1m5\\sky130_fd_pr__cap_vpp_11p5x11p7_m1m2m3m4_shieldl1m5.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 26,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_m1m4_noshield\\sky130_fd_pr__cap_vpp_11p5x11p7_m1m4_noshield.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 27,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_m1m2m3m4_shieldm5\\sky130_fd_pr__cap_vpp_11p5x11p7_m1m2m3m4_shieldm5.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 28,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_08p6x07p8_m1m2m3_shieldl1m5_floatm4\\sky130_fd_pr__cap_vpp_08p6x07p8_m1m2m3_shieldl1m5_floatm4.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 29,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_04p4x04p6_m1m2m3_shieldl1m5_floatm4\\sky130_fd_pr__cap_vpp_04p4x04p6_m1m2m3_shieldl1m5_floatm4.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 30,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_m1m2m3_shieldl1m5_floatm4\\sky130_fd_pr__cap_vpp_11p5x11p7_m1m2m3_shieldl1m5_floatm4.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 31,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p3x11p8_l1m1m2m3m4_shieldm5\\sky130_fd_pr__cap_vpp_11p3x11p8_l1m1m2m3m4_shieldm5_nhv.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 32,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p3x11p8_l1m1m2m3m4_shieldm5\\sky130_fd_pr__cap_vpp_11p3x11p8_l1m1m2m3m4_shieldm5_nhv__base.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 33,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p5x11p7_l1m1m2m3m4_shieldpom5\\sky130_fd_pr__cap_vpp_11p5x11p7_l1m1m2m3m4_shieldpom5_x.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 34,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_02p9x06p1_m1m2m3m4_shieldl1\\sky130_fd_pr__cap_vpp_02p9x06p1_m1m2m3m4_shieldl1_fingercap2.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 35,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_02p7x11p1_m1m2m3m4_shieldl1\\sky130_fd_pr__cap_vpp_02p7x11p1_m1m2m3m4_shieldl1_fingercap.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 36,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_02p7x21p1_m1m2m3m4_shieldl1\\sky130_fd_pr__cap_vpp_02p7x21p1_m1m2m3m4_shieldl1_fingercap.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 37,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_02p7x41p1_m1m2m3m4_shieldl1\\sky130_fd_pr__cap_vpp_02p7x41p1_m1m2m3m4_shieldl1_fingercap.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 38,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_02p7x06p1_m1m2m3m4_shieldl1\\sky130_fd_pr__cap_vpp_02p7x06p1_m1m2m3m4_shieldl1_fingercap.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 39,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_11p3x11p3_m1m2m3m4_shieldl1\\sky130_fd_pr__cap_vpp_11p3x11p3_m1m2m3m4_shieldl1_wafflecap.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 40,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_05p9x05p9_m1m2m3m4_shieldl1\\sky130_fd_pr__cap_vpp_05p9x05p9_m1m2m3m4_shieldl1_wafflecap.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\capacitors\\sky130_fd_pr__model__cap_vpp_only_p.model.spice",
+        "line": 41,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\cap_vpp_44p7x23p1_pol1m1m2m3m4m5_noshield\\sky130_fd_pr__cap_vpp_44p7x23p1_pol1m1m2m3m4m5_noshield.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 65,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__linear.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__linear.model.spice",
+        "line": 28,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\parasitics\\sky130_fd_pr__model__parasitic__res_po.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__linear.model.spice",
+        "line": 29,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_xhigh_po\\sky130_fd_pr__res_xhigh_po.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__linear.model.spice",
+        "line": 30,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_high_po\\sky130_fd_pr__res_high_po.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__linear.model.spice",
+        "line": 31,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_xhigh_po\\sky130_fd_pr__res_xhigh_po_0p35.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__linear.model.spice",
+        "line": 32,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_xhigh_po\\sky130_fd_pr__res_xhigh_po_0p69.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__linear.model.spice",
+        "line": 33,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_xhigh_po\\sky130_fd_pr__res_xhigh_po_1p41.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__linear.model.spice",
+        "line": 34,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_xhigh_po\\sky130_fd_pr__res_xhigh_po_2p85.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__linear.model.spice",
+        "line": 35,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_xhigh_po\\sky130_fd_pr__res_xhigh_po_5p73.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__linear.model.spice",
+        "line": 36,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_xhigh_po\\sky130_fd_pr__res_xhigh_po__base.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__linear.model.spice",
+        "line": 37,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_high_po\\sky130_fd_pr__res_high_po_0p35.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__linear.model.spice",
+        "line": 38,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_high_po\\sky130_fd_pr__res_high_po_0p69.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__linear.model.spice",
+        "line": 39,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_high_po\\sky130_fd_pr__res_high_po_1p41.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__linear.model.spice",
+        "line": 40,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_high_po\\sky130_fd_pr__res_high_po_2p85.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130_fd_pr__model__linear.model.spice",
+        "line": 41,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\res_high_po\\sky130_fd_pr__res_high_po_5p73.model.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 71,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_g5v0d10v5\\sky130_fd_pr__rf_nfet_g5v0d10v5.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 72,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_01v8_lvt\\sky130_fd_pr__rf_nfet_01v8_lvt.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 73,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_01v8\\sky130_fd_pr__rf_nfet_01v8.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 74,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_pfet_01v8\\sky130_fd_pr__rf_pfet_01v8.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 75,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_pfet_01v8_mvt\\sky130_fd_pr__rf_pfet_01v8_mvt.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\sky130.lib.spice",
+        "line": 53,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\rf.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\rf.spice",
+        "line": 3,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_01v8\\sky130_fd_pr__rf_nfet_01v8_b__tt.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_01v8\\sky130_fd_pr__rf_nfet_01v8_b__tt.corner.spice",
+        "line": 335,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_01v8\\sky130_fd_pr__rf_nfet_01v8_b.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\rf.spice",
+        "line": 4,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_01v8_lvt\\sky130_fd_pr__rf_nfet_01v8_lvt_b__tt.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_01v8_lvt\\sky130_fd_pr__rf_nfet_01v8_lvt_b__tt.corner.spice",
+        "line": 361,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_01v8_lvt\\sky130_fd_pr__rf_nfet_01v8_lvt_b.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\rf.spice",
+        "line": 5,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_g5v0d10v5\\sky130_fd_pr__rf_nfet_g5v0d10v5_b__tt.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_g5v0d10v5\\sky130_fd_pr__rf_nfet_g5v0d10v5_b__tt.corner.spice",
+        "line": 173,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_g5v0d10v5\\sky130_fd_pr__rf_nfet_g5v0d10v5_b.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\rf.spice",
+        "line": 6,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_pfet_01v8\\sky130_fd_pr__rf_pfet_01v8_b__tt.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_pfet_01v8\\sky130_fd_pr__rf_pfet_01v8_b__tt.corner.spice",
+        "line": 343,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_pfet_01v8\\sky130_fd_pr__rf_pfet_01v8_b.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\rf.spice",
+        "line": 7,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_01v8\\sky130_fd_pr__rf_nfet_01v8__mismatch.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\rf.spice",
+        "line": 8,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_01v8_lvt\\sky130_fd_pr__rf_nfet_01v8_lvt__mismatch.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\rf.spice",
+        "line": 9,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_nfet_g5v0d10v5\\sky130_fd_pr__rf_nfet_g5v0d10v5__mismatch.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\rf.spice",
+        "line": 10,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_pfet_01v8\\sky130_fd_pr__rf_pfet_01v8__mismatch.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\rf.spice",
+        "line": 11,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_pfet_01v8_mvt\\sky130_fd_pr__rf_pfet_01v8_mvt__tt_discrete.corner.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_pfet_01v8_mvt\\sky130_fd_pr__rf_pfet_01v8_mvt__tt_discrete.corner.spice",
+        "line": 86,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\pfet_01v8_mvt\\sky130_fd_pr__pfet_01v8_mvt.pm3.spice",
+        "section": null
+      },
+      {
+        "from": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\corners\\tt\\rf.spice",
+        "line": 12,
+        "to": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\cells\\rf_pfet_01v8_mvt\\sky130_fd_pr__rf_pfet_01v8_mvt__mismatch.corner.spice",
+        "section": null
+      }
+    ],
+    "conditional_statements": [],
+    "scale_declarations": [
+      {
+        "path": "C:\\FOSSEE\\eSim\\library\\sky130_fd_pr\\models\\all.spice",
+        "line": 2,
+        "value": "1.0u"
+      }
+    ],
+    "electrical_validation": false
+  },
+  "gate_text_sha256": "09b58fb7b2b1d771eeb5b3fc340306404a1cbb330735004852744761ff708474",
+  "conditions": [
+    {
+      "vdd": 1.65,
+      "temperature": 27,
+      "outcome": "state_loss_observed",
+      "states": {
+        "q_high": {
+          "outcome": "state_loss_observed",
+          "checks": {
+            "execution": true,
+            "markers": true,
+            "no_fatal": true,
+            "warnings": true,
+            "signed_domain": true,
+            "grid": true,
+            "sources": true,
+            "model_bins": true,
+            "initial_state": true,
+            "intentional_first_crossing": true
+          },
+          "metrics": {
+            "crossing_ns": 10.82049999999958,
+            "noise_at_crossing_v": 0.32999999999999996
+          },
+          "domain_excursions": [],
+          "diagnostics": {
+            "fatal_lines": [],
+            "review_lines": [
+              "Warning: no graphics interface!",
+              "Warning: m=xx on .subckt line will override multiplier m hierarchy!"
+            ],
+            "markers_present_once": true,
+            "analysis_data_row_counts": [],
+            "clear_for_automatic_continuation": false
+          },
+          "raw_sha256": "a3011e671b78e9d0e50f0537cea353477ef5c7088ade11c0cacb17d6abd6ddfc",
+          "points": 10834,
+          "end_ns": 10.82049999999958,
+          "settings": {
+            "vdd": 1.65,
+            "temperature": 27,
+            "side": "q_high"
+          },
+          "noise_v": 0.33
+        },
+        "q_low": {
+          "outcome": "state_loss_observed",
+          "checks": {
+            "execution": true,
+            "markers": true,
+            "no_fatal": true,
+            "warnings": true,
+            "signed_domain": true,
+            "grid": true,
+            "sources": true,
+            "model_bins": true,
+            "initial_state": true,
+            "intentional_first_crossing": true
+          },
+          "metrics": {
+            "crossing_ns": 10.82049999999958,
+            "noise_at_crossing_v": 0.32999999999999996
+          },
+          "domain_excursions": [],
+          "diagnostics": {
+            "fatal_lines": [],
+            "review_lines": [
+              "Warning: no graphics interface!",
+              "Warning: m=xx on .subckt line will override multiplier m hierarchy!"
+            ],
+            "markers_present_once": true,
+            "analysis_data_row_counts": [],
+            "clear_for_automatic_continuation": false
+          },
+          "raw_sha256": "6696bdeaf93c4926ed38ada8d35ba7b5a7e5a98fc2f879fedfbd48b8e6680ccc",
+          "points": 10834,
+          "end_ns": 10.82049999999958,
+          "settings": {
+            "vdd": 1.65,
+            "temperature": 27,
+            "side": "q_low"
+          },
+          "noise_v": 0.33
+        }
+      }
+    },
+    {
+      "vdd": 1.65,
+      "temperature": 70,
+      "outcome": "state_loss_observed",
+      "states": {
+        "q_high": {
+          "outcome": "state_loss_observed",
+          "checks": {
+            "execution": true,
+            "markers": true,
+            "no_fatal": true,
+            "warnings": true,
+            "signed_domain": true,
+            "grid": true,
+            "sources": true,
+            "model_bins": true,
+            "initial_state": true,
+            "intentional_first_crossing": true
+          },
+          "metrics": {
+            "crossing_ns": 10.41849999999978,
+            "noise_at_crossing_v": 0.32999999999999996
+          },
+          "domain_excursions": [],
+          "diagnostics": {
+            "fatal_lines": [],
+            "review_lines": [
+              "Warning: no graphics interface!",
+              "Warning: m=xx on .subckt line will override multiplier m hierarchy!"
+            ],
+            "markers_present_once": true,
+            "analysis_data_row_counts": [],
+            "clear_for_automatic_continuation": false
+          },
+          "raw_sha256": "6ddbd3b9f3906669b9d8a4f91583e8598108252e95215173bb95ee3e1b4bab56",
+          "points": 10432,
+          "end_ns": 10.41849999999978,
+          "settings": {
+            "vdd": 1.65,
+            "temperature": 70,
+            "side": "q_high"
+          },
+          "noise_v": 0.33
+        },
+        "q_low": {
+          "outcome": "state_loss_observed",
+          "checks": {
+            "execution": true,
+            "markers": true,
+            "no_fatal": true,
+            "warnings": true,
+            "signed_domain": true,
+            "grid": true,
+            "sources": true,
+            "model_bins": true,
+            "initial_state": true,
+            "intentional_first_crossing": true
+          },
+          "metrics": {
+            "crossing_ns": 10.41849999999978,
+            "noise_at_crossing_v": 0.32999999999999996
+          },
+          "domain_excursions": [],
+          "diagnostics": {
+            "fatal_lines": [],
+            "review_lines": [
+              "Warning: no graphics interface!",
+              "Warning: m=xx on .subckt line will override multiplier m hierarchy!"
+            ],
+            "markers_present_once": true,
+            "analysis_data_row_counts": [],
+            "clear_for_automatic_continuation": false
+          },
+          "raw_sha256": "d866e58285a10cd632ebdd26f5a64b6bc63b6f861066adf4b4fcc20636bcf91f",
+          "points": 10432,
+          "end_ns": 10.41849999999978,
+          "settings": {
+            "vdd": 1.65,
+            "temperature": 70,
+            "side": "q_low"
+          },
+          "noise_v": 0.33
+        }
+      }
+    },
+    {
+      "vdd": 1.8,
+      "temperature": 27,
+      "outcome": "retained_and_recovered",
+      "states": {
+        "q_high": {
+          "outcome": "retained_and_recovered",
+          "checks": {
+            "execution": true,
+            "markers": true,
+            "no_fatal": true,
+            "warnings": true,
+            "signed_domain": true,
+            "grid": true,
+            "sources": true,
+            "model_bins": true,
+            "initial_state": true,
+            "complete_time": true,
+            "retained_logic": true,
+            "positive_return": true,
+            "negative_return": true,
+            "baseline_return": true,
+            "positive_response": true,
+            "negative_response": true
+          },
+          "metrics": {
+            "positive_return_max_error_v": 7.993605777301127e-15,
+            "negative_return_max_error_v": 7.993605777301127e-15,
+            "baseline_return_max_error_v": 2.1466162181127402e-11,
+            "positive_response_v": 2.6312754482393785e-05,
+            "negative_response_v": 2.630871211051211e-05
+          },
+          "domain_excursions": [],
+          "diagnostics": {
+            "fatal_lines": [],
+            "review_lines": [
+              "Warning: no graphics interface!",
+              "Warning: m=xx on .subckt line will override multiplier m hierarchy!"
+            ],
+            "markers_present_once": true,
+            "analysis_data_row_counts": [
+              100044
+            ],
+            "clear_for_automatic_continuation": false
+          },
+          "raw_sha256": "d6a8e5e2c9775bb241d7ff15871ba4fd22563b78ea862b1f9aef2c78adecf1e5",
+          "points": 100044,
+          "end_ns": 100.0,
+          "settings": {
+            "vdd": 1.8,
+            "temperature": 27,
+            "side": "q_high"
+          },
+          "noise_v": 0.33
+        },
+        "q_low": {
+          "outcome": "retained_and_recovered",
+          "checks": {
+            "execution": true,
+            "markers": true,
+            "no_fatal": true,
+            "warnings": true,
+            "signed_domain": true,
+            "grid": true,
+            "sources": true,
+            "model_bins": true,
+            "initial_state": true,
+            "complete_time": true,
+            "retained_logic": true,
+            "positive_return": true,
+            "negative_return": true,
+            "baseline_return": true,
+            "positive_response": true,
+            "negative_response": true
+          },
+          "metrics": {
+            "positive_return_max_error_v": 1.9095836023552692e-14,
+            "negative_return_max_error_v": 1.9095836023552692e-14,
+            "baseline_return_max_error_v": 2.1469048760991427e-11,
+            "positive_response_v": 2.6312754483337475e-05,
+            "negative_response_v": 2.630871210468344e-05
+          },
+          "domain_excursions": [],
+          "diagnostics": {
+            "fatal_lines": [],
+            "review_lines": [
+              "Warning: no graphics interface!",
+              "Warning: m=xx on .subckt line will override multiplier m hierarchy!"
+            ],
+            "markers_present_once": true,
+            "analysis_data_row_counts": [
+              100044
+            ],
+            "clear_for_automatic_continuation": false
+          },
+          "raw_sha256": "1708643af69811d2cd38b2a35caedc5713b1171c05c7b674775d05530e2345aa",
+          "points": 100044,
+          "end_ns": 100.0,
+          "settings": {
+            "vdd": 1.8,
+            "temperature": 27,
+            "side": "q_low"
+          },
+          "noise_v": 0.33
+        }
+      }
+    },
+    {
+      "vdd": 1.8,
+      "temperature": 70,
+      "outcome": "retained_and_recovered",
+      "states": {
+        "q_high": {
+          "outcome": "retained_and_recovered",
+          "checks": {
+            "execution": true,
+            "markers": true,
+            "no_fatal": true,
+            "warnings": true,
+            "signed_domain": true,
+            "grid": true,
+            "sources": true,
+            "model_bins": true,
+            "initial_state": true,
+            "complete_time": true,
+            "retained_logic": true,
+            "positive_return": true,
+            "negative_return": true,
+            "baseline_return": true,
+            "positive_response": true,
+            "negative_response": true
+          },
+          "metrics": {
+            "positive_return_max_error_v": 1.9984014443252818e-14,
+            "negative_return_max_error_v": 2.0872192862952943e-14,
+            "baseline_return_max_error_v": 1.1040302005937974e-10,
+            "positive_response_v": 3.226457410260286e-05,
+            "negative_response_v": 3.2257089671694494e-05
+          },
+          "domain_excursions": [],
+          "diagnostics": {
+            "fatal_lines": [],
+            "review_lines": [
+              "Warning: no graphics interface!",
+              "Warning: m=xx on .subckt line will override multiplier m hierarchy!"
+            ],
+            "markers_present_once": true,
+            "analysis_data_row_counts": [
+              100044
+            ],
+            "clear_for_automatic_continuation": false
+          },
+          "raw_sha256": "612a004bd338c3001299b33ddc636a7a77fce5d5b3a8217604e51d90090aadce",
+          "points": 100044,
+          "end_ns": 100.0,
+          "settings": {
+            "vdd": 1.8,
+            "temperature": 70,
+            "side": "q_high"
+          },
+          "noise_v": 0.33
+        },
+        "q_low": {
+          "outcome": "retained_and_recovered",
+          "checks": {
+            "execution": true,
+            "markers": true,
+            "no_fatal": true,
+            "warnings": true,
+            "signed_domain": true,
+            "grid": true,
+            "sources": true,
+            "model_bins": true,
+            "initial_state": true,
+            "complete_time": true,
+            "retained_logic": true,
+            "positive_return": true,
+            "negative_return": true,
+            "baseline_return": true,
+            "positive_response": true,
+            "negative_response": true
+          },
+          "metrics": {
+            "positive_return_max_error_v": 2.7977620220553945e-14,
+            "negative_return_max_error_v": 1.9984014443252818e-14,
+            "baseline_return_max_error_v": 1.1040302005937974e-10,
+            "positive_response_v": 3.226457410820949e-05,
+            "negative_response_v": 3.225708966581031e-05
+          },
+          "domain_excursions": [],
+          "diagnostics": {
+            "fatal_lines": [],
+            "review_lines": [
+              "Warning: no graphics interface!",
+              "Warning: m=xx on .subckt line will override multiplier m hierarchy!"
+            ],
+            "markers_present_once": true,
+            "analysis_data_row_counts": [
+              100044
+            ],
+            "clear_for_automatic_continuation": false
+          },
+          "raw_sha256": "9567d903370a219f499608f8e1c4e3eb6eb68f46acd17ed16ce32469747f5b0f",
+          "points": 100044,
+          "end_ns": 100.0,
+          "settings": {
+            "vdd": 1.8,
+            "temperature": 70,
+            "side": "q_low"
+          },
+          "noise_v": 0.33
+        }
+      }
+    }
+  ],
+  "scope": "Begins at a 300 mV DC-prebiased state. Does not establish recovery from a zero-to-330 mV noise ramp. Finite waveform test only. No continuous stability, minimum failure amplitude, process variability or silicon qualification claim.",
+  "evidence_archive": {
+    "name": "SRAM_Read330_ElectricalEvidence_R1.zip",
+    "sha256": "9b4da0a0b848a1511d847182ecd6f22a6f765a8ef1e96d8f059f2f98135a9b31"
+  }
+}
