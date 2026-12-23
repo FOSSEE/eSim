@@ -1,0 +1,63 @@
+* Behavioral TPS3700 model R9, written for this project.
+* Reference: TPS3700 datasheet (SBVS187G). No manufacturer model code.
+* Package pins (DDC): 1 OUTA, 2 GND, 3 INA+, 4 INB-, 5 VDD, 6 OUTB.
+* Delay: fitted to Figure 7 at 5%, 10% and 15% overdrive, with a 2.5% point added. It is clipped outside this range.
+* Start-up threshold: 1.7999 V, so that the model works at the specified 1.8 V minimum. It turns off at 1.5 V.
+* Input current: 1 nA typical. Supply current: 5.5, 6, 6 and 7 uA at 1.8, 5, 12 and 18 V.
+* Supply current between these points and below 1.8 V is an assumption.
+* Output: 40 ohm sink, checked against the datasheet VOL limits; 1 pS when off.
+* Not modelled: load-dependent supply current, noise, clamps, damage, process and temperature.
+* Use the Gear method, order 2 (see .spiceinit).
+.subckt TPS3700_PULSE_R9 OUTA GN INA INB VDD OUTB
+VREF REF GN 1
+SA REF AS INA GN HYST
+SB REF BS INB GN HYST
+RA AS GN 1G
+RB BS GN 1G
+* Nominal 1 nA input bias above 1.8 V, smoothed near 0 V input.
+BINA INA GN I=(V(VDD,GN)>=1.8 ? 1e-9*tanh(V(INA,GN)/.01) : 0)
+BINB INB GN I=(V(VDD,GN)>=1.8 ? 1e-9*tanh(V(INB,GN)/.01) : 0)
+* Straight-line fit to the four typical supply-current values.
+BIQ VDD GN I=(V(VDD,GN)<1.8 ? 5.5e-6*max(0,V(VDD,GN))/1.8 : (V(VDD,GN)<5 ? 5.5e-6+(V(VDD,GN)-1.8)*.5e-6/3.2 : (V(VDD,GN)<12 ? 6e-6 : 6e-6+(V(VDD,GN)-12)*1e-6/6)))
+SU REF US VDD GN POWER_HYST
+RU US GN 1G
+BD DR GN V=(V(US,GN)>0.5 ? 1 : 0)
+RT DR TIMER 216404.2561333445
+CT TIMER GN 1n
+BR RESET GN V=(V(US,GN)>0.5 ? 0 : 1)
+SR TIMER GN RESET GN RESET_SW
+BRDY READY GN V=((V(US,GN)>0.5)&&(V(TIMER,GN)>0.5) ? 1 : 0)
+BDVA DVA GN V=max(.025,min(.15,(.3945-V(INA,GN))/.4))
+BDVB DVB GN V=max(.025,min(.15,(V(INB,GN)-.4)/.4))
+BTA TA GN V=(V(DVA,GN)<.05 ? 10+(V(DVA,GN)-.025)*(5.4-10)/.025 : (V(DVA,GN)<.10 ? 5.4+(V(DVA,GN)-.05)*(2.7-5.4)/.05 : 2.7+(V(DVA,GN)-.10)*(2.05-2.7)/.05))
+BTB TB GN V=(V(DVB,GN)<.05 ? 20+(V(DVB,GN)-.025)*(12.8-20)/.025 : (V(DVB,GN)<.10 ? 12.8+(V(DVB,GN)-.05)*(9.6-12.8)/.05 : 9.6+(V(DVB,GN)-.10)*(8.95-9.6)/.05))
+BQA QA GN V=(V(AS,GN)>0.5 ? 1 : 0)
+BIA GN DA I=(V(QA,GN)-V(DA,GN))/(V(QA,GN)>0.5 ? 28853.9008178 : V(TA,GN)*1e3/.6931471805599453)
+CDA DA GN 1n
+* The 1T resistors only give the timing nodes a DC path to ground.
+RDA DA GN 1T
+BQB QB GN V=(V(BS,GN)>0.5 ? 1 : 0)
+BIB GN DB I=(V(QB,GN)-V(DB,GN))/(V(QB,GN)>0.5 ? V(TB,GN)*1e3/.6931471805599453 : 14426.9504089)
+CDB DB GN 1n
+RDB DB GN 1T
+SQA REF QDA DA GN DELAY_QUANT
+RQA QDA GN 1G
+SQB REF QDB DB GN DELAY_QUANT
+RQB QDB GN 1G
+.model DELAY_QUANT SW(Ron=1 Roff=1T Vt=.5 Vh=.0001)
+BCA CA GN V=(V(VDD,GN)<0.8 ? 0 : (V(READY,GN)>0.5 ? (V(QDA,GN)>0.5 ? 0 : 1) : 1))
+BCB CB GN V=((V(READY,GN)>0.5)&&(V(QDB,GN)>0.5) ? 1 : 0)
+.model POWER_HYST SW(Ron=1 Roff=1T Vt=1.64995 Vh=.14995)
+.model RESET_SW SW(Ron=1 Roff=1T Vt=.5 Vh=0)
+BGA GN GA I=(V(CA,GN)-V(GA,GN))/(V(CA,GN)>0.5 ? 3000 : 1)
+CGA GA GN 1n
+BOA OUTA GN I=V(OUTA,GN)*(max(0,min(1,V(GA,GN)))/40+1e-12)
+COA OUTA GN 100p
+BGB GN GB I=(V(CB,GN)-V(GB,GN))/(V(CB,GN)>0.5 ? 3000 : 1)
+CGB GB GN 1n
+BOB OUTB GN I=V(OUTB,GN)*(max(0,min(1,V(GB,GN)))/40+1e-12)
+COB OUTB GN 100p
+
+.model HYST SW(Ron=1 Roff=1T Vt=.39725 Vh=.00275)
+.model OPEN_DRAIN SW(Ron=40 Roff=1T Vt=.5 Vh=0)
+.ends TPS3700_PULSE_R9
