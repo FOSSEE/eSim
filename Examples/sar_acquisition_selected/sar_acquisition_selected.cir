@@ -1,0 +1,12 @@
+* sar_acquisition_selected (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+cf pin 0 240p
+rf amp pin 27
+rs src inp 10k
+vg gate 0 PULSE(0 5 1u 1n 1n 499n 1u)
+vp vp 0 5
+vr reset 0 PULSE(5 0 .8u 1n 1n 799n 1u)
+vs src 0 PWL(0 .5 4.5u .5 4.51u 2.5 12.5u 2.5 12.51u .5 20u .5)
+xadc pin gate reset sh 0 adc_acq_eq
+xamp inp amp vp 0 amp opa320_esim
+.end
