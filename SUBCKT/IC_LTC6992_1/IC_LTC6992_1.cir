@@ -1,0 +1,10 @@
+* IC_LTC6992_1 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+c1 out 0 5p
+r1 set 0 200k
+r2 out 0 5k
+v1 vdd 0 3.3
+v2 mod 0 0.5
+v3 div 0 0
+x1 mod 0 set div vdd out LTC6992_1_R8
+.end
