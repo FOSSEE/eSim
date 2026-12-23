@@ -1,0 +1,27 @@
+* photodiode_tia_vendor_dc (esim netlist via kicad-cli kicadxml)
+
+.include bpw34_eq.sub
+.include opa380_esim.sub
+cf sum out 0.47p
+cl out ref 50p
+cstray sum out 0.2p
+rf sum out 1meg
+rl out ref 2k
+vbias vdet ref 5
+vcc vcc 0 5
+vopt p_w 0 150n
+vref ref 0 2.5
+xamp ref sum vcc 0 out opa380_esim
+xpd sum vdet p_w bpw34_eq
+.dc vopt 0e-00 2.5e-06 0.05e-06
+
+* Control Statements 
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+.endc
+.end

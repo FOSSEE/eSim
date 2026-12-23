@@ -1,0 +1,14 @@
+* photodiode_tia_vendor_dc (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+cf sum out 0.47p
+cl out ref 50p
+cstray sum out 0.2p
+rf sum out 1Meg
+rl out ref 2k
+vbias vdet ref 5
+vcc vcc 0 5
+vopt p_w 0 150n
+vref ref 0 2.5
+xamp ref sum vcc 0 out opa380_esim
+xpd sum vdet p_w bpw34_eq
+.end
