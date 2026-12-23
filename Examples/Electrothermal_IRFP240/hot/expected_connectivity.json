@@ -1,0 +1,223 @@
+{
+  "vbus": [
+    "supply",
+    "0",
+    "100.0"
+  ],
+  "rfeed": [
+    "supply",
+    "feed",
+    ".001"
+  ],
+  "resr": [
+    "feed",
+    "cap",
+    ".02"
+  ],
+  "cdc": [
+    "cap",
+    "0",
+    "100u"
+  ],
+  "lbus": [
+    "feed",
+    "loop",
+    "20n"
+  ],
+  "rbus": [
+    "loop",
+    "bus",
+    ".02"
+  ],
+  "vdl": [
+    "bus",
+    "dl",
+    "0"
+  ],
+  "ld": [
+    "dl",
+    "d",
+    "5n"
+  ],
+  "ls": [
+    "s",
+    "sr",
+    "13n"
+  ],
+  "rsource": [
+    "sr",
+    "sw",
+    ".005"
+  ],
+  "rg": [
+    "drive",
+    "gr",
+    "9.1"
+  ],
+  "lg": [
+    "gr",
+    "gm",
+    "10n"
+  ],
+  "vgsense": [
+    "gm",
+    "g",
+    "0"
+  ],
+  "vdh": [
+    "sw",
+    "dhlead",
+    "0"
+  ],
+  "ldh": [
+    "dhlead",
+    "dh",
+    "5n"
+  ],
+  "xmfwd": [
+    "dh",
+    "sh",
+    "sh",
+    "irfp240_buck_freewheel_r3"
+  ],
+  "lsh": [
+    "sh",
+    "0",
+    "13n"
+  ],
+  "lout": [
+    "sw",
+    "lout",
+    "500u"
+  ],
+  "rwind": [
+    "lout",
+    "out",
+    ".05"
+  ],
+  "roesr": [
+    "out",
+    "cout",
+    ".02"
+  ],
+  "cout": [
+    "cout",
+    "0",
+    "220u"
+  ],
+  "rload": [
+    "out",
+    "0",
+    "3"
+  ],
+  "vramp": [
+    "rampclock",
+    "0",
+    "PULSE(0 1 1u 49.99u 10n 0 50u)"
+  ],
+  "vlogic": [
+    "logic",
+    "0",
+    "1"
+  ],
+  "rpull": [
+    "logic",
+    "enable",
+    "1k"
+  ],
+  "xprotect": [
+    "enable",
+    "sense",
+    "buck_thermal_hysteresis_r3"
+  ],
+  "bbuffer": [
+    "buffer",
+    "0",
+    "V=v(tj)"
+  ],
+  "rsense": [
+    "buffer",
+    "sense",
+    "1"
+  ],
+  "csense": [
+    "sense",
+    "0",
+    "1m IC=94"
+  ],
+  "css": [
+    "softstart",
+    "0",
+    "1m IC=1"
+  ],
+  "rssleak": [
+    "softstart",
+    "0",
+    "1g"
+  ],
+  "bss": [
+    "0",
+    "softstart",
+    "I=.2*min(1,max(0,(time-1u)/10n))*min(1,max(0,v(enable)))"
+  ],
+  "xsreset": [
+    "softstart",
+    "0",
+    "logic",
+    "enable",
+    "buck_integrated_reset_r3"
+  ],
+  "bpwm": [
+    "pwm",
+    "0",
+    "V=min(1,max(0,(time-1u)/10n))*(10*tanh(100*(.5*min(1,max(0,v(softstart)))-v(rampclock)-.0001))/2+5)"
+  ],
+  "bcmd": [
+    "cmd",
+    "0",
+    "V=v(enable)*v(pwm)"
+  ],
+  "redge": [
+    "cmd",
+    "gatecmd",
+    "1"
+  ],
+  "cedge": [
+    "gatecmd",
+    "0",
+    "4.55n"
+  ],
+  "bdrive": [
+    "drive",
+    "sw",
+    "V=v(gatecmd)"
+  ],
+  "xth": [
+    "tj",
+    "tc",
+    "irfp240_thermal_ladder_r3"
+  ],
+  "vamb": [
+    "ambient",
+    "0",
+    "25.0"
+  ],
+  "rcool": [
+    "tc",
+    "ambient",
+    "3"
+  ],
+  "ccase": [
+    "tc",
+    "0",
+    ".2"
+  ],
+  "xmpower": [
+    "d",
+    "g",
+    "s",
+    "tj",
+    "tc",
+    "irfp240_buck_integrated_power_r3"
+  ]
+}
