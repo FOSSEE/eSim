@@ -1,0 +1,4 @@
+set filetype=ascii
+set enable_noisy_r
+set noaskquit
+option method=gear maxord=2 temp=25 reltol=1e-5 abstol=1e-15 vntol=1e-9 gmin=1e-16

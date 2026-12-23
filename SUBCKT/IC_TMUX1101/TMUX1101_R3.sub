@@ -1,0 +1,69 @@
+* R3: GN is an ordinary subcircuit node; GND is a reserved ngspice global-ground alias.
+* TMUX1101_R3 original empirical behavioral model. Physical pins D S GN SEL VDD.
+* Typical-curve approximation, not vendor code. See the README for scope.
+.subckt TMUX1101_R3 D S GN SEL VDD
+.func sm(x) {0.5*(x+sqrt(x*x+0.0001))}
+.func clip(x) {min(1,max(0,x))}
+.func rc0(x) {8+(45)*(x-(0))+(40)*sm(x-(0.2))+(15)*sm(x-(0.4))+(-15)*sm(x-(0.6))+(-47.5)*sm(x-(0.8))+(-27.5)*sm(x-(0.88))+(-960)*sm(x-(0.93))+(625)*sm(x-(0.98))+(275)*sm(x-(1.02))}
+.func rc1(x) {5.5+(19)*(x-(0))+(34.5)*sm(x-(0.2))+(46.5)*sm(x-(0.4))+(-20)*sm(x-(0.6))+(-34.5454545455)*sm(x-(0.8))+(-20.4545454545)*sm(x-(0.91))+(-305)*sm(x-(0.95))+(-220)*sm(x-(1))+(432.142857143)*sm(x-(1.06))+(51.1904761905)*sm(x-(1.2))}
+.func rc2(x) {4.2+(6.5)*(x-(0))+(8.5)*sm(x-(0.2))+(27.5)*sm(x-(0.4))+(37.5)*sm(x-(0.6))+(-13.3333333333)*sm(x-(0.8))+(-26.6666666667)*sm(x-(0.95))+(-60)*sm(x-(1))+(-322.857142857)*sm(x-(1.05))+(205.357142857)*sm(x-(1.12))+(120)*sm(x-(1.2))+(12.9545454545)*sm(x-(1.4))}
+.func rc3(x) {3.2+(2.5)*(x-(0))+(2)*sm(x-(0.2))+(6.5)*sm(x-(0.4))+(15)*sm(x-(0.6))+(27.3333333333)*sm(x-(0.8))+(-13.3333333333)*sm(x-(0.95))+(-36)*sm(x-(1.05))+(-86)*sm(x-(1.1))+(12)*sm(x-(1.2))+(52.5)*sm(x-(1.3))+(13.125)*sm(x-(1.5))}
+.func rc4(x) {2.05+(1.6)*(x-(0))+(0.7)*sm(x-(0.5))+(-0.3)*sm(x-(1))+(-2.1)*sm(x-(1.2))+(1.3)*sm(x-(1.4))+(-4)*sm(x-(1.75))+(0.2)*sm(x-(2))+(1.1)*sm(x-(2.5))}
+.func rc5(x) {1.85+(0.9)*(x-(0))+(0.8)*sm(x-(0.5))+(0.05)*sm(x-(1))+(-2.01666666667)*sm(x-(1.2))+(0.866666666667)*sm(x-(1.5))+(0.4)*sm(x-(1.8))+(-3.125)*sm(x-(2.1))+(0.825)*sm(x-(2.5))+(0.466666666667)*sm(x-(3))}
+.func rc6(x) {1.72+(0.96)*(x-(0))+(0.206666666667)*sm(x-(0.5))+(-1.5)*sm(x-(1.1))+(0.708333333333)*sm(x-(1.4))+(0.625)*sm(x-(1.8))+(-2.28571428571)*sm(x-(2.15))+(-0.0142857142857)*sm(x-(2.5))+(0.744444444444)*sm(x-(3))}
+.func rc7(x) {1.45+(0.5)*(x-(0))+(0.0625)*sm(x-(0.5))+(-0.8225)*sm(x-(1.3))+(0.374285714286)*sm(x-(1.8))+(0.552380952381)*sm(x-(2.5))+(-1.36666666667)*sm(x-(3.1))+(0.14)*sm(x-(3.5))+(0.12)*sm(x-(4))}
+.func rc8(x) {1.35+(0.383333333333)*(x-(0))+(0.0166666666667)*sm(x-(0.6))+(-0.58)*sm(x-(1.3))+(0.196666666667)*sm(x-(1.8))+(0.2)*sm(x-(2.4))+(0.365151515152)*sm(x-(3))+(-1.11515151515)*sm(x-(3.55))+(0.113333333333)*sm(x-(4))}
+.func rc9(x) {1.3+(0.25)*(x-(0))+(0.0625)*sm(x-(0.6))+(-0.5125)*sm(x-(1.4))+(0.2)*sm(x-(2))+(0.2)*sm(x-(2.8))+(0.3)*sm(x-(3.4))+(-0.86)*sm(x-(4))+(0.03)*sm(x-(4.5))}
+.func ron(v,p) {p<1.32 ? (rc0(min(v,1.08))+(rc1(min(v,1.32))-rc0(min(v,1.08)))*clip((p-1.08)/0.24)) : p<1.62 ? (rc1(min(v,1.32))+(rc2(min(v,1.62))-rc1(min(v,1.32)))*clip((p-1.32)/0.3)) : p<1.98 ? (rc2(min(v,1.62))+(rc3(min(v,1.98))-rc2(min(v,1.62)))*clip((p-1.62)/0.36)) : p<3.0 ? (rc3(min(v,1.98))+(rc4(min(v,3.0))-rc3(min(v,1.98)))*clip((p-1.98)/1.02)) : p<3.3 ? (rc4(min(v,3.0))+(rc5(min(v,3.3))-rc4(min(v,3.0)))*clip((p-3.0)/0.3)) : p<3.63 ? (rc5(min(v,3.3))+(rc6(min(v,3.63))-rc5(min(v,3.3)))*clip((p-3.3)/0.33)) : p<4.5 ? (rc6(min(v,3.63))+(rc7(min(v,4.5))-rc6(min(v,3.63)))*clip((p-3.63)/0.87)) : p<5.0 ? (rc7(min(v,4.5))+(rc8(min(v,5.0))-rc7(min(v,4.5)))*clip((p-4.5)/0.5)) : p<5.5 ? (rc8(min(v,5.0))+(rc9(min(v,5.5))-rc8(min(v,5.0)))*clip((p-5.0)/0.5)) : rc9(min(v,5.5))}
+.func tfac(x) {0.72+(0.00430769230769)*(x-(-40))+(-0.00130769230769)*max(x-(25),0)+(0.002)*max(x-(85),0)}
+.func thresh(x) {0.66+(0)*(x-(1.08))+(0.358333333333)*max(x-(1.2),0)+(-0.225)*max(x-(1.8),0)+(-0.071568627451)*max(x-(3.3),0)+(-0.0617647058824)*max(x-(5),0)}
+.func tdelay(x) {7e-08+(-1.25e-07)*(x-(1.08))+(7.5e-08)*max(x-(1.2),0)+(4.26666666667e-08)*max(x-(1.8),0)+(6.1568627451e-09)*max(x-(3.3),0)+(1.17647058824e-09)*max(x-(5),0)}
+.func q33(x) {1+(-3)*(x-(0))+(1)*sm(x-(0.5))+(0.4)*sm(x-(1))+(0.6)*sm(x-(1.5))+(4.33333333333)*sm(x-(1.7))+(-4.7619047619)*sm(x-(1.85))+(-0.571428571429)*sm(x-(2.2))+(-0.2)*sm(x-(2.8))}
+.func q5(x) {1+(-2.8)*(x-(0))+(0.6)*sm(x-(0.5))+(-0.8)*sm(x-(1))+(1)*sm(x-(1.5))+(1.6)*sm(x-(2))+(2.06666666667)*sm(x-(2.5))+(-3.46666666667)*sm(x-(2.8))+(-1.05714285714)*sm(x-(3.3))+(-0.0428571428571)*sm(x-(4))}
+.func qlo(x) {1+(-2.6)*(x-(0))+(1.2)*sm(x-(0.5))+(-0.475)*sm(x-(1))+(0.833333333333)*sm(x-(1.32))}
+.func idd33(x) {0+(0)*(x-(0))+(15)*sm(x-(0.5))+(95)*sm(x-(0.7))+(625.294117647)*sm(x-(0.9))+(-1885.29411765)*sm(x-(1.07))+(1153.07692308)*sm(x-(1.15))+(-13.0769230769)*sm(x-(1.8))+(-82)*sm(x-(2))+(-8)*sm(x-(2.25))+(100)*sm(x-(2.6))}
+.func idd5(x) {0+(0)*(x-(0))+(16.6666666667)*sm(x-(0.5))+(208.333333333)*sm(x-(0.8))+(1725)*sm(x-(1))+(-8910)*sm(x-(1.2))+(6992)*sm(x-(1.25))+(-32.6666666667)*sm(x-(1.5))+(-17.3333333333)*sm(x-(3))+(-115.333333333)*sm(x-(3.5))+(0)*sm(x-(3.8))+(93.3333333333)*sm(x-(4.1))+(40)*sm(x-(4.35))}
+.func leakoffT(x) {1+(0)*(x-(-40))+(0.0285714285714)*max(x-(25),0)+(0.371428571429)*max(x-(60),0)+(4.1)*max(x-(80),0)+(2.7)*max(x-(100),0)}
+.func leakonT(x) {5+(0)*(x-(-40))+(0.0285714285714)*max(x-(25),0)+(0.421428571429)*max(x-(60),0)+(5.3)*max(x-(80),0)+(5.05)*max(x-(100),0)}
+.func iddT(x) {1+(0)*(x-(-40))+(0)*max(x-(25),0)+(0.15)*max(x-(60),0)+(0.4)*max(x-(80),0)+(0.25)*max(x-(100),0)}
+
+Bp p GN V={min(5.5,max(1.08,V(VDD,GN)))}
+* Below valid supply, numerical gate-disable is only a convention, not powered-off isolation evidence.
+Bcmd cmd GN V={V(VDD,GN)>=1.08 && V(SEL,GN)>thresh(V(p,GN)) ? 1 : 0}
+Rdelay cmd ctl R={tdelay(V(p,GN))/0.69314718056/1p} noisy=0
+Cdelay ctl GN 1p
+Bstate state GN V={0.5*(1+tanh((V(ctl,GN)-0.5)/0.001))}
+Bcm cm GN V={min(V(p,GN),max(0,(V(D,GN)+V(S,GN))/2))}
+Brc0 rc0 GN V={rc0(min(V(cm,GN),1.08))}
+Brc1 rc1 GN V={rc1(min(V(cm,GN),1.32))}
+Brc2 rc2 GN V={rc2(min(V(cm,GN),1.62))}
+Brc3 rc3 GN V={rc3(min(V(cm,GN),1.98))}
+Brc4 rc4 GN V={rc4(min(V(cm,GN),3))}
+Brc5 rc5 GN V={rc5(min(V(cm,GN),3.3))}
+Brc6 rc6 GN V={rc6(min(V(cm,GN),3.63))}
+Brc7 rc7 GN V={rc7(min(V(cm,GN),4.5))}
+Brc8 rc8 GN V={rc8(min(V(cm,GN),5))}
+Brc9 rc9 GN V={rc9(min(V(cm,GN),5.5))}
+Bron rr GN V={max(0.1,(V(p,GN)<1.32 ? (V(rc0,GN)+(V(rc1,GN)-V(rc0,GN))*clip((V(p,GN)-1.08)/0.24)) : V(p,GN)<1.62 ? (V(rc1,GN)+(V(rc2,GN)-V(rc1,GN))*clip((V(p,GN)-1.32)/0.3)) : V(p,GN)<1.98 ? (V(rc2,GN)+(V(rc3,GN)-V(rc2,GN))*clip((V(p,GN)-1.62)/0.36)) : V(p,GN)<3 ? (V(rc3,GN)+(V(rc4,GN)-V(rc3,GN))*clip((V(p,GN)-1.98)/1.02)) : V(p,GN)<3.3 ? (V(rc4,GN)+(V(rc5,GN)-V(rc4,GN))*clip((V(p,GN)-3)/0.3)) : V(p,GN)<3.63 ? (V(rc5,GN)+(V(rc6,GN)-V(rc5,GN))*clip((V(p,GN)-3.3)/0.33)) : V(p,GN)<4.5 ? (V(rc6,GN)+(V(rc7,GN)-V(rc6,GN))*clip((V(p,GN)-3.63)/0.87)) : V(p,GN)<5 ? (V(rc7,GN)+(V(rc8,GN)-V(rc7,GN))*clip((V(p,GN)-4.5)/0.5)) : V(p,GN)<5.5 ? (V(rc8,GN)+(V(rc9,GN)-V(rc8,GN))*clip((V(p,GN)-5)/0.5)) : V(rc9,GN))*tfac(min(125,max(-40,temper))))}
+Rchannel D S R={1/(clip(V(state,GN))/max(0.1,V(rr,GN))+1e-15)} noisy=1
+* Leakage sign is a realizable selected nominal direction, not a guaranteed sign.
+BleakD D GN I={1p*(leakoffT(min(125,max(-40,temper)))*(1-clip(V(state,GN)))+0.5*leakonT(min(125,max(-40,temper)))*clip(V(state,GN)))*(1+clip((V(p,GN)-3.3)/1.7))}
+BleakS S GN I={1p*(leakoffT(min(125,max(-40,temper)))*(1-clip(V(state,GN)))+0.5*leakonT(min(125,max(-40,temper)))*clip(V(state,GN)))*(1+clip((V(p,GN)-3.3)/1.7))}
+Cfeed D S 2.5p
+Ecs cs_copy GN S GN 1
+Ccs cs_copy GN 1p
+Bcs S GN I={-(3.5+5*clip(V(state,GN)))*I(Ecs)}
+Ecd cd_copy GN D GN 1
+Ccd cd_copy GN 1p
+Bcd D GN I={-(7.5+clip(V(state,GN)))*I(Ecd)}
+Cin SEL GN 1p
+Rq state q 1k noisy=0
+Cqstate q GN 2p
+Eq q_copy GN q GN 1
+Cqc q_copy GN 1p
+* Modulated coupling current avoids an unwanted DC dQ/dV capacitance term.
+BqD D GN I={-(q33(min(3.3,max(0,V(S,GN))))*(1-clip((V(p,GN)-3.3)/1.7))+q5(min(5,max(0,V(S,GN))))*clip((V(p,GN)-3.3)/1.7))*I(Eq)}
+BqS S GN I={-(q33(min(3.3,max(0,V(D,GN))))*(1-clip((V(p,GN)-3.3)/1.7))+q5(min(5,max(0,V(D,GN))))*clip((V(p,GN)-3.3)/1.7))*I(Eq)}
+Bisel SEL GN I={5n*tanh(V(SEL,GN)/0.05)}
+Bidd VDD GN I={clip(V(VDD,GN)/1.08)*((1n+1n*clip((V(p,GN)-1.8)/1.5)+1n*clip((V(p,GN)-3.3)/1.7))*iddT(min(125,max(-40,temper)))+1u*max(0,idd33(min(5.5,max(0,V(SEL,GN))))*(1-clip((V(p,GN)-3.3)/1.7))+idd5(min(5.5,max(0,V(SEL,GN))))*clip((V(p,GN)-3.3)/1.7))))}
+.ends TMUX1101_R3
