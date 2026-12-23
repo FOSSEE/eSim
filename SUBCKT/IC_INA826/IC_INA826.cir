@@ -1,0 +1,11 @@
+* IC_INA826 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+en inn 0 diff 0 -0.5
+ep inp 0 diff 0 0.5
+rg rgm rgp 5488.888888888889
+rl out 0 10k
+xu1 inp inn rgp rgm vdd vss out 0 INA826
+vd diff 0 DC 0 AC 1
+vn vss 0 -15
+vp vdd 0 15
+.end

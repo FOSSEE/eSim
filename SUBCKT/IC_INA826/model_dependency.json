@@ -1,0 +1,13 @@
+{
+  "project": "IC_INA826",
+  "description": "INA826",
+  "references": {
+    "xu1": "INA826"
+  },
+  "model_folder": "INA826",
+  "required_file": "INA826.sub",
+  "sha256": "350ea59e977e5749f7ae614d84c79647f21584b8e0019e9e98b292c34e36851f",
+  "manufacturer_page": "https://www.ti.com/product/INA826",
+  "vendor_archive_id": "SBOMC48",
+  "vendor_archive_member": "ina826.lib"
+}
