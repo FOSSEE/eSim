@@ -275,6 +275,7 @@ def _fetch_model_names() -> list:
 
 
 class ModelFetchWorker(QThread):
+    error_signal = pyqtSignal(str)
     result_signal = pyqtSignal(list)
 
     def run(self):
@@ -285,8 +286,8 @@ class ModelFetchWorker(QThread):
             _refresh_model_cache()
 
             self.result_signal.emit(names if names else [])
-        except Exception:
-            self.result_signal.emit([])
+        except Exception as exc:
+            self.error_signal.emit(str(exc))
 
 
 # ── Model Pull Worker ─────────────────────────────────────────────────────────

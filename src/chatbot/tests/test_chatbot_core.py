@@ -894,7 +894,32 @@ class TestUtilityFunctions(unittest.TestCase):
 # ===========================================================================
 # ENTRY POINT
 # ===========================================================================
- 
+
+
+
+class TestRecognizedErrorSolutionResponse(unittest.TestCase):
+    def setUp(self):
+        _reset_globals()
+        _mock_get_error_sol.reset_mock()
+        _mock_run_ollama.reset_mock()
+        _mock_search.reset_mock()
+
+    def test_recognized_error_returns_predefined_fixes(self):
+        _mock_get_error_sol.return_value = {
+            'description': 'Singular matrix detected',
+            'severity': 'high',
+            'fixes': ['Check for floating nodes.', 'Add a suitable ground reference.'],
+            'eSim_command': 'Inspect the circuit connections.',
+        }
+        with patch.object(core, 'answer_with_rag_fallback') as rag_fallback:
+            result = core.handle_esim_question('singular matrix error', {}, history=[])
+        self.assertIn('Singular matrix detected', result)
+        self.assertIn('high', result)
+        self.assertIn('Check for floating nodes.', result)
+        self.assertIn('Add a suitable ground reference.', result)
+        self.assertIn('Inspect the circuit connections.', result)
+        rag_fallback.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
- 

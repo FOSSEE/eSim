@@ -73,6 +73,7 @@ class Application(QtWidgets.QMainWindow):
         self.obj_appconfig = Appconfig()
         self.obj_validation = Validation()
         self.chatbot_window = ChatbotGUI()
+        self.chatbot_window.dock_area = self.obj_Mainview.obj_dockarea
         # Initialize all widget
         self.setCentralWidget(self.obj_Mainview)
         self.initToolBar()
