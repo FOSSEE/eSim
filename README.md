@@ -312,7 +312,7 @@ src/
 | `PyQt6` | ≥ 6.5.0 | GUI framework |
 | `matplotlib` | 3.7.5 | Waveform plotting |
 | `numpy` | 1.24.4 | Numerical computation |
-| `scipy` | 1.10.1 | Scientific computing |
+| `scipy` | ≥ 1.11 | Scientific computing |
 | `pillow` | 12.2.0 | Image processing |
 | `hdlparse` | 1.0.4 | HDL file parsing |
 | `watchdog` | 4.0.2 | File system monitoring |

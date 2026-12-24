@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "netlist": "Twin_T_Notch.cir.out",
+  "fast_netlist": "Twin_T_Notch_ideal.cir.out",
+  "output": "out",
+  "reference": "in",
+  "sweep": {"start": 0.5, "stop": 100.5, "points": 201},
+  "parts": [
+    {"name": "r1", "vary": true, "series": "E24", "low": 1000.0, "high": 1000000.0, "tolerance": 0.01, "distribution": "uniform"},
+    {"name": "r2", "vary": true, "series": "E24", "low": 1000.0, "high": 1000000.0, "tolerance": 0.01, "distribution": "uniform"},
+    {"name": "c3", "vary": true, "series": "E12", "low": 1e-09, "high": 1e-06, "tolerance": 0.05, "distribution": "uniform"},
+    {"name": "c1", "vary": true, "series": "E12", "low": 1e-09, "high": 1e-06, "tolerance": 0.05, "distribution": "uniform"},
+    {"name": "c2", "vary": true, "series": "E12", "low": 1e-09, "high": 1e-06, "tolerance": 0.05, "distribution": "uniform"},
+    {"name": "r3", "vary": true, "series": "E24", "low": 1000.0, "high": 1000000.0, "tolerance": 0.01, "distribution": "uniform"},
+    {"name": "r5", "vary": true, "series": "E24", "low": 1000.0, "high": 100000.0, "tolerance": 0.01, "distribution": "uniform"},
+    {"name": "r6", "vary": true, "series": "E24", "low": 1000.0, "high": 100000.0, "tolerance": 0.01, "distribution": "uniform"}
+  ],
+  "specs": [
+    {"name": "Hum removed", "kind": "band_max_db", "low": 49.5, "high": 50.5, "comparison": "<=", "limit": -20.0, "scale": 1.0},
+    {"name": "Heartbeat kept", "kind": "band_min_db", "low": 0.5, "high": 40.0, "comparison": ">=", "limit": -3.0, "scale": 1.0},
+    {"name": "No peaking (don't make anything louder)", "kind": "band_max_db", "low": 0.5, "high": 40.0, "comparison": "<=", "limit": 3.0, "scale": 1.0}
+  ],
+  "seed": 0
+}
