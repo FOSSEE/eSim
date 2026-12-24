@@ -433,6 +433,18 @@ class Application(QtWidgets.QMainWindow):
             "Model Editor (Ctrl+M) - Create or edit SPICE models")
         self.model.triggered.connect(self.open_modelEditor)
 
+        # Design Lab: batch simulation with SciPy analyses on top (standard
+        # part selection, pass rate under tolerance, tolerance drivers).
+        self.designlab = QtGui.QAction(
+            create_rounded_icon(paths.image_path('designlab.png')),
+            'Design Lab', self
+        )
+        self.designlab.setShortcut("Ctrl+L")
+        self.designlab.setToolTip(
+            "Design Lab (Ctrl+L) - Find standard parts, estimate how many "
+            "builds pass, see which tolerance matters")
+        self.designlab.triggered.connect(self.open_designLab)
+
         self.subcircuit = QtGui.QAction(
             create_rounded_icon(paths.image_path('subckt.png')),
             'Subcircuit', self
@@ -509,6 +521,7 @@ class Application(QtWidgets.QMainWindow):
         self.lefttoolbar.addWidget(_rail_caption("SIMULATE"))
         self.lefttoolbar.addAction(self.conversion)
         self.lefttoolbar.addAction(self.ngspice)
+        self.lefttoolbar.addAction(self.designlab)
         self.lefttoolbar.addSeparator()
         self.lefttoolbar.addWidget(_rail_caption("MODEL"))
         self.lefttoolbar.addAction(self.model)
@@ -608,6 +621,7 @@ class Application(QtWidgets.QMainWindow):
         tools_menu.addAction(self.kicad)
         tools_menu.addAction(self.conversion)
         tools_menu.addAction(self.ngspice)
+        tools_menu.addAction(self.designlab)
         tools_menu.addSeparator()
         tools_menu.addAction(self.model)
         tools_menu.addAction(self.subcircuit)
@@ -623,7 +637,8 @@ class Application(QtWidgets.QMainWindow):
         # The rail's rounded photo-style icons look butchered shrunk into 16px
         # menu rows, so hide them in the menu only -- the toolbar still shows
         # them (toolbar icon visibility is independent of this flag).
-        for act in (self.kicad, self.conversion, self.ngspice, self.model,
+        for act in (self.kicad, self.conversion, self.ngspice,
+                    self.designlab, self.model,
                     self.subcircuit, self.makerchip, self.nghdl,
                     self.omedit, self.omoptim, self.conToeSim):
             act.setIconVisibleInMenu(False)
@@ -1201,6 +1216,36 @@ class Application(QtWidgets.QMainWindow):
                                                + str(e))
         else:
             self._set_sim_status("failed")
+
+    def open_designLab(self):
+        """Open the Design Lab dock for the current project.
+
+        Design Lab reads the project's Ngspice netlist, so the schematic
+        has to be converted first; with no project open, or no netlist,
+        the user is told which step is missing.
+        """
+        projDir = self.obj_appconfig.current_project["ProjectName"]
+        if projDir is None:
+            self.msg = Dialogs.make_error_message(self)
+            self.msg.setModal(True)
+            self.msg.setWindowTitle("Error Message")
+            self.msg.showMessage(
+                'Please select the project first.'
+                ' Either create new project or open existing project')
+            self.msg.exec()
+            return
+        projName = self.obj_appconfig.get_proj_stem()
+        netlist = os.path.join(projDir, projName + ".cir.out")
+        if not os.path.isfile(netlist):
+            self.msg = Dialogs.make_error_message(self)
+            self.msg.setModal(True)
+            self.msg.setWindowTitle("Error Message")
+            self.msg.showMessage(
+                'Netlist file (*.cir.out) not found. Convert the KiCad'
+                ' schematic to Ngspice first.')
+            self.msg.exec()
+            return
+        self.obj_Mainview.obj_dockarea.designLabEditor(projDir, projName)
 
     def open_ngspice(self):
         """This Function execute ngspice on current project."""

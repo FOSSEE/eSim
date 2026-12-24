@@ -1236,6 +1236,53 @@ class DockArea(QtWidgets.QMainWindow):
         if wave_is_full and not handed:
             go_fullscreen(source_dock)
 
+    def designLabEditor(self, projDir, projStem=None):
+        """Open the Design Lab dock for a project (one per project).
+
+        ``projStem`` is the project's own name: its netlist is
+        ``<projStem>.cir.out`` whatever the folder is called."""
+        # Imported here, not at module top: Design Lab pulls in Matplotlib
+        # and, once an analysis runs, SciPy. See the note at the imports.
+        from designLab.dock import DesignLabPanel
+
+        projName = os.path.basename(projDir)
+        dockName = f'DesignLab-{projName}-'
+        existing = self._live_tool_dock('design_lab', projDir)
+        if existing is not None:
+            self._focus_dock(existing)
+            return
+
+        self.designLabWidget = QtWidgets.QWidget()
+        panel = DesignLabPanel(projDir, stem=projStem)
+        self.designLabLayout = QtWidgets.QVBoxLayout()
+        # The panel sets its own margins.
+        self.designLabLayout.setContentsMargins(0, 0, 0, 0)
+        self.designLabLayout.addWidget(panel)
+        self.designLabWidget.setLayout(self.designLabLayout)
+
+        title = dockName + str(self._count)
+        self._docks[title] = QtWidgets.QDockWidget(title)
+        self.apply_fullscreen_feature(self._docks[title],
+                                      self.designLabWidget)
+        # A scroll area makes the page it is given fill its own
+        # background, which would hide the card behind it and leave the
+        # chart as a lighter rectangle on a darker page.
+        self.designLabWidget.setAutoFillBackground(False)
+        self.addDockWidget(QtCore.Qt.DockWidgetArea.TopDockWidgetArea,
+                           self._docks[title])
+        self.tabifyDockWidget(self._docks['Welcome'], self._docks[title])
+        self._register_tool_dock('design_lab', projDir,
+                                 self._docks[title], panel)
+        self._docks[title].setVisible(True)
+        self._docks[title].setFocus()
+        self._docks[title].raise_()
+
+        temp = self.obj_appconfig.current_project['ProjectName']
+        if temp:
+            self.obj_appconfig.dock_dict.setdefault(temp, []).append(
+                self._docks[title])
+        self._count = self._count + 1
+
     def modelicaEditor(self, projDir):
         """This function sets up the UI for ngspice to modelica conversion."""
         from ngspicetoModelica.ModelicaUI import OpenModelicaEditor

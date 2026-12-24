@@ -38,8 +38,9 @@ AC format (differs from Transient/DC):
     real_part,\timaginary_part
   The real_part has a trailing comma (ngspice artifact).
   Example: 0\t1.0e+03\t9.96e+00,\t-4.50e+00\t
-  Only the real part is stored; the imaginary part is discarded,
-  matching the original implementation behaviour.
+  Both are read.  `y` holds the real parts, as it always has, and
+  `y_imag` the imaginary parts, so magnitude and phase are available
+  through complex_values(), magnitude() and phase_degrees().
 
 Performance note (vectorized rewrite):
   The structural scan (group/page-break detection) stays a cheap per-line
@@ -68,7 +69,8 @@ def _block_to_array(rows: List[str], usecols: Tuple[int, ...],
 
     `rows` are verbatim file lines (each still ending in '\\n') that start
     with a digit.  `usecols` selects the x column and the wanted node
-    columns (real parts only, for AC).  Returns shape (n_rows, len(usecols)).
+    columns (for AC, the real and imaginary column of every node).  Returns
+    shape (n_rows, len(usecols)).
 
     Fast path: one np.loadtxt over the joined block.  The trailing tab on
     every ngspice row produces an extra empty field that `usecols` simply
@@ -118,6 +120,12 @@ class DataExtraction:
         self.data: List[str] = []       # kept for backward compat
         self.analysisType: int = self.TRANSIENT_ANALYSIS
         self.dec: int = 0
+        # Imaginary parts of an AC result, aligned index-for-index with
+        # `self.y` (which keeps the real parts, as it always has).  Empty for
+        # transient and DC runs.  Read them through complex_values(),
+        # magnitude() and phase_degrees().
+        self.y_imag: List[np.ndarray] = []
+        self._last_imag: List[np.ndarray] = []
 
     def _parse_plot_file(
         self, filepath: str, is_ac: bool = False
@@ -132,8 +140,9 @@ class DataExtraction:
         distinct nodes can share the same string) are preserved as separate
         entries; each gets its own data array keyed by position, not by name.
 
-        is_ac=True: each node occupies 2 tab columns ("real,  imag"); only
-        the real part is kept (comma stripped), imaginary discarded.
+        is_ac=True: each node occupies 2 tab columns ("real,  imag"); the
+        real parts are returned (comma stripped) and the imaginary parts
+        are left on ``self._last_imag`` in the same order.
 
         Pass 1 (this method): a cheap per-line scan classifies lines and
         buckets the raw data-row strings into column groups, exactly like the
@@ -213,6 +222,7 @@ class DataExtraction:
 
         n_channels = len(all_names)
         arrays: List[Optional[np.ndarray]] = [None] * n_channels
+        imag: List[Optional[np.ndarray]] = [None] * n_channels
         x_arr = np.array([], dtype=np.float64)
 
         for g in groups:
@@ -226,21 +236,39 @@ class DataExtraction:
                 continue
 
             if is_ac:
-                node_cols = tuple(range(2, 2 + 2 * n_nodes, 2))   # reals only
+                # Each node is a "real,<tab>imag" pair.  Both are read: the
+                # real part alone is not the response (a filter's output is
+                # mostly imaginary around its corner), so magnitude and
+                # phase need the pair.
+                node_cols = tuple(range(2, 2 + 2 * n_nodes))
+                step = 2
             else:
                 node_cols = tuple(range(2, 2 + n_nodes))
+                step = 1
             usecols = (1,) + node_cols
 
             block = _block_to_array(g['rows'], usecols, is_ac)
-            # block columns: [x, node0, node1, ...]
+            # block columns: [x, node0, node1, ...]; for AC
+            # [x, re0, im0, re1, im1, ...]
             if g['collect_x'] and x_arr.size == 0 and block.shape[0] > 0:
                 x_arr = np.ascontiguousarray(block[:, 0], dtype=np.float64)
             for k, ch_idx in enumerate(indices):
                 arrays[ch_idx] = np.ascontiguousarray(
-                    block[:, 1 + k], dtype=np.float64)
+                    block[:, 1 + step * k], dtype=np.float64)
+                if is_ac:
+                    imag[ch_idx] = np.ascontiguousarray(
+                        block[:, 2 + step * k], dtype=np.float64)
 
         out_arrays = [a if a is not None else np.array([], dtype=np.float64)
                       for a in arrays]
+        # Imaginary parts ride on the instance, not the return value, so the
+        # four-tuple every caller and test unpacks stays as it was.
+        if is_ac:
+            self._last_imag = [
+                b if b is not None else np.zeros_like(a)
+                for a, b in zip(out_arrays, imag)]
+        else:
+            self._last_imag = []
 
         logger.debug(
             f"Parsed {filepath}: {len(x_arr)} x-pts, "
@@ -302,11 +330,14 @@ class DataExtraction:
             is_ac = (analysis_type == self.AC_ANALYSIS)
 
             x_arr, x_name, v_names, v_arrays = self._parse_plot_file(v_path, is_ac=is_ac)
+            v_imag = list(self._last_imag)
+            i_imag: List[np.ndarray] = []
 
             i_names: List[str] = []
             i_arrays: List[np.ndarray] = []
             try:
                 _, _, i_names, i_arrays = self._parse_plot_file(i_path, is_ac=is_ac)
+                i_imag = list(self._last_imag)
             except OSError:
                 logger.warning(f"Current file not found or unreadable: {i_path}")
             except Exception as e:
@@ -337,6 +368,15 @@ class DataExtraction:
             self.NBIList = i_names
             self.NBList = v_names + event_names + i_names
             self.y = v_arrays + event_arrays + i_arrays
+            if is_ac:
+                # Event (digital) traces have no imaginary part.
+                self.y_imag = (
+                    v_imag
+                    + [np.zeros_like(a) for a in event_arrays]
+                    + (i_imag if len(i_imag) == len(i_arrays)
+                       else [np.zeros_like(a) for a in i_arrays]))
+            else:
+                self.y_imag = []
 
             # self.data kept as non-empty so numVals() won't crash on old
             # callers that still reach for data[0] - we give it one dummy row
@@ -486,6 +526,29 @@ class DataExtraction:
             f"Event file parsed: {len(node_names)} nodes, {len(events)} events "
             f"-> resampled to {len(tran_x)} pts")
         return node_names, arrays
+
+    def complex_values(self, index: int) -> np.ndarray:
+        """Return trace `index` as complex128.
+
+        For an AC analysis this is the full phasor (real + j*imag).  For
+        transient and DC runs it is the real trace with a zero imaginary
+        part, so callers need no special case.
+        """
+        real = np.asarray(self.y[index], dtype=np.float64)
+        if index < 0:
+            index += len(self.y)
+        if (0 <= index < len(self.y_imag)
+                and len(self.y_imag[index]) == len(real)):
+            return real + 1j * self.y_imag[index]
+        return real.astype(np.complex128)
+
+    def magnitude(self, index: int) -> np.ndarray:
+        """Return |trace| for trace `index` (the AC magnitude)."""
+        return np.abs(self.complex_values(index))
+
+    def phase_degrees(self, index: int) -> np.ndarray:
+        """Return the unwrapped phase of trace `index`, in degrees."""
+        return np.degrees(np.unwrap(np.angle(self.complex_values(index))))
 
     def computeAxes(self) -> None:
         """

@@ -1,0 +1,18 @@
+* Twin_T_Notch (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+c1 in b 100n
+c2 b nt 100n
+c3 a fb 200n
+r1 in a 31.83k
+r2 a nt 31.83k
+r3 b fb 15.915k
+r5 out kd 1k
+r6 kd 0 9k
+u1 in plot_v1
+u2 out plot_v1
+v1 in 0 AC
+v2 vcc 0 DC
+v3 vee 0 DC
+x1 unconnected__x1_off_null_pad1 out nt vee unconnected__x1_off_null_pad5 out vcc unconnected__x1_nc_pad8 lm_741
+x2 unconnected__x2_off_null_pad1 fb kd vee unconnected__x2_off_null_pad5 fb vcc unconnected__x2_nc_pad8 lm_741
+.end

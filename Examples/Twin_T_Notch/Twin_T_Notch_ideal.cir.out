@@ -1,0 +1,24 @@
+* twin-t notch, 50 hz, ideal buffers (fast model)
+
+v1  in gnd  ac 1 0
+r1  in a 31.83k
+r2  a nt 31.83k
+c3  a fb 200n
+c1  in b 100n
+c2  b nt 100n
+r3  b fb 15.915k
+e1 out gnd nt gnd 1
+r5  out kd 1k
+r6  kd gnd 9k
+e2 fb gnd kd gnd 1
+* u1  in plot_v1
+* u2  out plot_v1
+.ac lin 101 0.5 50.5
+
+* Control Statements 
+.control
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+.endc
+.end
