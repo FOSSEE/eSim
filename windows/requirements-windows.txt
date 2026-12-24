@@ -7,14 +7,15 @@
 # the release build freezes whatever it resolved into the installer, and
 # MAINTAINERS-PACKAGING.md says to record `pip freeze` output per release.
 #
-# scipy is deliberately absent: nothing in the tree imports it (verified
-# repo-wide) and it cost 128 MB installed. requirements.txt still lists it
-# for Ubuntu until the dependency review lands there; Optimize-Stage purges it from
-# stages provisioned before this change.
+# scipy is used by Design Lab (src/designLab): component selection, yield
+# and sensitivity analysis. It is imported lazily, only when that dock or
+# its script interface runs, so it adds install size (about 130 MB) but no
+# start-up time. The floor matches Ubuntu 24.04's apt python3-scipy.
 PyQt6>=6.6
 PyQt6-QScintilla>=2.14
 matplotlib>=3.8
 numpy>=1.26
+scipy>=1.11
 psutil>=5.9
 watchdog>=3.0
 # HDL / Makerchip flow (same set install-eSim.sh installs; each is optional at

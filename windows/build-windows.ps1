@@ -1021,10 +1021,8 @@ function Optimize-Stage {
           QtCore/QtGui/QtWidgets/QtPrintSupport(Qsci dep)/QtSvg + Qsci --
           dependency-walked with objdump: the kept .pyds and the
           platforms/styles/imageformats/iconengines plugins need exactly
-          the kept DLL set plus the wheel's VC runtime. 214 -> ~60 MB.
-       3) scipy: imported nowhere; gone from requirements-windows.txt, this
-          purges stages provisioned before that change. #>
-    Log 'Optimizing stage (strip iverilog, prune PyQt6, purge scipy)'
+          the kept DLL set plus the wheel's VC runtime. 214 -> ~60 MB. #>
+    Log 'Optimizing stage (strip iverilog, prune PyQt6)'
 
     # --- 1) strip the iverilog source build ---------------------------------
     $strip = Join-Path $Stage 'tools\msys64\mingw64\bin\strip.exe'
@@ -1094,10 +1092,6 @@ function Optimize-Stage {
         }
         finally { Remove-Item Env:QT_QPA_PLATFORM -ErrorAction SilentlyContinue }
     }
-
-    # --- 3) purge scipy from pre-existing stages -----------------------------
-    Get-ChildItem (Join-Path $Stage 'python\Lib\site-packages') -Filter 'scipy*' -ErrorAction SilentlyContinue |
-        Remove-Item -Recurse -Force
 }
 
 # Upstream demo models that are genuinely part of the distribution (they came
@@ -1326,7 +1320,7 @@ Test-Sky130Simulation # complete tt-corner parse + analog inverter response
 Stage-Iverilog       # Bleyer fallback, only on -SkipSimBuild
 Stage-Kicad          # pruned official KiCad payload -> tools\kicad (bundled)
 Stage-Launcher       # eSim.exe (native shortcut target; after Stage-App's /MIR)
-Optimize-Stage       # strip iverilog + prune PyQt6/scipy (idempotent, last)
+Optimize-Stage       # strip iverilog + prune PyQt6 (idempotent, last)
 Reset-StageModels    # fresh-install model state (relinks the code models)
 Assert-CleanStage    # ...and refuse to package if anything local survived
 
