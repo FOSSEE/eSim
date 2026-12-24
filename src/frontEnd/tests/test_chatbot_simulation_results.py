@@ -198,6 +198,22 @@ def test_resolves_current_probe_reference_from_loaded_signal(
     assert "Maximum: 0.003" in answer
 
 
+def test_basic_current_through_probe_question(chatbot_with_results):
+    data = chatbot_with_results.dock_area._live_tool_dock(
+        "plotting", "/tmp/test_project"
+    )._tool_widget.obj_dataext
+
+    data.NBList.append("i(v_u1)")
+    data.y.append(np.array([0.001, 0.002, 0.003]))
+
+    answer = chatbot_with_results._handle_simulation_results_question(
+        "What is the current through U1?"
+    )
+
+    assert "Simulation results for i(v_u1):" in answer
+    assert "Mean: 0.002" in answer
+
+
 def test_probe_reference_returns_all_current_statistics(
     chatbot_with_results,
 ):
@@ -481,8 +497,9 @@ def test_ollama_startup_failure_keeps_local_queries_available(chatbot_with_resul
     assert "Simulation results for v(out):" in answer
     assert "Maximum: 3" in answer
 
+
 def test_model_lookup_failure_resets_setup_state(chatbot_with_results, monkeypatch):
-    import chatbot.chatbot_thread as chatbot_thread
+    import frontEnd.Chatbot as chatbot_module
 
     chatbot = chatbot_with_results
     statuses = []
@@ -493,10 +510,19 @@ def test_model_lookup_failure_resets_setup_state(chatbot_with_results, monkeypat
     chatbot.send_button = SimpleNamespace(setEnabled=enabled.append)
     chatbot.status_label = SimpleNamespace(setText=statuses.append)
 
-    def fail_lookup():
-        raise RuntimeError("Ollama unavailable")
+    class FakeSignal:
+        def connect(self, callback):
+            self.callback = callback
 
-    monkeypatch.setattr(chatbot_thread, "_fetch_model_names", fail_lookup)
+    class FakeModelFetchWorker:
+        def __init__(self):
+            self.result_signal = FakeSignal()
+            self.error_signal = FakeSignal()
+
+        def start(self):
+            self.error_signal.callback("Ollama unavailable")
+
+    monkeypatch.setattr(chatbot_module, "ModelFetchWorker", FakeModelFetchWorker)
     chatbot._check_and_pull_models()
 
     assert chatbot._model_setup_in_progress is False
@@ -504,7 +530,6 @@ def test_model_lookup_failure_resets_setup_state(chatbot_with_results, monkeypat
     assert len(statuses) == 1
     assert "Could not check Ollama models" in statuses[0]
     assert "Ollama unavailable" in statuses[0]
-
 
 
 def test_failed_model_download_continues_with_next_model(chatbot_with_results, monkeypatch):
@@ -560,3 +585,122 @@ def test_failed_model_download_is_recorded(chatbot_with_results):
         "qwen2.5:3b" in status and "failed" in status.lower()
         for status in statuses
     )
+
+def test_retry_uses_loaded_simulation_results_without_ollama(chatbot_with_results, monkeypatch):
+    chatbot = chatbot_with_results
+    data = chatbot.dock_area._live_tool_dock('plotting', '/tmp/test_project')._tool_widget.obj_dataext
+    data.NBList.append('i(v_u1)')
+    data.y.append(np.array([0.001, 0.002, 0.003]))
+    chatbot._is_generating = False
+    chatbot.chat_history = ['User: What is the current through U1?', 'Bot: Previous response']
+    chatbot._last_image_paths = []
+    displayed = []
+    launched = []
+    monkeypatch.setattr(chatbot, '_rebuild_chat_html_from_history', lambda: None)
+    monkeypatch.setattr(chatbot, '_start_thinking', lambda: None)
+    monkeypatch.setattr(chatbot, 'display_response', displayed.append)
+    monkeypatch.setattr(chatbot, '_launch_text_worker', lambda history: launched.append(history))
+    chatbot._retry_response(0)
+    assert len(displayed) == 1
+    assert 'Simulation results for i(v_u1):' in displayed[0]
+    assert 'Mean: 0.002' in displayed[0]
+    assert launched == []
+
+
+def test_retry_falls_back_to_ollama_when_no_local_result(chatbot_with_results, monkeypatch):
+    chatbot = chatbot_with_results
+    chatbot._is_generating = False
+    chatbot.chat_history = [
+        'User: Explain how a MOSFET works',
+        'Bot: Previous response'
+    ]
+    chatbot._last_image_paths = []
+    displayed = []
+    launched = []
+
+    monkeypatch.setattr(chatbot, '_rebuild_chat_html_from_history', lambda: None)
+    monkeypatch.setattr(chatbot, '_start_thinking', lambda: None)
+    monkeypatch.setattr(chatbot, 'display_response', displayed.append)
+    monkeypatch.setattr(chatbot, '_handle_simulation_results_question', lambda text: None)
+    monkeypatch.setattr(chatbot, '_launch_text_worker', lambda history: launched.append(history))
+
+    chatbot._retry_response(0)
+
+    assert displayed == []
+    assert len(launched) == 1
+    assert launched[0] == ['User: Explain how a MOSFET works']
+
+
+
+def test_retry_preserves_image_analysis_vision_worker(
+    chatbot_with_results, monkeypatch, tmp_path
+):
+    chatbot = chatbot_with_results
+    image_path = tmp_path / "schematic.png"
+    image_path.write_bytes(b"test image")
+
+    chatbot._is_generating = False
+    chatbot.chat_history = [
+        "User: [Image analysis request: schematic.png]\nWhat is in this schematic?",
+        "Bot: Previous response",
+    ]
+    chatbot._last_image_paths = [str(image_path)]
+
+    vision_calls = []
+    text_calls = []
+
+    monkeypatch.setattr(chatbot, "_rebuild_chat_html_from_history", lambda: None)
+    monkeypatch.setattr(chatbot, "_start_thinking", lambda: None)
+    monkeypatch.setattr(
+        chatbot,
+        "_handle_simulation_results_question",
+        lambda text: pytest.fail("Image Retry must not use simulation results"),
+    )
+    monkeypatch.setattr(
+        chatbot,
+        "_launch_vision_worker",
+        lambda paths, prompt: vision_calls.append((paths, prompt)),
+    )
+    monkeypatch.setattr(
+        chatbot,
+        "_launch_text_worker",
+        lambda history: text_calls.append(history),
+    )
+
+    chatbot._retry_response(0)
+
+    assert vision_calls == [([str(image_path)], "What is in this schematic?")]
+    assert text_calls == []
+
+def test_vague_current_question_asks_for_exact_signal(chatbot_with_results):
+    answer = chatbot_with_results._handle_simulation_results_question(
+        "What is the current at the input?"
+    )
+
+    assert "Please include the exact signal name" in answer
+    assert "Simulation results for" not in answer
+
+
+def test_model_dropdown_fetch_failure_resets_state(chatbot_with_results):
+    chatbot = chatbot_with_results
+    items = []
+    enabled = []
+    statuses = []
+
+    chatbot._model_fetch_in_progress = True
+    chatbot._pending_ollama_request = True
+    chatbot.model_combo = SimpleNamespace(
+        clear=lambda: items.clear(),
+        addItem=items.append,
+        setEnabled=enabled.append,
+    )
+    chatbot.status_label = SimpleNamespace(setText=statuses.append)
+
+    chatbot._on_models_fetch_failed("Ollama unavailable")
+
+    assert chatbot._model_fetch_in_progress is False
+    assert chatbot._pending_ollama_request is False
+    assert items == ["Models unavailable"]
+    assert enabled == [False]
+    assert len(statuses) == 1
+    assert "Ollama unavailable" in statuses[0]

@@ -1492,21 +1492,24 @@ class ChatbotGUI(QWidget):
             self.status_label.setText("Ollama could not start. Simulation-result questions remain available; general AI chat requires Ollama.")
 
     def _check_and_pull_models(self):
-        """Check installed models and pull missing required models once."""
+        """Check installed models asynchronously and pull missing ones."""
         if self._model_setup_in_progress or self._model_fetch_in_progress:
             return
         self._model_setup_in_progress = True
-        try:
-            from chatbot.chatbot_thread import _fetch_model_names
-            installed = _fetch_model_names()
-        except Exception as exc:
-            self._model_setup_in_progress = False
-            self.user_input.setEnabled(True)
-            self.send_button.setEnabled(True)
-            self.status_label.setText(
-                f"Could not check Ollama models: {exc}. Try again when Ollama is available."
-            )
-            return
+        self._model_setup_worker = ModelFetchWorker()
+        self._model_setup_worker.result_signal.connect(self._on_setup_models_fetched)
+        self._model_setup_worker.error_signal.connect(self._on_setup_models_fetch_failed)
+        self._model_setup_worker.start()
+
+    def _on_setup_models_fetch_failed(self, error: str):
+        self._model_setup_in_progress = False
+        self.user_input.setEnabled(True)
+        self.send_button.setEnabled(True)
+        self.status_label.setText(
+            f"Could not check Ollama models: {error}. Try again when Ollama is available."
+        )
+
+    def _on_setup_models_fetched(self, installed: list):
         installed_lower = [name.lower() for name in installed]
         missing = [
             model for model in REQUIRED_MODELS
@@ -2554,7 +2557,16 @@ class ChatbotGUI(QWidget):
         self.model_combo.setEnabled(False)
         self._model_worker = ModelFetchWorker()
         self._model_worker.result_signal.connect(self._on_models_fetched)
+        self._model_worker.error_signal.connect(self._on_models_fetch_failed)
         self._model_worker.start()
+
+    def _on_models_fetch_failed(self, error: str):
+        self._model_fetch_in_progress = False
+        self._pending_ollama_request = False
+        self.model_combo.clear()
+        self.model_combo.addItem("Models unavailable")
+        self.model_combo.setEnabled(False)
+        self.status_label.setText(f"Could not fetch Ollama models: {error}")
 
     def _on_models_fetched(self, model_names: list):
         self._model_fetch_in_progress = False
@@ -2716,6 +2728,13 @@ class ChatbotGUI(QWidget):
             (l for l in reversed(self.chat_history) if l.startswith("User:")), ""
         )
         followup_paths = [p for p in self._last_image_paths if os.path.exists(p)]
+        if not followup_paths and "[Image analysis request:" not in last_user:
+            results_response = self._handle_simulation_results_question(
+                last_user[len("User:"):].strip()
+            )
+            if results_response is not None:
+                self.display_response(results_response)
+                return
         if followup_paths and "[Image analysis request:" in last_user:
             prompt = last_user.split("\n", 1)[-1].strip() if "\n" in last_user else ""
             # EXTRACTED: helper method to launch OllamaVisionWorker
@@ -2784,6 +2803,14 @@ class ChatbotGUI(QWidget):
         wants_statistics = bool(
             re.search(r"\b(statistics?|measurements?)\b", text)
         )
+        wants_current_probe = bool(
+            re.search(r"\bcurrent\s+(through|from|at|of|by)\b", text)
+            and re.search(
+                r"\b(what is|what's|calculate|show|find|tell me|give me|"
+                r"measure|measured|measurement|value|how much)\b",
+                text,
+            )
+        )
         result_context = bool(
             re.search(
                 r"\b(what is|what's|calculate|show|find|tell me|give me|"
@@ -2795,6 +2822,7 @@ class ChatbotGUI(QWidget):
         if (
             not wants_signal_list
             and not wants_statistics
+            and not wants_current_probe
             and not (requested_stats and result_context)
         ):
             return None
