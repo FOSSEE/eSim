@@ -30,10 +30,10 @@ from PyQt6.QtWidgets import (
     QWidget, QHBoxLayout, QTextBrowser, QVBoxLayout,
     QLineEdit, QPushButton, QLabel, QComboBox, QApplication,
     QFileDialog, QDialog, QListWidget, QListWidgetItem, QFrame,
-    QScrollArea, QSlider, QInputDialog
+    QScrollArea, QSlider, QInputDialog, QWIDGETSIZE_MAX
 )
-from PyQt6.QtCore import QTimer, Qt, pyqtSignal, QSize, QThread
-from PyQt6.QtGui import QTextCursor, QKeyEvent, QDragEnterEvent, QDropEvent
+from PyQt6.QtCore import QTimer, Qt, pyqtSignal, QSize, QThread, QEvent
+from PyQt6.QtGui import QTextCursor, QKeyEvent, QDragEnterEvent, QDropEvent, QPalette
 from configuration.Appconfig import Appconfig
 from ngspiceSimulation.simulation_results import (
     list_available_signals,
@@ -56,31 +56,89 @@ _IMAGE_EXTS = {'.png', '.jpg', '.jpeg', '.bmp', '.gif', '.tiff', '.tif', '.webp'
 _MAX_ERROR_LOG_LINES = 60
 _SAVE_DEBOUNCE_MS = 5000
 
-WELCOME_MESSAGE = """
+def _chat_is_dark(widget=None):
+    """Detect the application theme, with a Qt-palette fallback."""
+    try:
+        from frontEnd.theme_utils import current_theme_is_dark
+        return current_theme_is_dark()
+    except Exception:
+        palette = widget.palette() if widget is not None else QApplication.palette()
+        return palette.color(QPalette.ColorRole.Window).lightness() < 128
+
+
+def _keep_fixed_button_sizes(root):
+    """Keep fixed-size chatbot buttons from ballooning under app stylesheets."""
+    for btn in root.findChildren(QPushButton):
+        size = btn.maximumSize()
+        if (size.width() >= QWIDGETSIZE_MAX or size.height() >= QWIDGETSIZE_MAX
+                or btn.property("chatSizePinned")):
+            continue
+        btn.setProperty("chatSizePinned", True)
+        own = btn.styleSheet()
+        def pin(w, h):
+            btn.setStyleSheet(own + (
+                f"\nQPushButton {{ min-width: {w}px; max-width: {w}px;"
+                f" min-height: {h}px; max-height: {h}px; padding: 0; }}"))
+        pin(size.width(), size.height())
+        btn.ensurePolished()
+        extra_w = btn.minimumWidth() - size.width()
+        extra_h = btn.minimumHeight() - size.height()
+        if extra_w or extra_h:
+            pin(size.width() - extra_w, size.height() - extra_h)
+
+
+def _chat_theme_colors(dark=None):
+    """Return colours for the active eSim application theme."""
+    if dark is None:
+        dark = _chat_is_dark()
+
+    if dark:
+        return {
+            'background': '#252526', 'surface': '#2d2d30',
+            'text': '#e6e6e6', 'muted': '#aaaaaa',
+            'border': '#454545', 'code_inline': '#3b3b3b',
+            'code_block': '#1e1e1e', 'code_text': '#d4d4d4',
+            'link': '#64b5f6', 'accent': '#64b5f6',
+            'system_bg': '#3a3425', 'system_text': '#f0d58c',
+            'system_border': '#8a7135', 'staged_bg': '#26384b',
+            'staged_text': '#c5ddf5', 'staged_inner': '#30465c',
+            'warning_bg': '#403326', 'warning_text': '#f0bd83',
+            'warning_border': '#80603c',
+        }
+    return {
+        'background': '#fafafa', 'surface': '#f0f0f0',
+        'text': '#1a1a2e', 'muted': '#888888',
+        'border': '#d0dce8', 'code_inline': '#e8ecf0',
+        'code_block': '#1e1e1e', 'code_text': '#d4d4d4',
+        'link': '#0078d4', 'accent': '#0078d4',
+        'system_bg': '#fff8e1', 'system_text': '#7a5800',
+        'system_border': '#ffc107', 'staged_bg': '#e0eeff',
+        'staged_text': '#0055a5', 'staged_inner': '#f0f6ff',
+        'warning_bg': '#fff3e0', 'warning_text': '#b85c00',
+        'warning_border': '#f0c080',
+    }
+
+
+def _welcome_message_html():
+    colors = _chat_theme_colors()
+    return f"""
 <div style="margin:16px 10px 8px 10px; text-align:center;">
     <div style="font-size:32px; margin-bottom:8px;">🤖</div>
-    <div style="font-size:16px; font-weight:bold; color:#1a1a2e; margin-bottom:6px;">
+    <div style="font-size:16px; font-weight:bold; color:{colors['text']}; margin-bottom:6px;">
         eSim AI Assistant
     </div>
-    <div style="font-size:12px; color:#777; line-height:1.7; margin-bottom:16px;">
+    <div style="font-size:12px; color:{colors['muted']}; line-height:1.7; margin-bottom:16px;">
         Ask me anything about KiCad, NgSpice,<br>
         netlists, simulation errors, or circuit design.<br>
         Attach an image 📎 or speak 🎤 your question.
     </div>
-    <div style="
-        display:inline-block;
-        background:#f5f5f5;
-        border-radius:12px;
-        padding:10px 18px;
-        font-size:11px;
-        color:#999;
-        margin:0 auto;
-    ">
+    <div style="display:inline-block; background:{colors['surface']}; border-radius:12px; padding:10px 18px; font-size:11px; color:{colors['muted']}; margin:0 auto;">
         Use the sidebar to access past chats
     </div>
 </div>
 <br>
 """
+
 
 _TYPING_FRAMES = [
     '&#x25CF;&nbsp;<span style="color:#ccc;">&#x25CF;</span>&nbsp;<span style="color:#ccc;">&#x25CF;</span>',
@@ -90,15 +148,17 @@ _TYPING_FRAMES = [
 
 
 def _typing_bubble(frame=0):
-    dots = _TYPING_FRAMES[frame % 3]
+    colors = _chat_theme_colors()
+    dots = _TYPING_FRAMES[frame % 3].replace("#ccc", colors["muted"])
     return (
         '<table width="100%" cellpadding="0" cellspacing="0"><tr>'
         '<td align="left" style="padding:3px 0 1px 6px;">'
         '<table cellpadding="0" cellspacing="0"><tr>'
         '<td style="padding:0;">'
-        '<div style="background-color:#f0f4f8;color:#0078d4;'
+        f'<div style="background-color:{colors["surface"]};color:{colors["accent"]};'
         'padding:11px 20px;border-radius:20px 20px 20px 5px;'
-        'font-size:18px;line-height:1;border:1px solid #d0dce8;">'
+        f'font-size:18px;line-height:1;border:1px solid {colors["border"]};'
+        '">'
         f'{dots}</div></td></tr></table></td>'
         '<td width="20%"></td></tr></table>'
     )
@@ -106,55 +166,63 @@ def _typing_bubble(frame=0):
 
 # ── Markdown renderer ─────────────────────────────────────────────────────────
 
+
 def _render_inline(text):
+    colors = _chat_theme_colors()
     text = text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
-    def _render_headings(t):
-        lines = t.split('\n')
-        out = []
-        for line in lines:
-            m = re.match(r'^(#{1,4})\s+(.*)', line)
-            if m:
-                level = len(m.group(1))
-                sizes = {1: '18px', 2: '16px', 3: '14px', 4: '13px'}
-                size = sizes.get(level, '13px')
-                content = m.group(2)
-                out.append(
+    def render_headings(value):
+        output = []
+        for line in value.split('\n'):
+            match = re.match(r'^(#{1,4})\s+(.*)', line)
+            if match:
+                size = {1: '18px', 2: '16px', 3: '14px', 4: '13px'}[len(match.group(1))]
+                output.append(
                     f'<span style="font-size:{size};font-weight:bold;'
-                    f'color:#1a1a2e;">{content}</span>'
+                    f'color:{colors["text"]};">{match.group(2)}</span>'
                 )
             else:
-                out.append(line)
-        return '\n'.join(out)
-    text = _render_headings(text)
+                output.append(line)
+        return '\n'.join(output)
 
+    text = render_headings(text)
     text = re.sub(r'\*\*(.*?)\*\*', r'<b>\1</b>', text)
-    text = re.sub(r'__(.*?)__',     r'<b>\1</b>', text)
+    text = re.sub(r'__(.*?)__', r'<b>\1</b>', text)
     text = re.sub(r'\*(.*?)\*', r'<i>\1</i>', text)
-    text = re.sub(r'_(.*?)_',   r'<i>\1</i>', text)
+    text = re.sub(r'_(.*?)_', r'<i>\1</i>', text)
+
     text = re.sub(
         r'`([^`]+)`',
-        r'<span style="font-family:Consolas,monospace;background-color:#e8ecf0;'
-        r'padding:1px 4px;border-radius:3px;">\1</span>',
-        text
+        lambda m: (
+            f'<span style="font-family:Consolas,monospace;'
+            f'background-color:{colors["code_inline"]};'
+            f'color:{colors["text"]};padding:1px 4px;border-radius:3px;">'
+            f'{m.group(1)}</span>'
+        ),
+        text,
     )
     text = re.sub(
         r'\[([^\]]+)\]\((https?://[^\)]+)\)',
-        r'<a href="\2" style="color:#0078d4;">\1</a>',
-        text
+        lambda m: (
+            f'<a href="{m.group(2)}" style="color:{colors["link"]};">'
+            f'{m.group(1)}</a>'
+        ),
+        text,
     )
-    text = text.replace('\n', '<br>')
-    return text
+    return text.replace('\n', '<br>')
 
 
 def _render_markdown(text):
+    colors = _chat_theme_colors()
     result = []
     pattern = re.compile(r'```(\w*)\n?(.*?)```', re.DOTALL)
     last_end = 0
+
     for match in pattern.finditer(text):
         before = text[last_end:match.start()]
         if before:
             result.append(_render_inline(before))
+
         lang = match.group(1) or 'code'
         code = (
             match.group(2)
@@ -164,16 +232,19 @@ def _render_markdown(text):
             .replace('\n', '<br>')
             .replace(' ', '&nbsp;')
         )
-        label = f'<span style="color:#888;font-size:10px;">{lang}</span><br>' if lang else ''
+        label = f'<span style="color:{colors["muted"]};font-size:10px;">{lang}</span><br>' if lang else ""
         result.append(
             '<table width="98%" cellpadding="0" cellspacing="3"><tr>'
             '<td style="padding:0;">'
-            '<div style="background-color:#1e1e1e;color:#d4d4d4;'
+            f'<div style="background-color:{colors["code_block"]};'
+            f'color:{colors["code_text"]};'
             'font-family:Consolas,Courier New,monospace;font-size:12px;'
-            'padding:10px 14px;border-radius:10px;border-left:3px solid #0078d4;">'
+            f'padding:10px 14px;border-radius:10px;'
+            f'border-left:3px solid {colors["accent"]};">'
             f'{label}{code}</div></td></tr></table>'
         )
         last_end = match.end()
+
     tail = text[last_end:]
     if tail:
         result.append(_render_inline(tail))
@@ -196,23 +267,25 @@ def _escape_text_preserve_breaks(text: str) -> str:
 
 
 def _image_thumbnail_html(b64_str: str, filename: str) -> str:
+    colors = _chat_theme_colors()
     safe_name = filename.replace('&', '&amp;').replace('<', '&lt;')
     return (
         '<table width="100%" cellpadding="0" cellspacing="0"><tr>'
         '<td width="10%"></td>'
         '<td align="right" style="padding:2px 10px 0 0;">'
         '<table cellpadding="0" cellspacing="2"><tr>'
-        '<td style="background:#f0f6ff;border-radius:14px 14px 4px 14px;'
+        f'<td style="background:{colors["staged_inner"]};border-radius:14px 14px 4px 14px;'
         'padding:6px;text-align:center;">'
         f'<img src="data:image/jpeg;base64,{b64_str}" '
         f'style="max-width:160px;max-height:120px;border-radius:8px;" />'
-        f'<div style="font-size:9px;color:#888;margin-top:3px;">{safe_name}</div>'
+        f'<div style="font-size:9px;color:{colors["muted"]};margin-top:3px;">{safe_name}</div>'
         '</td></tr></table>'
         '</td></tr></table>'
     )
 
 
 def _user_bubble(text, timestamp):
+    colors = _chat_theme_colors()
     safe = _escape_text_preserve_breaks(text)
     b64_text = base64.b64encode(text.encode('utf-8')).decode('utf-8')
     return (
@@ -221,10 +294,10 @@ def _user_bubble(text, timestamp):
         '<td align="right" style="padding:4px 10px 0 0;">'
         '<table cellpadding="0" cellspacing="2"><tr>'
         '<td valign="bottom" style="padding:0 8px 12px 0;">'
-        f'<a href="edit:///{b64_text}" style="text-decoration:none;font-size:12px;color:#b0b0b0;" title="Edit prompt">✏️</a>'
+        f'<a href="edit:///{b64_text}" style="text-decoration:none;font-size:12px;color:{colors["muted"]};" title="Edit prompt">✏️</a>'
         '</td>'
         '<td style="'
-        'background-color:#0095f6;'
+        f'background-color:{colors["accent"]};'
         'color:white;'
         'padding:11px 16px;'
         'border-radius:20px 20px 5px 20px;'
@@ -233,42 +306,41 @@ def _user_bubble(text, timestamp):
         '">'
         f'{safe}'
         '</td></tr>'
-        f'<tr><td></td><td align="right" style="color:#bbb;font-size:10px;'
+        f'<tr><td></td><td align="right" style="color:{colors["muted"]};font-size:10px;'
         f'padding:3px 2px 8px 0;">You &nbsp;·&nbsp; {timestamp}</td></tr>'
         '</table>'
         '</td></tr></table>'
     )
-
-
 def _approx_token_count(text: str) -> int:
     return max(1, len(text) // 4)
 
 
 def _bot_bubble(text, timestamp, response_idx=None):
     """Render a bot response bubble. If response_idx is given, include Retry/Copy links."""
+    colors = _chat_theme_colors()
     rendered = _render_markdown(text)
 
     if response_idx is not None:
-        copy_href  = f'copy:///{response_idx}'
+        copy_href = f'copy:///{response_idx}'
         retry_href = f'retry:///{response_idx}'
         token_est = _approx_token_count(text)
         footer = (
             '<tr><td>'
             '<table width="100%" cellpadding="0" cellspacing="0"><tr>'
-            f'<td align="left" style="color:#999;font-size:10px;padding:3px 0 8px 2px;">'
+            f'<td align="left" style="color:{colors["muted"]};font-size:10px;padding:3px 0 8px 2px;">'
             f'eSim AI &nbsp;·&nbsp; {timestamp} &nbsp;·&nbsp; ~{token_est} tokens</td>'
             f'<td align="right" style="padding:3px 4px 8px 0;">'
-            f'<a href="{retry_href}" style="color:#e07000;font-size:10px;'
+            f'<a href="{retry_href}" style="color:{colors["warning_text"]};font-size:10px;'
             f'text-decoration:none;">&#8635; Retry</a>'
             f'&nbsp;&nbsp;'
-            f'<a href="{copy_href}" style="color:#0095f6;font-size:10px;'
+            f'<a href="{copy_href}" style="color:{colors["accent"]};font-size:10px;'
             f'text-decoration:none;">Copy</a></td>'
             '</tr></table>'
             '</td></tr>'
         )
     else:
         footer = (
-            f'<tr><td style="color:#999;font-size:10px;padding:3px 0 8px 2px;">'
+            f'<tr><td style="color:{colors["muted"]};font-size:10px;padding:3px 0 8px 2px;">'
             f'eSim AI &nbsp;·&nbsp; {timestamp}</td></tr>'
         )
 
@@ -277,8 +349,8 @@ def _bot_bubble(text, timestamp, response_idx=None):
         '<td align="left" style="padding:4px 0 0 10px;">'
         '<table cellpadding="0" cellspacing="2"><tr>'
         '<td style="'
-        'background-color:#f0f0f0;'
-        'color:#1a1a2e;'
+        f'background-color:{colors["surface"]};'
+        f'color:{colors["text"]};'
         'padding:11px 16px;'
         'border-radius:20px 20px 20px 5px;'
         'font-size:13px;'
@@ -294,19 +366,21 @@ def _bot_bubble(text, timestamp, response_idx=None):
 
 
 def _system_bubble(text):
+    colors = _chat_theme_colors()
     return (
         '<table width="100%" cellpadding="0" cellspacing="0"><tr>'
         '<td align="center" style="padding:4px 8px;">'
-        '<div style="background-color:#fff8e1;color:#7a5800;'
-        'border:1px solid #ffc107;border-radius:14px;'
+        f'<div style="background-color:{colors["system_bg"]};color:{colors["system_text"]};'
+        f'border:1px solid {colors["system_border"]};border-radius:14px;'
         'padding:7px 16px;font-size:11px;font-style:italic;">'
         f'{_escape_text_preserve_breaks(text)}</div></td></tr></table>'
     )
 
 
 def _staged_images_bubble(filenames, timestamp):
+    colors = _chat_theme_colors()
     names_html = "".join(
-        f'<span style="background:#e0eeff;color:#0055a5;'
+        f'<span style="background:{colors["staged_bg"]};color:{colors["staged_text"]};'
         f'border-radius:8px;padding:2px 8px;margin:2px;font-size:11px;">'
         f'📎 {_escape_text_preserve_breaks(n)}</span> '
         for n in filenames
@@ -316,28 +390,31 @@ def _staged_images_bubble(filenames, timestamp):
         '<td width="10%"></td>'
         '<td align="right" style="padding:2px 10px 0 0;">'
         '<table cellpadding="0" cellspacing="2"><tr>'
-        '<td style="background-color:#f0f6ff;color:#0055a5;'
+        '<td style="'
+        f'background-color:{colors["staged_inner"]};color:{colors["staged_text"]};'
         'padding:10px 14px;border-radius:18px 18px 4px 18px;'
         'font-size:12px;line-height:1.8;">'
         f'{names_html}'
         '</td></tr>'
-        f'<tr><td align="right" style="color:#bbb;font-size:10px;'
+        f'<tr><td align="right" style="color:{colors["muted"]};font-size:10px;'
         f'padding:3px 2px 8px 0;">You &nbsp;·&nbsp; {timestamp}</td></tr>'
         '</table></td></tr></table>'
     )
 
 
 def _topic_reset_banner():
+    colors = _chat_theme_colors()
     return (
         '<table width="100%" cellpadding="4" cellspacing="0"><tr>'
-        '<td align="center" style="color:#aaa;font-size:10px;'
-        'border-top:1px dashed #d0dce8;padding-top:6px;">'
+        '<td align="center" style="'
+        f'color:{colors["muted"]};font-size:10px;'
+        f'border-top:1px dashed {colors["border"]};padding-top:6px;">'
         '— New topic —'
         '</td></tr></table>'
     )
 
-
 def _netlist_header_bubble(filename, timestamp):
+    colors = _chat_theme_colors()
     safe = _escape_text_preserve_breaks(filename)
     return (
         '<table width="100%" cellpadding="0" cellspacing="0"><tr>'
@@ -345,12 +422,13 @@ def _netlist_header_bubble(filename, timestamp):
         '<td align="right" style="padding:2px 6px;">'
         '<table cellpadding="0" cellspacing="0"><tr>'
         '<td style="padding:0;">'
-        '<div style="background-color:#fff3e0;color:#b85c00;'
+        '<div style="'
+        f'background-color:{colors["warning_bg"]};color:{colors["warning_text"]};'
         'padding:6px 14px;border-radius:16px 16px 4px 16px;'
-        'font-size:11px;border:1px solid #f0c080;">'
+        f'font-size:11px;border:1px solid {colors["warning_border"]};">'
         f'📄 Netlist: {safe}</div>'
         '</td></tr>'
-        f'<tr><td align="right" style="color:#aaa;font-size:10px;'
+        f'<tr><td align="right" style="color:{colors["muted"]};font-size:10px;'
         f'padding:1px 2px 6px 0;">You &nbsp;·&nbsp; {timestamp}</td></tr>'
         '</table></td></tr></table>'
     )
@@ -369,13 +447,14 @@ def _parse_custom_url(url):
 
 
 def _session_kind_badge(kind: str) -> str:
-    colors = {
-        "text": ("#eef4ff", "#2d6cdf"),
-        "image": ("#eefaf0", "#1f8b4c"),
-        "netlist": ("#fff4e8", "#b86a00"),
-        "simulation_error": ("#fff0f0", "#c62828"),
+    colors = _chat_theme_colors()
+    palette = {
+        "text": (colors["surface"], colors["accent"]),
+        "image": (colors["staged_inner"], colors["staged_text"]),
+        "netlist": (colors["warning_bg"], colors["warning_text"]),
+        "simulation_error": (colors["system_bg"], colors["system_text"]),
     }
-    bg, fg = colors.get(kind, ("#f0f0f0", "#666"))
+    bg, fg = palette.get(kind, (colors["surface"], colors["muted"]))
     label = {
         "text": "Text",
         "image": "Image",
@@ -384,7 +463,8 @@ def _session_kind_badge(kind: str) -> str:
     }.get(kind, kind.title())
     return (
         f'<span style="background:{bg};color:{fg};'
-        f'border-radius:8px;padding:1px 7px;font-size:9px;">{label}</span>'
+        'border-radius:8px;padding:1px 7px;font-size:9px;">'
+        f'{label}</span>'
     )
 
 
@@ -529,7 +609,14 @@ class ChatHistoryViewer(QDialog):
             elif line.startswith("Bot:"):
                 html += _bot_bubble(line[4:].strip(), "")
         browser.setHtml(html if html else "<p style='color:#aaa;text-align:center;padding:20px;'>No messages</p>")
-        QTimer.singleShot(120, lambda: browser.verticalScrollBar().setValue(browser.verticalScrollBar().maximum()))
+        browser._scroll_timer = QTimer(browser)
+        browser._scroll_timer.setSingleShot(True)
+        browser._scroll_timer.timeout.connect(
+            lambda: browser.verticalScrollBar().setValue(
+                browser.verticalScrollBar().maximum()
+            )
+        )
+        browser._scroll_timer.start(120)
         root.addWidget(browser)
 
         bot_bar = QWidget()
@@ -652,6 +739,7 @@ class _SessionItemWidget(QWidget):
         self.session_id = session_id
         self.title = title
         self.kind = kind
+        self._count_lbl = None
         self.setMinimumHeight(78)
         self.setStyleSheet("QWidget { background: transparent; }")
 
@@ -683,12 +771,12 @@ class _SessionItemWidget(QWidget):
         title_row = QHBoxLayout()
         title_row.setSpacing(4)
         title_row.setContentsMargins(0, 0, 0, 0)
-        title_lbl = QLabel(title[:22] + ("…" if len(title) > 22 else ""))
+        self._title_lbl = title_lbl = QLabel(title[:22] + ("…" if len(title) > 22 else ""))
         title_lbl.setStyleSheet(
             "font-size:12px; font-weight:700; color:#1a1a2e; background:transparent;"
         )
         title_row.addWidget(title_lbl, 1)
-        date_lbl = QLabel(date)
+        self._date_lbl = date_lbl = QLabel(date)
         date_lbl.setStyleSheet("font-size:10px; color:#bbb; background:transparent;")
         title_row.addWidget(date_lbl)
         text_col.addLayout(title_row)
@@ -696,13 +784,13 @@ class _SessionItemWidget(QWidget):
         meta_row = QHBoxLayout()
         meta_row.setSpacing(4)
         meta_row.setContentsMargins(0, 0, 0, 0)
-        kind_lbl = QLabel()
+        self._kind_lbl = kind_lbl = QLabel()
         kind_lbl.setText(_session_kind_badge(kind))
         kind_lbl.setTextFormat(Qt.TextFormat.RichText)
         kind_lbl.setStyleSheet("background:transparent;")
         meta_row.addWidget(kind_lbl)
         if msg_count > 0:
-            count_lbl = QLabel(str(msg_count))
+            self._count_lbl = count_lbl = QLabel(str(msg_count))
             count_lbl.setFixedSize(20, 16)
             count_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
             count_lbl.setStyleSheet("""
@@ -717,7 +805,7 @@ class _SessionItemWidget(QWidget):
         text_col.addLayout(meta_row)
 
         preview_text = (preview[:32] + "…") if len(preview) > 32 else preview
-        preview_lbl = QLabel(preview_text if preview_text else "No messages yet")
+        self._preview_lbl = preview_lbl = QLabel(preview_text if preview_text else "No messages yet")
         preview_lbl.setStyleSheet("font-size:11px; color:#888; background:transparent;")
         text_col.addWidget(preview_lbl)
 
@@ -761,6 +849,58 @@ class _SessionItemWidget(QWidget):
         btn_col.addWidget(self._del_btn)
         btn_col.addStretch()
         outer.addLayout(btn_col)
+        _keep_fixed_button_sizes(self)
+        self.apply_theme()
+
+    def apply_theme(self, dark=None):
+        """Refresh session-card colors without changing its layout or signals."""
+        colors = _chat_theme_colors(dark)
+        accent = colors["accent"]
+        muted = colors["muted"]
+        text = colors["text"]
+        border = colors["border"]
+        surface = colors["surface"]
+        warning_bg = colors["warning_bg"]
+        warning_text = colors["warning_text"]
+
+        self._title_lbl.setStyleSheet(
+            f"font-size:12px; font-weight:700; color:{text}; background:transparent;"
+        )
+        self._date_lbl.setStyleSheet(
+            f"font-size:10px; color:{muted}; background:transparent;"
+        )
+        self._preview_lbl.setStyleSheet(
+            f"font-size:11px; color:{muted}; background:transparent;"
+        )
+        if self._count_lbl is not None:
+            self._count_lbl.setStyleSheet(
+                f"QLabel {{ background:{accent}; color:white; font-size:9px; "
+                "font-weight:700; border-radius:8px; }"
+            )
+
+        def set_button_theme(button, stylesheet):
+            old = button.styleSheet()
+            size_rule = re.search(
+                r"\nQPushButton \{ min-width: \d+px; max-width: \d+px;"
+                r" min-height: \d+px; max-height: \d+px; padding: 0; \}\s*$",
+                old,
+            )
+            button.setStyleSheet(stylesheet + (size_rule.group(0) if size_rule else ""))
+
+        set_button_theme(
+            self._rename_btn,
+            f"QPushButton {{ font-size:12px; background:{surface}; color:{accent}; "
+            f"border:1px solid {border}; border-radius:14px; }}"
+            f"QPushButton:hover {{ background:{colors['border']}; }}",
+        )
+        set_button_theme(
+            self._del_btn,
+            f"QPushButton {{ font-size:12px; background:{warning_bg}; color:{warning_text}; "
+            f"border:1px solid {colors['warning_border']}; border-radius:14px; }}"
+            f"QPushButton:hover {{ background:{colors['system_bg']}; "
+            f"border:1px solid {colors['warning_border']}; }}"
+            f"QPushButton:pressed {{ background:{colors['system_border']}; }}",
+        )
 
     def sizeHint(self):
         return QSize(252, 78)
@@ -779,10 +919,11 @@ class ChatSidebar(QWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
+        self.setObjectName("chatSidebar")
         self.setFixedWidth(290)
         self._all_sessions_cache = []
         self.setStyleSheet("""
-            QWidget {
+            QWidget#chatSidebar {
                 background:#ffffff;
                 border-right:1px solid #ececec;
             }
@@ -793,9 +934,11 @@ class ChatSidebar(QWidget):
         root.setSpacing(0)
 
         top = QWidget()
+        top.setObjectName("chatSidebarTop")
+        self._sidebar_top = top
         top.setFixedHeight(52)
         top.setStyleSheet("""
-            QWidget {
+            QWidget#chatSidebarTop {
                 background:#ffffff;
                 border-bottom:1px solid #f0f0f0;
             }
@@ -805,12 +948,14 @@ class ChatSidebar(QWidget):
         top_row.setSpacing(8)
 
         title_lbl = QLabel("Chats")
+        self._sidebar_title_lbl = title_lbl
         title_lbl.setStyleSheet(
             "font-size:16px; font-weight:700; color:#1a1a2e; background:transparent;"
         )
         top_row.addWidget(title_lbl, 1)
 
         close_btn = QPushButton("✕")
+        self._sidebar_close_btn = close_btn
         close_btn.setFixedSize(26, 26)
         close_btn.setStyleSheet("""
             QPushButton {
@@ -825,6 +970,8 @@ class ChatSidebar(QWidget):
         root.addWidget(top)
 
         controls = QWidget()
+        controls.setObjectName("chatSidebarControls")
+        self._sidebar_controls = controls
         controls_layout = QVBoxLayout(controls)
         controls_layout.setContentsMargins(12, 8, 12, 8)
         controls_layout.setSpacing(8)
@@ -864,6 +1011,7 @@ class ChatSidebar(QWidget):
         controls_layout.addWidget(self.search_input)
 
         delete_all_btn = QPushButton("Delete All Chats")
+        self._delete_all_btn = delete_all_btn
         delete_all_btn.setFixedHeight(30)
         delete_all_btn.setStyleSheet("""
             QPushButton {
@@ -882,6 +1030,7 @@ class ChatSidebar(QWidget):
         root.addWidget(controls)
 
         sep = QFrame()
+        self._sidebar_separator = sep
         sep.setFrameShape(QFrame.Shape.HLine)
         sep.setFixedHeight(1)
         sep.setStyleSheet("QFrame { background:#f0f0f0; border:none; }")
@@ -918,6 +1067,126 @@ class ChatSidebar(QWidget):
         self._empty_lbl.setWordWrap(True)
         self._empty_lbl.hide()
         root.addWidget(self._empty_lbl)
+        _keep_fixed_button_sizes(self)
+        self.apply_theme()
+
+    def apply_theme(self, dark=None):
+        """Apply the active eSim theme to the sidebar without rebuilding it."""
+        colors = _chat_theme_colors(dark)
+        bg = colors['background']
+        surface = colors['surface']
+        text = colors['text']
+        muted = colors['muted']
+        border = colors['border']
+        accent = colors['accent']
+        warning_bg = colors['warning_bg']
+        warning_text = colors['warning_text']
+        warning_border = colors['warning_border']
+        staged_bg = colors['staged_bg']
+
+        self.setStyleSheet(
+            f"QWidget#chatSidebar {{ background:{bg}; border-right:1px solid {border}; }}"
+        )
+        self._sidebar_top.setStyleSheet(
+            f"QWidget#chatSidebarTop {{ background:{bg}; border-bottom:1px solid {border}; }}"
+        )
+        self._sidebar_title_lbl.setStyleSheet(
+            f"font-size:16px; font-weight:700; color:{text}; background:transparent;"
+        )
+        self._sidebar_controls.setStyleSheet(
+            f"QWidget#chatSidebarControls {{ background:{bg}; border:none; }}"
+        )
+
+        import re
+
+        def set_button_style(button, style):
+            current = button.styleSheet()
+            match = re.search(
+                r"\nQPushButton \{ min-width: \d+px; max-width: \d+px;"
+                r" min-height: \d+px; max-height: \d+px; padding: 0; \}\s*$",
+                current,
+            )
+            pin = match.group(0) if match else ""
+            button.setStyleSheet(style + pin)
+
+        set_button_style(
+            self._sidebar_close_btn,
+            f"""
+            QPushButton {{
+                font-size:11px; color:{muted};
+                background:transparent; border:none; border-radius:13px;
+            }}
+            QPushButton:hover {{ background:{surface}; color:{text}; }}
+            QPushButton:pressed {{ background:{border}; }}
+            """,
+        )
+        set_button_style(
+            self.new_btn,
+            f"""
+            QPushButton {{
+                font-size:12px; font-weight:600;
+                background:{accent}; color:white;
+                border:none; border-radius:18px;
+            }}
+            QPushButton:hover {{ background:{colors['link']}; }}
+            QPushButton:pressed {{ background:{colors['staged_text']}; }}
+            """,
+        )
+        set_button_style(
+            self._delete_all_btn,
+            f"""
+            QPushButton {{
+                font-size:11px; font-weight:600;
+                background:{warning_bg}; color:{warning_text};
+                border:1px solid {warning_border}; border-radius:15px;
+            }}
+            QPushButton:hover {{ background:{surface}; }}
+            QPushButton:pressed {{ background:{border}; }}
+            """,
+        )
+        self.search_input.setStyleSheet(
+            f"""
+            QLineEdit {{
+                font-size:12px; padding:7px 12px;
+                border:1px solid {border}; border-radius:17px;
+                background:{surface}; color:{text};
+            }}
+            QLineEdit:focus {{
+                border:1px solid {accent}; background:{bg};
+            }}
+            """
+        )
+        self._sidebar_separator.setStyleSheet(
+            f"QFrame {{ background:{border}; border:none; }}"
+        )
+        self.session_list.setStyleSheet(
+            f"""
+            QListWidget {{
+                background:{bg}; color:{text}; border:none;
+                outline:0; padding:6px;
+            }}
+            QListWidget::item {{
+                border:none; padding:0; margin:0;
+            }}
+            QListWidget::item:hover {{ background:{surface}; }}
+            QListWidget::item:selected {{ background:{staged_bg}; }}
+            """
+        )
+        self._empty_lbl.setStyleSheet(
+            f"""
+            QLabel {{
+                color:{muted}; font-size:12px;
+                padding:30px 10px; background:transparent;
+            }}
+            """
+        )
+
+        for index in range(self.session_list.count()):
+            item = self.session_list.item(index)
+            widget = self.session_list.itemWidget(item)
+            if widget is not None:
+                widget.apply_theme(dark)
+                widget._kind_lbl.setText(_session_kind_badge(widget.kind))
 
     def populate(self):
         self._all_sessions_cache = []
@@ -1168,42 +1437,23 @@ class ChatbotGUI(QWidget):
         header_layout.addWidget(self._rename_btn)
 
         self._settings_btn = QPushButton("⚙")
-        self._settings_btn.setFixedSize(28, 28)
+        self._settings_btn.setProperty("cssClass", "icon")
+        self._settings_btn.setFixedSize(32, 32)
         self._settings_btn.setToolTip("Model settings")
         self._settings_btn.setCheckable(True)
-        self._settings_btn.setStyleSheet("""
-            QPushButton {
-                font-size:14px; border:none;
-                border-radius:8px; background:transparent; color:#555;
-            }
-            QPushButton:hover   { background:#f0f0f0; color:#1a1a2e; }
-            QPushButton:checked { background:#e8f0ff; color:#0095f6; }
-        """)
         header_layout.addWidget(self._settings_btn)
 
         self._export_btn = QPushButton("⤓")
-        self._export_btn.setFixedSize(28, 28)
+        self._export_btn.setProperty("cssClass", "icon")
+        self._export_btn.setFixedSize(32, 32)
         self._export_btn.setToolTip("Export current chat")
-        self._export_btn.setStyleSheet("""
-            QPushButton {
-                font-size:13px; border:none;
-                border-radius:8px; background:transparent; color:#555;
-            }
-            QPushButton:hover { background:#f0f0f0; color:#1a1a2e; }
-        """)
         self._export_btn.clicked.connect(self._export_current_chat)
         header_layout.addWidget(self._export_btn)
 
         self._regen_btn = QPushButton("⟳")
-        self._regen_btn.setFixedSize(28, 28)
+        self._regen_btn.setProperty("cssClass", "icon")
+        self._regen_btn.setFixedSize(32, 32)
         self._regen_btn.setToolTip("Regenerate last response")
-        self._regen_btn.setStyleSheet("""
-            QPushButton {
-                font-size:13px; border:none;
-                border-radius:8px; background:transparent; color:#555;
-            }
-            QPushButton:hover { background:#f0f0f0; color:#1a1a2e; }
-        """)
         self._regen_btn.clicked.connect(self._regenerate_last_response)
         header_layout.addWidget(self._regen_btn)
 
@@ -1223,7 +1473,7 @@ class ChatbotGUI(QWidget):
         self.chat_display = QTextBrowser(self)
         self.chat_display.setOpenLinks(False)
         self.chat_display.setOpenExternalLinks(False)
-        self.chat_display.setHtml(WELCOME_MESSAGE)
+        self.chat_display.setHtml(_welcome_message_html())
         self.chat_display.anchorClicked.connect(self._handle_link_click)
         self.chat_display.setStyleSheet("""
             QTextBrowser {
@@ -1267,8 +1517,8 @@ class ChatbotGUI(QWidget):
         """)
         self._settings_btn.toggled.connect(lambda on: self._settings_panel.setVisible(on))
         sp_layout = QHBoxLayout(self._settings_panel)
-        sp_layout.setContentsMargins(12, 8, 12, 8)
-        sp_layout.setSpacing(16)
+        sp_layout.setContentsMargins(8, 8, 8, 8)
+        sp_layout.setSpacing(8)
 
         temp_col = QVBoxLayout()
         self._temp_label = QLabel(f"Precision  {self._temperature:.2f}")
@@ -1278,7 +1528,7 @@ class ChatbotGUI(QWidget):
         self._temp_slider = QSlider(Qt.Orientation.Horizontal)
         self._temp_slider.setRange(1, 100)
         self._temp_slider.setValue(int(self._temperature * 100))
-        self._temp_slider.setFixedWidth(110)
+        self._temp_slider.setMinimumWidth(60)
         self._temp_slider.valueChanged.connect(self._on_temp_changed)
         temp_col.addWidget(self._temp_slider)
         sp_layout.addLayout(temp_col)
@@ -1291,13 +1541,14 @@ class ChatbotGUI(QWidget):
         self._tok_slider = QSlider(Qt.Orientation.Horizontal)
         self._tok_slider.setRange(1, 40)
         self._tok_slider.setValue(self._num_predict // 128)
-        self._tok_slider.setFixedWidth(110)
+        self._tok_slider.setMinimumWidth(60)
         self._tok_slider.valueChanged.connect(self._on_tok_changed)
         tok_col.addWidget(self._tok_slider)
         sp_layout.addLayout(tok_col)
 
         sp_layout.addStretch()
         reset_btn = QPushButton("Reset")
+        self._reset_settings_btn = reset_btn
         reset_btn.setFixedHeight(26)
         reset_btn.setStyleSheet("""
             QPushButton {
@@ -1402,10 +1653,12 @@ class ChatbotGUI(QWidget):
 
         staging_header = QHBoxLayout()
         staged_lbl = QLabel("Images to send:")
+        self._staged_label = staged_lbl
         staged_lbl.setStyleSheet("font-size:11px;color:#555;")
         staging_header.addWidget(staged_lbl)
         staging_header.addStretch()
         clear_all_btn = QPushButton("Remove all")
+        self._clear_staged_btn = clear_all_btn
         clear_all_btn.setFixedHeight(20)
         clear_all_btn.setStyleSheet("""
             QPushButton {
@@ -1436,7 +1689,157 @@ class ChatbotGUI(QWidget):
         self.move_to_bottom_right()
         self._load_history()
         self._startup_check()
+        self._apply_chat_theme()
         # ── Startup: headless server + auto-pull ─────────────────────────────
+
+    def changeEvent(self, event):
+        if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.StyleChange):
+            QTimer.singleShot(0, self._apply_chat_theme)
+        super().changeEvent(event)
+
+    def _apply_chat_theme(self):
+        dark = _chat_is_dark(self)
+        previous_dark = getattr(self, "_last_chat_theme_dark", None)
+        if previous_dark == dark:
+            return
+        old_colors = _chat_theme_colors(previous_dark) if previous_dark is not None else None
+        colors = _chat_theme_colors(dark)
+        self._last_chat_theme_dark = dark
+        if previous_dark is None:
+            self._chat_document_theme_dark = dark
+
+        if old_colors is not None:
+            if getattr(self, "_stream_buf", None) is not None:
+                self._pending_chat_html_refresh = True
+            else:
+                scrollbar = self.chat_display.verticalScrollBar()
+                scroll_position = scrollbar.value()
+                html = self.chat_display.toHtml()
+
+                def recolor_style(match):
+                    style = match.group(2)
+                    for key, old_color in old_colors.items():
+                        new_color = colors[key]
+                        if old_color != new_color:
+                            pattern = r"(?i)(?<![0-9a-f])" + re.escape(old_color) + r"(?![0-9a-f])"
+                            style = re.sub(pattern, new_color, style)
+                    return match.group(1) + style + match.group(3)
+
+                html = re.sub(r"(?i)(style=\")([^\"]*)(\")", recolor_style, html)
+                self.chat_display.setHtml(html)
+                scrollbar.setValue(scroll_position)
+                self._chat_document_theme_dark = dark
+                self._pending_chat_html_refresh = False
+
+        self.chat_display.setStyleSheet(
+            f"QTextBrowser {{ background:{colors['background']}; color:{colors['text']}; border:none; padding:8px 4px; }}"
+            f"QScrollBar:vertical {{ background:transparent; width:6px; }}"
+            f"QScrollBar::handle:vertical {{ background:{colors['border']}; border-radius:3px; min-height:24px; }}"
+        )
+        self.user_input.setStyleSheet(
+            f"QLineEdit {{ font-size:14px; padding:10px 18px; border:1.5px solid {colors['border']}; border-radius:21px; background:{colors['surface']}; color:{colors['text']}; }}"
+            f"QLineEdit:focus {{ border:1.5px solid {colors['accent']}; }}"
+        )
+        for name in ("_settings_panel", "_staging_area"):
+            widget = getattr(self, name, None)
+            if widget is not None:
+                widget.setStyleSheet(
+                    f"background:{colors['surface']}; color:{colors['text']}; border:1px solid {colors['border']};"
+                )
+        for name in ("_temp_label", "_tok_label", "status_label"):
+            widget = getattr(self, name, None)
+            if widget is not None:
+                widget.setStyleSheet(
+                    f"font-size:11px; color:{colors['muted']}; background:transparent;"
+                )
+        for name in ("attach_button", "mic_button"):
+            widget = getattr(self, name, None)
+            if widget is not None:
+                widget.setStyleSheet(
+                    f"QPushButton {{ font-size:16px; background:{colors['surface']}; color:{colors['text']}; border:none; border-radius:19px; }}"
+                    f"QPushButton:hover {{ background:{colors['border']}; }}"
+                )
+        accent = colors["accent"]
+        border = colors["border"]
+        text_color = colors["text"]
+        muted = colors["muted"]
+        warning_text = colors["warning_text"]
+        hover_accent = "#0082d8" if not dark else "#398dcc"
+        for name in ("_temp_slider", "_tok_slider"):
+            widget = getattr(self, name, None)
+            if widget is not None:
+                widget.setStyleSheet(
+                    f"QSlider::groove:horizontal {{ height:4px; background:{border}; border-radius:2px; }}"
+                    f"QSlider::sub-page:horizontal {{ background:{accent}; border-radius:2px; }}"
+                    f"QSlider::handle:horizontal {{ width:12px; margin:-5px 0; border-radius:6px; background:{accent}; }}"
+                )
+        reset_btn = getattr(self, "_reset_settings_btn", None)
+        if reset_btn is not None:
+            reset_btn.setStyleSheet(
+                f"QPushButton {{ font-size:10px; padding:2px 12px; background:{border}; color:{text_color}; border:none; border-radius:13px; }}"
+                f"QPushButton:hover {{ background:{accent}; color:white; }}"
+            )
+        staged_label = getattr(self, "_staged_label", None)
+        if staged_label is not None:
+            staged_label.setStyleSheet(f"font-size:11px; color:{muted}; background:transparent;")
+        clear_btn = getattr(self, "_clear_staged_btn", None)
+        if clear_btn is not None:
+            clear_btn.setStyleSheet(
+                f"QPushButton {{ font-size:10px; color:{warning_text}; background:transparent; border:none; padding:0 4px; }}"
+                "QPushButton:hover { text-decoration:underline; }"
+            )
+        self.send_button.setStyleSheet(
+            f"QPushButton {{ font-size:18px; font-weight:600; background:{accent}; color:white; border:none; border-radius:20px; padding-left:2px; }}"
+            f"QPushButton:hover {{ background:{hover_accent}; }}"
+        )
+        self.stop_button.setStyleSheet(
+            "QPushButton { font-size:13px; font-weight:600; padding:5px 16px; background:#ff3b30; color:white; border:none; border-radius:19px; }"
+        )
+        for name in ("_settings_btn", "_export_btn", "_regen_btn"):
+            widget = getattr(self, name, None)
+            if widget is not None:
+                widget.setStyleSheet(
+                    f"QPushButton {{ font-size:13px; border:none; border-radius:8px; background:transparent; color:{colors['muted']}; }}"
+                    f"QPushButton:hover {{ background:{colors['surface']}; color:{colors['text']}; }}"
+                    f"QPushButton:checked {{ background:{colors['surface']}; color:{colors['accent']}; border:1px solid {colors['accent']}; }}"
+                )
+        header_button_sizes = {
+            "_history_btn": 16,
+            "_refresh_models_btn": 14,
+            "_rename_btn": 13,
+        }
+        for name, font_size in header_button_sizes.items():
+            widget = getattr(self, name, None)
+            if widget is not None:
+                widget.setStyleSheet(
+                    f"QPushButton {{ font-size:{font_size}px; border:none; "
+                    f"border-radius:8px; background:transparent; color:{muted}; }}"
+                    f"QPushButton:hover {{ background:{colors['surface']}; "
+                    f"color:{text_color}; }}"
+                    f"QPushButton:pressed {{ background:{border}; }}"
+                )
+
+        model_combo = getattr(self, "model_combo", None)
+        if model_combo is not None:
+            model_combo.setStyleSheet(
+                f"QComboBox {{ font-size:12px; padding:2px 10px; "
+                f"border:1px solid {border}; border-radius:8px; "
+                f"background:{colors['surface']}; color:{text_color}; }}"
+                f"QComboBox:focus {{ border:1px solid {accent}; }}"
+                "QComboBox::drop-down { border:none; width:18px; }"
+                f"QComboBox QAbstractItemView {{ background:{colors['surface']}; "
+                f"color:{text_color}; selection-background-color:{accent}; "
+                f"selection-color:white; border:1px solid {border}; }}"
+            )
+
+        sidebar = getattr(self, "_sidebar", None)
+        if sidebar is not None:
+            sidebar.apply_theme(dark)
+
+        if (getattr(self, "_staged_images", None)
+                and hasattr(self, "_thumb_row")
+                and hasattr(self, "_staging_area")):
+            self._refresh_staging_strip()
 
     def _startup_check(self):
         """Start Ollama automatically while keeping local result queries available."""
@@ -1772,7 +2175,7 @@ class ChatbotGUI(QWidget):
         )
 
     def _rebuild_chat_html_from_history(self):
-        self.chat_display.setHtml(WELCOME_MESSAGE)
+        self.chat_display.setHtml(_welcome_message_html())
         self._bot_responses = {}
         self._response_counter = 0
         for line in self.chat_history:
@@ -1838,17 +2241,19 @@ class ChatbotGUI(QWidget):
         self._images_store = saved_images
         self._last_image_paths = []
 
-        html = WELCOME_MESSAGE
+        colors = _chat_theme_colors()
+        html = _welcome_message_html()
         html += (
             '<table width="100%" cellpadding="0" cellspacing="0"><tr>'
             '<td align="center" style="padding:6px 8px;">'
-            '<div style="background-color:#f0f4ff;color:#0055a5;'
-            'border:1px solid #b0c4e8;border-radius:12px;'
+            '<div style="'
+            f'background-color:{colors["surface"]};color:{colors["accent"]};'
+            f'border:1px solid {colors["border"]};border-radius:12px;'
             'padding:8px 16px;font-size:11px;">'
             f'Viewing saved chat: <b>{_escape_text_preserve_breaks(title[:50])}</b>'
             f'&nbsp;&nbsp;·&nbsp;&nbsp;{_escape_text_preserve_breaks(created)}'
             f'&nbsp;&nbsp;·&nbsp;&nbsp;{kind}'
-            '<br><span style="color:#888;font-size:10px;">'
+            f'<br><span style="color:{colors["muted"]};font-size:10px;">'
             'Scroll down to see full conversation</span>'
             '</div></td></tr></table><br>'
         )
@@ -1884,6 +2289,8 @@ class ChatbotGUI(QWidget):
 
         self._response_counter = local_counter
         self.chat_display.setHtml(html)
+        self._chat_document_theme_dark = self._last_chat_theme_dark
+        self._pending_chat_html_refresh = False
         QTimer.singleShot(120, lambda: self.chat_display.verticalScrollBar().setValue(
             self.chat_display.verticalScrollBar().maximum()
         ))
@@ -1980,7 +2387,7 @@ class ChatbotGUI(QWidget):
         else:
             self._save_current_session()
 
-        self.chat_display.setHtml(WELCOME_MESSAGE)
+        self.chat_display.setHtml(_welcome_message_html())
         # MERGED: combined all state resetting into one reusable helper
         self._reset_session_state()
 
@@ -2005,7 +2412,7 @@ class ChatbotGUI(QWidget):
                     os.remove(_HISTORY_FILE)
             except Exception:
                 pass
-            self.chat_display.setHtml(WELCOME_MESSAGE)
+            self.chat_display.setHtml(_welcome_message_html())
 
     # ── Export ────────────────────────────────────────────────────────
 
@@ -2178,15 +2585,14 @@ class ChatbotGUI(QWidget):
     def _make_thumbnail(self, image_path: str) -> QWidget:
         from PyQt6.QtGui import QPixmap
 
+        colors = _chat_theme_colors()
         card = QWidget()
+        card.setObjectName("stagedImageThumbnail")
         card.setFixedSize(80, 64)
-        card.setStyleSheet("""
-            QWidget {
-                background:#ffffff;
-                border:1px solid #d0d8f0;
-                border-radius:10px;
-            }
-        """)
+        card.setStyleSheet(
+            f"QWidget#stagedImageThumbnail {{ background:{colors['surface']}; "
+            f"border:1px solid {colors['border']}; border-radius:10px; }}"
+        )
         card_layout = QVBoxLayout(card)
         card_layout.setContentsMargins(4, 4, 4, 2)
         card_layout.setSpacing(2)
@@ -2204,13 +2610,17 @@ class ChatbotGUI(QWidget):
             thumb_lbl.setPixmap(pix)
         else:
             thumb_lbl.setText("🖼")
-            thumb_lbl.setStyleSheet("font-size:20px;background:transparent;")
+            thumb_lbl.setStyleSheet(
+                f"font-size:20px;color:{colors['muted']};background:transparent;"
+            )
         card_layout.addWidget(thumb_lbl)
 
         fname = os.path.basename(image_path)
         name_lbl = QLabel(fname[:10] + ("…" if len(fname) > 10 else ""))
         name_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        name_lbl.setStyleSheet("font-size:9px;color:#555;background:transparent;")
+        name_lbl.setStyleSheet(
+            f"font-size:9px;color:{colors['text']};background:transparent;"
+        )
         card_layout.addWidget(name_lbl)
 
         remove_btn = QPushButton("✕", card)
@@ -2652,6 +3062,7 @@ class ChatbotGUI(QWidget):
         self._session_created_at = datetime.now().strftime("%Y-%m-%d %H:%M")
         # MERGED: also reset streaming-related state so the next message starts clean
         self._reset_stream_state()
+        self._pending_chat_html_refresh = False
 
     def _launch_text_worker(self, chat_history):
         """EXTRACTED: Launch OllamaWorker with correct configuration and signal mappings (streaming-aware)."""
@@ -3097,6 +3508,10 @@ class ChatbotGUI(QWidget):
         self._response_counter = max(self._response_counter, idx + 1)
         self.chat_history.append(f"Bot: {bot_response}")
         self._reset_stream_state()
+        if getattr(self, "_pending_chat_html_refresh", False):
+            self._pending_chat_html_refresh = False
+            self._last_chat_theme_dark = getattr(self, "_chat_document_theme_dark", None)
+            self._apply_chat_theme()
 
         self._scroll_to_bottom()
         self._update_ollama_status()
@@ -3120,7 +3535,7 @@ class ChatbotGUI(QWidget):
                 os.remove(session_file)
         except Exception:
             pass
-        self.chat_display.setHtml(WELCOME_MESSAGE)
+        self.chat_display.setHtml(_welcome_message_html())
         # MERGED: combined all state resetting into one reusable helper
         self._reset_session_state()
 
