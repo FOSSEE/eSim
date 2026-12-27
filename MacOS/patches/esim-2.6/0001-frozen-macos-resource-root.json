@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "CANDIDATE_NOT_APPLIED",
+  "base_commit": "d86c1891b4e1aced7ce84b910d6fba17025bd87c",
+  "path": "src/configuration/paths.py",
+  "base_git_oid": "a99057910490867b22c40670eebd0cfc38281f85",
+  "base_sha256": "b4685deb10dab4b6e56197b337959830de366e1a7a79d6849bfffee5b78b09b4",
+  "candidate_sha256": "5335ca93158b490697bf45498f8cb85d09b6955e68e63421e6a6e5c9c0341574",
+  "candidate_git_oid": "c77a85a0103bd8e1e356b35b1682d8e02ec8d3ae",
+  "patch_sha256": "610fa7af25696ab2c8c57f3214a36d53202335dff5b94a9ed8f4806013d560cd",
+  "scope": "Frozen macOS resource-root lookup only; source/non-macOS and writable-state helpers preserved",
+  "known_remaining_issue": "Other direct __file__ and QSS image references require bundle-level qualification; this patch alone is not a working frozen application"
+}

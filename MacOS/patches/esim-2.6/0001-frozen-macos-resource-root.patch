@@ -1,0 +1,29 @@
+--- a/src/configuration/paths.py
++++ b/src/configuration/paths.py
+@@ -5,10 +5,25 @@
+ """
+ 
+ import os
++import sys
+ 
+ 
+ def repo_root():
+-    """Return the eSim checkout/install root."""
++    """Return source resources, or Contents/Resources in a frozen macOS app.
++
++    No current-working-directory, user-home or ambient tool-path fallback.
++    Writable configuration still uses the existing separate user-state helpers.
++    """
++    if getattr(sys, "frozen", False) and sys.platform == "darwin":
++        executable = sys.executable
++        if not os.path.isabs(executable):
++            raise RuntimeError("Frozen macOS executable must be absolute")
++        executable_dir = os.path.dirname(executable)
++        contents = os.path.dirname(executable_dir)
++        if (os.path.basename(executable_dir) != "MacOS"
++                or os.path.basename(contents) != "Contents"):
++            raise RuntimeError("Expected Contents/MacOS bundle executable")
++        return os.path.join(contents, "Resources")
+     return os.path.dirname(os.path.dirname(os.path.dirname(
+         os.path.abspath(__file__))))
+ 
