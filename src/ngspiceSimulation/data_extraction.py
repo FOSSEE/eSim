@@ -111,6 +111,7 @@ class DataExtraction:
     def __init__(self) -> None:
         self.obj_appconfig = Appconfig()
         self.x: np.ndarray = np.array([], dtype=np.float64)
+        self.x_name: str = ""
         self.y: List[np.ndarray] = []
         self.NBList: List[str] = []
         self.NBIList: List[str] = []
@@ -333,6 +334,7 @@ class DataExtraction:
                     event_path, x_arr)
 
             self.x = x_arr
+            self.x_name = x_name
             self.volts_length = len(v_names) + len(event_names)
             self.NBIList = i_names
             self.NBList = v_names + event_names + i_names

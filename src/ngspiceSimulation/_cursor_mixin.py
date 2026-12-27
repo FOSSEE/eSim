@@ -48,7 +48,7 @@ class _CursorMixin:
         for line in self.cursor_lines[cursor_num]:
             if line is not None:
                 line.set_xdata([x_pos, x_pos])
-        scale = self._current_axis_scale()
+        scale = self._x_scale
         self.cursor_positions[cursor_num] = x_pos
         # Lightweight X-only update during drag — full per-signal Y readout
         # is deferred to on_canvas_release to keep drag smooth.
@@ -325,7 +325,7 @@ class _CursorMixin:
         if x_pos is None:
             return
         self._end_cursor_blit()  # no-op if not blitting; clears stale snapshot
-        scale = self._current_axis_scale()
+        scale = self._x_scale
 
         # Pad lists so cursor_num is a valid index. Without this, calling
         # set_cursor(1, x) on empty cursor_lines would silently append at
@@ -419,7 +419,7 @@ class _CursorMixin:
         already exist and must NOT be re-created — can refresh just the
         readouts when the visible set changes.
         """
-        scale = self._current_axis_scale()
+        scale = self._x_scale
         for i, x_pos in enumerate(self.cursor_positions):
             if x_pos is not None:
                 self._update_cursor_panel(i, x_pos)

@@ -1318,7 +1318,7 @@ class plotWindow(QWidget, _PaneMixin, _CursorMixin, _FuncTraceMixin, _RenderMixi
     def _collect_plot_data(self) -> Tuple[List[str], "np.ndarray"]:
         """Build a rectangular table of the whole simulation's data.
 
-        First column is the X axis (Time / Frequency / Voltage sweep depending
+        First column is the X axis (Time / Frequency / DC sweep depending
         on analysis type); each following column is one signal from the
         simulation, named with its unit. EVERY node/branch is exported, not
         just the visible/selected traces, so the user can inspect waveforms
@@ -1344,7 +1344,7 @@ class plotWindow(QWidget, _PaneMixin, _CursorMixin, _FuncTraceMixin, _RenderMixi
         if atype == DataExtraction.AC_ANALYSIS:
             x_label = "Frequency (Hz)"
         elif atype == DataExtraction.DC_ANALYSIS:
-            x_label = "Voltage Sweep (V)"
+            x_label, _, _ = self._dc_axis()
         else:
             x_label = "Time (s)"
 
