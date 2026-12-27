@@ -1,0 +1,2 @@
+"""Authored synthetic connectivity fixture; not a KiCad-export qualification."""
+DIVIDER_XML = b'<?xml version="1.0" encoding="utf-8"?>\n<export version="E"><components>\n<comp ref="V1"><value>5</value></comp>\n<comp ref="R1"><value>1k</value></comp>\n<comp ref="R2"><value>1k</value></comp>\n</components><nets>\n<net code="1" name="in"><node ref="V1" pin="1"/><node ref="R1" pin="1"/></net>\n<net code="2" name="out"><node ref="R1" pin="2"/><node ref="R2" pin="1"/></net>\n<net code="3" name="GND"><node ref="R2" pin="2"/><node ref="V1" pin="2"/></net>\n</nets></export>'

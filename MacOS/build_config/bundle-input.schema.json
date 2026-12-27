@@ -1,0 +1,752 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Draft bundle-input contract v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "status": {
+      "const": "draft"
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "architecture": {
+          "const": "arm64"
+        },
+        "minimum_macos": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))?$"
+        }
+      },
+      "required": [
+        "architecture",
+        "minimum_macos"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "root_tree": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "inventory_sha256": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "revision",
+        "root_tree",
+        "inventory_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "entry_point": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "git_oid": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9-]*$"
+        }
+      },
+      "required": [
+        "path",
+        "git_oid",
+        "sha256",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "git_oid": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "destination": {
+            "type": "string",
+            "minLength": 1
+          },
+          "justification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "path",
+          "git_oid",
+          "sha256",
+          "evidence",
+          "destination",
+          "justification"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "python": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            },
+            "architecture": {
+              "enum": [
+                "arm64",
+                "any"
+              ]
+            },
+            "minimum_macos": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))?$"
+            },
+            "location": {
+              "type": "object",
+              "properties": {
+                "root": {
+                  "enum": [
+                    "runtime",
+                    "bundle",
+                    "prerequisite",
+                    "build"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "root",
+                "path"
+              ],
+              "additionalProperties": false
+            },
+            "artifact_sha256": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "artifact": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          },
+          "required": [
+            "name",
+            "version",
+            "architecture",
+            "minimum_macos",
+            "location",
+            "artifact_sha256",
+            "evidence",
+            "artifact"
+          ],
+          "additionalProperties": false
+        },
+        "pyqt6": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            },
+            "architecture": {
+              "enum": [
+                "arm64",
+                "any"
+              ]
+            },
+            "minimum_macos": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))?$"
+            },
+            "location": {
+              "type": "object",
+              "properties": {
+                "root": {
+                  "enum": [
+                    "runtime",
+                    "bundle",
+                    "prerequisite",
+                    "build"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "root",
+                "path"
+              ],
+              "additionalProperties": false
+            },
+            "artifact_sha256": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "artifact": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          },
+          "required": [
+            "name",
+            "version",
+            "architecture",
+            "minimum_macos",
+            "location",
+            "artifact_sha256",
+            "evidence",
+            "artifact"
+          ],
+          "additionalProperties": false
+        },
+        "qt": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            },
+            "architecture": {
+              "enum": [
+                "arm64",
+                "any"
+              ]
+            },
+            "minimum_macos": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))?$"
+            },
+            "location": {
+              "type": "object",
+              "properties": {
+                "root": {
+                  "enum": [
+                    "runtime",
+                    "bundle",
+                    "prerequisite",
+                    "build"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "root",
+                "path"
+              ],
+              "additionalProperties": false
+            },
+            "artifact_sha256": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "artifact": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          },
+          "required": [
+            "name",
+            "version",
+            "architecture",
+            "minimum_macos",
+            "location",
+            "artifact_sha256",
+            "evidence",
+            "artifact"
+          ],
+          "additionalProperties": false
+        },
+        "sip": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            },
+            "architecture": {
+              "enum": [
+                "arm64",
+                "any"
+              ]
+            },
+            "minimum_macos": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))?$"
+            },
+            "location": {
+              "type": "object",
+              "properties": {
+                "root": {
+                  "enum": [
+                    "runtime",
+                    "bundle",
+                    "prerequisite",
+                    "build"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "root",
+                "path"
+              ],
+              "additionalProperties": false
+            },
+            "artifact_sha256": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "artifact": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          },
+          "required": [
+            "name",
+            "version",
+            "architecture",
+            "minimum_macos",
+            "location",
+            "artifact_sha256",
+            "evidence",
+            "artifact"
+          ],
+          "additionalProperties": false
+        },
+        "cocoa": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            },
+            "architecture": {
+              "enum": [
+                "arm64",
+                "any"
+              ]
+            },
+            "minimum_macos": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))?$"
+            },
+            "location": {
+              "type": "object",
+              "properties": {
+                "root": {
+                  "enum": [
+                    "runtime",
+                    "bundle",
+                    "prerequisite",
+                    "build"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "root",
+                "path"
+              ],
+              "additionalProperties": false
+            },
+            "artifact_sha256": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "artifact": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          },
+          "required": [
+            "name",
+            "version",
+            "architecture",
+            "minimum_macos",
+            "location",
+            "artifact_sha256",
+            "evidence",
+            "artifact"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "python",
+        "pyqt6",
+        "qt",
+        "sip",
+        "cocoa"
+      ],
+      "additionalProperties": false
+    },
+    "build_tools": {
+      "type": "object",
+      "properties": {
+        "pyinstaller": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            },
+            "architecture": {
+              "enum": [
+                "arm64",
+                "any"
+              ]
+            },
+            "minimum_macos": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))?$"
+            },
+            "location": {
+              "type": "object",
+              "properties": {
+                "root": {
+                  "enum": [
+                    "runtime",
+                    "bundle",
+                    "prerequisite",
+                    "build"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "root",
+                "path"
+              ],
+              "additionalProperties": false
+            },
+            "artifact_sha256": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "artifact": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9-]*$"
+            }
+          },
+          "required": [
+            "name",
+            "version",
+            "architecture",
+            "minimum_macos",
+            "location",
+            "artifact_sha256",
+            "evidence",
+            "artifact"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "pyinstaller"
+      ],
+      "additionalProperties": false
+    },
+    "compatibility": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "native_dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "declared",
+              "unresolved"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "declaration": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+              },
+              "architecture": {
+                "enum": [
+                  "arm64",
+                  "any"
+                ]
+              },
+              "minimum_macos": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))?$"
+              },
+              "location": {
+                "type": "object",
+                "properties": {
+                  "root": {
+                    "enum": [
+                      "runtime",
+                      "bundle",
+                      "prerequisite",
+                      "build"
+                    ]
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "root",
+                  "path"
+                ],
+                "additionalProperties": false
+              },
+              "artifact_sha256": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "evidence": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "artifact": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-z][a-z0-9-]*$"
+              }
+            },
+            "required": [
+              "name",
+              "version",
+              "architecture",
+              "minimum_macos",
+              "location",
+              "artifact_sha256",
+              "evidence",
+              "artifact"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "status",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "source_blob",
+              "artifact",
+              "dependency_metadata",
+              "compatibility"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "path",
+          "kind",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "target",
+    "source",
+    "entry_point",
+    "resources",
+    "runtime",
+    "build_tools",
+    "compatibility",
+    "native_dependencies",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

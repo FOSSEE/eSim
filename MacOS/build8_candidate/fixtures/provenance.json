@@ -1,0 +1,38 @@
+{
+  "changes": [
+    "Translate cached resistor and authored DC source definitions from mils to mm, preserving terminal numbers and locations",
+    "Embed both symbol definitions in lib_symbols",
+    "Preserve R1/R2=1k, V1=5 positive at in, and electrical topology",
+    "Replace ground power symbol by explicit global 0 label on same ground net",
+    "Simplify redundant wire segments; use global in/out/0 labels; stable UUIDs; project name Divider",
+    "Omit unused footprint filters; no external libraries, models or simulation directives"
+  ],
+  "expected_pins": {
+    "R1": {
+      "1": "in",
+      "2": "out"
+    },
+    "R2": {
+      "1": "out",
+      "2": "0"
+    },
+    "V1": {
+      "1": "in",
+      "2": "0"
+    }
+  },
+  "files": {
+    "Divider.kicad_sch": "26beb936324fa42816ae5a742b969eba493231af4faa1c81a7378eba45a88353",
+    "LICENSE": "12ac5047f2af0522f06798b1589ffc4599bc29c91f954d7874e0320634e777c0"
+  },
+  "format": "Self-contained modern KiCad 20250114; no external symbol lookup",
+  "legacy_cache_sha256": "a045873ac891cb647bad9635aa123e7a67eebf91b52e8020811274dc46059e70",
+  "legacy_schematic_sha256": "f025788edaf13a0dc0456dfbca06519cd55d98a486293204c6c41e80ca083b1b",
+  "native_execution_authorized": false,
+  "pinned_resistor_origin": {
+    "git_blob": "951a4f658f03bc110d3c96bc096a109badf32588",
+    "path": "Examples/RC/RC-cache.lib"
+  },
+  "source_commit": "d86c1891b4e1aced7ce84b910d6fba17025bd87c",
+  "status": "STATIC_ONLY_NOT_KICAD_QUALIFIED"
+}

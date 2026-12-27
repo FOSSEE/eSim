@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Explicit package-content verification contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "members", "package_info", "scripts", "hooks"],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "members": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["Bom", "Payload", "Scripts", "PackageInfo"],
+      "properties": {
+        "Bom": {"$ref": "#/$defs/sha256"},
+        "Payload": {"$ref": "#/$defs/sha256"},
+        "Scripts": {"$ref": "#/$defs/sha256"},
+        "PackageInfo": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "package_info": {
+      "type": "object",
+      "required": ["identifier", "version", "install-location"],
+      "propertyNames": {"pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$"},
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "scripts": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1024,
+      "required": ["."],
+      "additionalProperties": {"$ref": "#/$defs/entry"}
+    },
+    "hooks": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "preinstall": {"$ref": "#/$defs/hook"},
+        "postinstall": {"$ref": "#/$defs/hook"}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "mode", "sha256"],
+      "properties": {
+        "type": {"enum": ["file", "directory"]},
+        "mode": {"type": "string", "pattern": "^0[0-7]{3}$"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "hook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "interpreter", "timeout"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "interpreter": {"type": "string", "pattern": "^#!/[^\\r\\n]+$"},
+        "timeout": {"type": "string", "pattern": "^[1-9][0-9]{0,5}$"}
+      }
+    }
+  }
+}
