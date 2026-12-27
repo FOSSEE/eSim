@@ -1,0 +1,12 @@
+{
+  "status": "DERIVED_FROM_QUALIFIED_KICAD_XML",
+  "source_schematic_sha256": "7a35cf7caf845c98d3bc23ce591d0ff30da3a5e5d019cd433cb9b500b28c71f3",
+  "actual_export_sha256": "3be1b2c2d19cd24ca4c4bcf0d06793e520aa59f5bf049c96a976709f2365bab8",
+  "primitive_view_sha256": "9b231367fdef293fccb78683891658f4f7b1697b0f536ec4dc3487497b4e5e22",
+  "transformation": "Reviewed empty non-electrical metadata only; ref/value/nets/pin graph retained; full actual XML remains in private qualification evidence",
+  "native_result_sha256": "87aaadd1880dda80e9eae8084dc92cd45319772a917ea78868e7a2c53c9383d0",
+  "native_samples": 6,
+  "maximum_absolute_error": 0.0,
+  "license": "../corrected/LICENSE",
+  "derived_RC_RLC_cases": "Synthetic proposed runtime fixtures, not KiCad-exported or natively qualified"
+}

@@ -1,0 +1,2005 @@
+diff --git a/src/browser/Welcome.py b/src/browser/Welcome.py
+--- a/src/browser/Welcome.py
++++ b/src/browser/Welcome.py
+@@ -16,7 +16,8 @@
+ 
+ 
+ # Repo root: src/browser/Welcome.py -> ../.. -> repo root, where images/ lives.
+-_BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
++from configuration import paths as _resource_paths
++_BASE_DIR = _resource_paths.repo_root()
+ INIT_PATH = _BASE_DIR + os.sep
+ 
+ 
+diff --git a/src/configuration/circuit_runtime/__init__.py b/src/configuration/circuit_runtime/__init__.py
+new file mode 100644
+--- /dev/null
++++ b/src/configuration/circuit_runtime/__init__.py
+@@ -0,0 +1 @@
++"""Isolated basic-circuit integration; native execution remains disabled."""
+diff --git a/src/configuration/circuit_runtime/basic.py b/src/configuration/circuit_runtime/basic.py
+new file mode 100644
+--- /dev/null
++++ b/src/configuration/circuit_runtime/basic.py
+@@ -0,0 +1,265 @@
++"""Managed RLC circuit preparation and real-valued ngspice ASCII results.
++
++No process launch, arbitrary SPICE execution, model lookup or implicit library
++selection. This deliberately limited path reuses the pinned upstream netlister
++only after validating its input. Generated decks are not simulation evidence.
++"""
++from dataclasses import dataclass
++import math
++from pathlib import Path
++import re
++import tempfile
++from types import FunctionType
++import xml.etree.ElementTree as ET
++
++from ..project_runtime.runtime_paths import IsolationError
++from .upstream.KicadNetlister import xml_to_spice_lines
++
++
++# Execute the unchanged pinned function with private globals, not mutable
++# monkeypatches of the upstream module. Primitive-only validation below makes
++# model/subcircuit classification unnecessary. Explicit false predicates prevent
++# its default filesystem scans of unapproved library/project directories.
++_primitive_converter = FunctionType(
++    xml_to_spice_lines.__code__,
++    dict(xml_to_spice_lines.__globals__,
++         _is_model_value=lambda value: False,
++         _is_subcircuit_value=lambda value, directory: False),
++    'primitive_xml_to_spice_lines', xml_to_spice_lines.__defaults__)
++
++MAX_XML = 1024 * 1024
++MAX_COMPONENTS = 256
++MAX_RAW = 8 * 1024 * 1024
++MAX_POINTS = 10000
++NUMBER = re.compile(r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?(?:meg|[tgkmunpf])?', re.I)
++SCALES = {'t': 1e12, 'g': 1e9, 'meg': 1e6, 'k': 1e3, 'm': 1e-3,
++          'u': 1e-6, 'n': 1e-9, 'p': 1e-12, 'f': 1e-15}
++
++
++def number(value):
++    """SPICE M means milli; never interpret it as mega or allow expressions."""
++    if not isinstance(value, str) or not NUMBER.fullmatch(value):
++        raise IsolationError('Expected a finite literal SPICE number')
++    suffix = re.search(r'(meg|[tgkmunpf])$', value, re.I)
++    numeric = value[:suffix.start()] if suffix else value
++    result = float(numeric) * (SCALES[suffix.group().lower()] if suffix else 1)
++    if not math.isfinite(result):
++        raise IsolationError('Nonfinite value')
++    return result
++
++
++def validated_xml(raw):
++    """Fail on unsupported topology/fields instead of silently losing devices."""
++    if not isinstance(raw, bytes) or len(raw) > MAX_XML or not raw.strip():
++        raise IsolationError('Bounded nonempty XML required')
++    # Reject declarations/entities before ElementTree can expand them. UTF-8
++    # only, so UTF-16 cannot disguise these byte patterns.
++    try:
++        text = raw.decode('utf-8')
++        if '<!DOCTYPE' in text.upper() or '<!ENTITY' in text.upper() or '\x00' in text:
++            raise IsolationError('XML DTDs/entities/encodings outside UTF-8 are unsupported')
++        root = ET.fromstring(text)
++    except (UnicodeError, ET.ParseError) as exc:
++        raise IsolationError('Invalid UTF-8 circuit XML') from exc
++    if root.tag != 'export' or root.find('components') is None or root.find('nets') is None:
++        raise IsolationError('Expected a KiCad XML export with components and nets')
++    components = root.findall('./components/comp')
++    if not 1 <= len(components) <= MAX_COMPONENTS:
++        raise IsolationError('Component count outside limited RLC scope')
++    refs = {}; pins = {}; nets = []; codes = set(); spellings = set()
++    for comp in components:
++        ref = comp.get('ref', '')
++        if not re.fullmatch(r'[RCLVI][1-9][0-9]*', ref, re.I) or ref.lower() in refs:
++            raise IsolationError('Only unique two-terminal R/C/L/V/I devices are supported')
++        # Modern Sim.*, pin remapping, disabled components and model fields can
++        # change electrical meaning. Require their separate review, never ignore.
++        if comp.findall('./fields/field') or len(comp.findall('value')) != 1:
++            raise IsolationError('Simulation fields or ambiguous values require separate support')
++        value = comp.findtext('value', '').strip()
++        numeric = number(value)
++        if ref[0].upper() in 'RCL' and numeric <= 0:
++            raise IsolationError('Passive values must be positive')
++        refs[ref.lower()] = (ref, value); pins[ref.lower()] = {}
++    net_elements = root.findall('./nets/net')
++    if not 2 <= len(net_elements) <= 512:
++        raise IsolationError('Expected a bounded connected circuit')
++    for net in net_elements:
++        code = net.get('code', ''); label = net.get('name', '')
++        if not re.fullmatch(r'[1-9][0-9]*', code) or code in codes:
++            raise IsolationError('Unique positive net codes required')
++        codes.add(code)
++        # Restrict spellings rather than letting sanitization collapse signals.
++        if not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*|0', label):
++            raise IsolationError('Use simple ASCII node labels in this limited scope')
++        node = '0' if label.lower() in {'0', 'gnd', 'esim_gnd'} else label.lower()
++        if node in spellings:
++            raise IsolationError('Duplicate/collapsing net labels would short distinct nets')
++        spellings.add(node); nets.append(node)
++        nodes = net.findall('node')
++        if not nodes or len(nodes) > MAX_COMPONENTS * 2:
++            raise IsolationError('Empty/oversized net')
++        for connection in nodes:
++            ref = connection.get('ref', '').lower(); pin = connection.get('pin', '')
++            if ref not in refs or pin not in {'1', '2'} or pin in pins[ref]:
++                raise IsolationError('Unknown, duplicate or unsupported device pin')
++            pins[ref][pin] = node
++    if '0' not in nets:
++        raise IsolationError('An explicit ground net is required')
++    graph = {node: set() for node in nets}
++    for ref, connections in pins.items():
++        if set(connections) != {'1', '2'} or connections['1'] == connections['2']:
++            raise IsolationError('Every device requires two distinct connected terminals')
++        a, b = connections['1'], connections['2']; graph[a].add(b); graph[b].add(a)
++    reached = {'0'}; pending = ['0']
++    while pending:
++        for node in graph[pending.pop()] - reached:
++            reached.add(node); pending.append(node)
++    if reached != set(nets):
++        raise IsolationError('Disconnected floating circuit island')
++    return root, refs, tuple(sorted(set(nets) - {'0'}))
++
++
++@dataclass(frozen=True)
++class Sweep:
++    source: str = 'V1'
++    start: str = '0'
++    stop: str = '5'
++    step: str = '1'
++
++
++def convert_xml(raw, scratch, sweep=Sweep()):
++    """Use the actual pinned converter, then add a fixed bounded DC analysis.
++
++    scratch must be a fresh private directory created inside the managed runtime
++    by CircuitSession. No upstream generate_netlist()/subprocess function runs.
++    """
++    _, refs, nodes = validated_xml(raw)
++    if (not isinstance(sweep.source, str) or sweep.source.lower() not in refs
++            or sweep.source[0].upper() not in 'VI'):
++        raise IsolationError('DC sweep requires an existing independent source')
++    start, stop, step = [number(v) for v in (sweep.start, sweep.stop, sweep.step)]
++    if step <= 0 or stop <= start or (stop - start) / step + 1 > MAX_POINTS:
++        raise IsolationError('DC sweep must have positive bounded ascending steps')
++    scratch = Path(scratch)
++    xml = scratch / 'circuit.netlist.xml'
++    with xml.open('xb') as handle:
++        handle.write(raw)
++    try:
++        lines = _primitive_converter(str(xml), title='Managed basic RLC circuit', proj_dir=str(scratch))
++    finally:
++        xml.unlink()
++    # The wrapper guarantees primitive-only, one-token literal values; verify
++    # upstream output still matches every component without silently dropping it.
++    devices = [line for line in lines if line and not line.startswith('*') and line != '.end']
++    if len(devices) != len(refs) or {line.split()[0] for line in devices} != set(refs):
++        raise IsolationError('Unexpected upstream conversion result')
++    expected = {ref: value for ref, (_, value) in refs.items()}
++    for line in devices:
++        fields = line.split()
++        if (len(fields) != 4 or fields[1] not in (*nodes, '0') or fields[2] not in (*nodes, '0')
++                or fields[3] != expected[fields[0]]):
++            raise IsolationError('Converted device is outside the approved primitive scope')
++    vectors = tuple('v(' + node + ')' for node in nodes)
++    deck = '\n'.join(lines[:-1] + [
++        '.control', 'set filetype=ascii',
++        f'dc {sweep.source.lower()} {sweep.start} {sweep.stop} {sweep.step}',
++        'write result.raw ' + ' '.join(vectors), 'quit', '.endc', '.end', ''])
++    return deck.encode(), vectors
++
++
++@dataclass(frozen=True)
++class Trace:
++    names: tuple
++    units: tuple
++    rows: tuple
++
++
++def parse_ascii_raw(raw):
++    """Parse one real-valued ngspice ASCII plot; reject incomplete/complex data.
++
++    This does not manufacture simulated values or claim AC complex support.
++    Synthetic fixtures must be labeled as such by callers.
++    """
++    if not isinstance(raw, bytes) or not 0 < len(raw) <= MAX_RAW:
++        raise IsolationError('Result exceeds bounded ASCII scope')
++    try:
++        lines = raw.decode('ascii').splitlines()
++    except UnicodeError as exc:
++        raise IsolationError('Binary/Unicode raw output unsupported') from exc
++    try:
++        variable_index = lines.index('Variables:'); value_index = lines.index('Values:')
++        headers = {}
++        for line in lines[:variable_index]:
++            key, value = line.split(':', 1)
++            if key in headers:
++                raise ValueError('Duplicate header')
++            headers[key] = value.strip()
++        if headers['Flags'] != 'real' or headers['Plotname'] != 'DC transfer characteristic':
++            raise ValueError('Only real DC sweep data is supported')
++        count, points = int(headers['No. Variables']), int(headers['No. Points'])
++        if not 2 <= count <= 513 or not 2 <= points <= MAX_POINTS:
++            raise ValueError('Invalid dimensions')
++        variables = [line.split() for line in lines[variable_index + 1:value_index]]
++        if len(variables) != count or any(len(row) != 3 or row[0] != str(i) for i, row in enumerate(variables)):
++            raise ValueError('Invalid variable sequence')
++        names = tuple(row[1] for row in variables); units = tuple(row[2] for row in variables)
++        if (len(set(n.lower() for n in names)) != count
++                or not all(re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*|[vi]-sweep|v\(v-sweep\)|i\(i-sweep\)|v\([A-Za-z_][A-Za-z_0-9]*\)', n) for n in names)
++                or any(unit not in {'voltage', 'current'} for unit in units)):
++            raise ValueError('Ambiguous variables/units')
++        values = [line.split() for line in lines[value_index + 1:] if line.strip()]
++        if len(values) != count * points:
++            raise ValueError('Missing/trailing result values')
++        rows = []
++        for point in range(points):
++            block = values[point * count:(point + 1) * count]
++            if len(block[0]) != 2 or block[0][0] != str(point) or any(len(v) != 1 for v in block[1:]):
++                raise ValueError('Invalid sample sequence')
++            row = tuple(float(v[-1]) for v in block)
++            if not all(math.isfinite(v) for v in row):
++                raise ValueError('Nonfinite sample')
++            if rows and row[0] <= rows[-1][0]:
++                raise ValueError('Nonascending sweep')
++            rows.append(row)
++    except (ValueError, KeyError, IndexError) as exc:
++        raise IsolationError('Malformed or unsupported ngspice ASCII result: ' + str(exc)) from exc
++    return Trace(names, units, tuple(rows))
++
++
++class CircuitSession:
++    """Attach bounded preparation/results to the existing owned project model.
++
++    Never allows native execution; no execution grants are created by this API.
++    Existing store boundaries, ownership and no-overwrite writes are reused.
++    """
++    def __init__(self, project):
++        self.project = project
++
++    def prepare(self, xml_leaf, deck_leaf='basic.cir', sweep=Sweep()):
++        p = self.project; p.check()
++        if p.current is None or p.dirty:
++            raise IsolationError('Open a project and save/close any unsaved text first')
++        if Path(xml_leaf).suffix != '.xml' or Path(deck_leaf).suffix != '.cir':
++            raise IsolationError('Expected managed .xml input and a new .cir output')
++        source = p.store.project_file(p.current, xml_leaf)
++        if source.stat().st_size > MAX_XML:
++            raise IsolationError('Oversized circuit XML')
++        raw = p.store.read(source)
++        tmp = p.store.target('tmp'); tmp.mkdir(exist_ok=True)
++        with tempfile.TemporaryDirectory(prefix='circuit-', dir=tmp) as work:
++            deck, vectors = convert_xml(raw, work, sweep)
++        output = p.store.project_file(p.current, deck_leaf)
++        p.store.write(output, deck)  # Exclusive publish; never clobber editor content.
++        return output, vectors
++
++    def result(self, raw_leaf):
++        p = self.project; p.check()
++        if p.current is None or Path(raw_leaf).suffix != '.raw':
++            raise IsolationError('Select a .raw file in the active managed project')
++        path = p.store.project_file(p.current, raw_leaf)
++        if path.stat().st_size > MAX_RAW:
++            raise IsolationError('Oversized result')
++        return parse_ascii_raw(p.store.read(path))
++
++    def simulate(self):
++        raise IsolationError('Native execution disabled: no qualified ngspice dependency or execution grant')
+diff --git a/src/configuration/circuit_runtime/execution.py b/src/configuration/circuit_runtime/execution.py
+new file mode 100644
+--- /dev/null
++++ b/src/configuration/circuit_runtime/execution.py
+@@ -0,0 +1,127 @@
++"""One explicit, bounded divider run for a separately authorized new profile.
++
++Never imported by build 5. This capability is NOT a general SPICE launcher:
++the input must match the qualified divider bytes, the executable hash is fixed,
++and only one launch is allowed. The enclosing profile must independently admit
++this capability and retain its network/other-tool restrictions.
++"""
++import hashlib
++import json
++import os
++from pathlib import Path
++import signal
++import subprocess
++import tempfile
++import uuid
++
++from .basic import convert_xml, parse_ascii_raw
++from ..project_runtime.runtime_paths import IsolationError
++
++DIVIDER_XML_SHA256 = 'd86d959d1cf293770889792d8793d015aab20ba1087ee5150b4014fcd06cef99'
++
++
++class NativeGate:
++    """Audit exception for exactly one armed Popen; all other events stay denied."""
++    def __init__(self, binary, expected_sha256, state):
++        self.binary = Path(binary)
++        self.sha256 = expected_sha256
++        self.state = Path(state).resolve()
++        self.armed = None
++        self.used = False
++
++    def arm(self, command, cwd, env):
++        if self.used or self.armed is not None:
++            raise IsolationError('Native launch capability already used')
++        if (list(command) != [str(self.binary), '-n', '-b', 'divider.cir']
++                or not Path(cwd).resolve().is_relative_to(self.state / 'outputs')
++                or hashlib.sha256(self.binary.read_bytes()).hexdigest() != self.sha256):
++            raise IsolationError('Native launch does not match the qualified engine/profile')
++        self.armed = (list(command), str(cwd), dict(env))
++
++    def admit(self, event, args):
++        if event != 'subprocess.Popen' or self.used or self.armed is None:
++            return False
++        executable, command, cwd, env = args
++        if (executable != str(self.binary) or list(command) != self.armed[0]
++                or str(cwd) != self.armed[1] or env != self.armed[2]):
++            return False
++        self.used = True; self.armed = None
++        return True
++
++
++class DividerExecutor:
++    def __init__(self, gate):
++        self.gate = gate
++        self.attempted = False
++        self.last_job = None
++
++    def __call__(self, circuits):
++        project = circuits.project; project.check()
++        if self.attempted:
++            raise IsolationError('One simulation attempt already consumed; no retry')
++        if project.current is None or project.dirty:
++            raise IsolationError('Save the active project buffer before simulation')
++        path = project.store.project_file(project.current, 'divider.xml')
++        if path.stat().st_size > 1024 * 1024:
++            raise IsolationError('Oversized divider input')
++        raw = project.store.read(path)
++        if hashlib.sha256(raw).hexdigest() != DIVIDER_XML_SHA256:
++            raise IsolationError('Only the exact qualified divider fixture may run')
++        output = project.store.project_file(project.current, 'simulation.raw')
++        if output.exists():
++            raise IsolationError('Existing simulation result will not be overwritten')
++        self.attempted = True
++        job = project.store.target('outputs', 'divider-' + uuid.uuid4().hex)
++        job.mkdir(mode=0o700); self.last_job = job
++        record = {'status': 'PREPARING', 'maximum_seconds': 20, 'automatic_retry': False}
++        try:
++            with tempfile.TemporaryDirectory(prefix='convert-', dir=job) as scratch:
++                deck, _ = convert_xml(raw, scratch)
++            project.store.write(job / 'divider.cir', deck)
++            for leaf in ('home', 'tmp', 'init'):
++                (job / leaf).mkdir(mode=0o700)
++            # Explicit empty system-init file: no plugin loads or external source
++            # commands. -n separately disables the personal .spiceinit lookup.
++            project.store.write(job / 'init/spinit', b'')
++            env = {'PATH': '/usr/bin:/bin', 'HOME': str(job / 'home'),
++                   'CFFIXED_USER_HOME': str(job / 'home'), 'TMPDIR': str(job / 'tmp'),
++                   'LANG': 'C', 'LC_ALL': 'C', 'SPICE_SCRIPTS': str(job / 'init'),
++                   'SPICE_LIB_DIR': str(job / 'init'), 'SPICE_INPUT_DIR': str(job)}
++            command = [str(self.gate.binary), '-n', '-b', 'divider.cir']
++            self.gate.arm(command, job, env)
++            with (job / 'stdout.log').open('xb') as out, (job / 'stderr.log').open('xb') as err:
++                process = subprocess.Popen(command, cwd=str(job), env=env, stdout=out,
++                                           stderr=err, start_new_session=True)
++                try:
++                    code = process.wait(timeout=20)
++                except subprocess.TimeoutExpired:
++                    os.killpg(process.pid, signal.SIGTERM)
++                    try: process.wait(timeout=3)
++                    except subprocess.TimeoutExpired:
++                        os.killpg(process.pid, signal.SIGKILL); process.wait(timeout=3)
++                    raise IsolationError('Simulation backstop reached; no retry')
++            record['os_exit_code'] = code
++            if code != 0:
++                raise IsolationError('ngspice did not exit normally; preserve run logs')
++            result_path = project.store.check(job / 'result.raw')
++            if result_path.stat().st_size > 8 * 1024 * 1024:
++                raise IsolationError('Simulation output exceeds result limit')
++            result = project.store.read(result_path); trace = parse_ascii_raw(result)
++            if (trace.names != ('v(v-sweep)', 'v(in)', 'v(out)') or len(trace.rows) != 6
++                    or any(abs(row[0] - i) > 1e-6 or abs(row[1] - i) > 1e-6
++                           or abs(row[2] - i / 2) > 1e-6 for i, row in enumerate(trace.rows))):
++                raise IsolationError('Divider output failed the independent numerical oracle')
++            if hashlib.sha256(self.gate.binary.read_bytes()).hexdigest() != self.gate.sha256:
++                raise IsolationError('Engine identity changed during the run')
++            project.store.write(output, result)
++            record.update(status='PASS_REAL_DIVIDER', samples=6,
++                          result_sha256=hashlib.sha256(result).hexdigest(),
++                          stderr=project.store.read(job / 'stderr.log').decode('utf-8', 'replace'))
++            return trace
++        except BaseException as exc:
++            project.stop_with_draft()
++            record.update(status='FAIL_STOPPED', error=repr(exc))
++            raise
++        finally:
++            self.gate.armed = None
++            project.store.write(job / 'run.json', json.dumps(record, sort_keys=True).encode())
+diff --git a/src/configuration/circuit_runtime/fixtures.py b/src/configuration/circuit_runtime/fixtures.py
+new file mode 100644
+--- /dev/null
++++ b/src/configuration/circuit_runtime/fixtures.py
+@@ -0,0 +1,2 @@
++"""Authored synthetic connectivity fixture; not a KiCad-export qualification."""
++DIVIDER_XML = b'<?xml version="1.0" encoding="utf-8"?>\n<export version="E"><components>\n<comp ref="V1"><value>5</value></comp>\n<comp ref="R1"><value>1k</value></comp>\n<comp ref="R2"><value>1k</value></comp>\n</components><nets>\n<net code="1" name="in"><node ref="V1" pin="1"/><node ref="R1" pin="1"/></net>\n<net code="2" name="out"><node ref="R1" pin="2"/><node ref="R2" pin="1"/></net>\n<net code="3" name="GND"><node ref="R2" pin="2"/><node ref="V1" pin="2"/></net>\n</nets></export>'
+diff --git a/src/configuration/circuit_runtime/gui_frozen_scenario.py b/src/configuration/circuit_runtime/gui_frozen_scenario.py
+new file mode 100644
+--- /dev/null
++++ b/src/configuration/circuit_runtime/gui_frozen_scenario.py
+@@ -0,0 +1,128 @@
++"""Frozen candidate qualification; runs only under its fresh explicit grant.
++
++Not called by portable tests or build 5. Uses real widgets and real ngspice,
++checks actual disk bytes/numbers and closes through the real Exit dialog.
++"""
++def run(window, panel, app, evidence):
++    import json
++    from PyQt6 import QtCore, QtTest, QtWidgets
++    checks = {}; errors = []
++    circuit = window._circuit_panel
++    project = panel.session
++
++    def check(name, condition):
++        checks[name] = bool(condition)
++        if not condition: raise AssertionError(name)
++
++    def answer_input():
++        try:
++            dialog = app.activeModalWidget()
++            check('new_project_dialog', isinstance(dialog, QtWidgets.QInputDialog))
++            edit = dialog.findChild(QtWidgets.QLineEdit)
++            edit.setFocus(); QtTest.QTest.keyClicks(edit, 'Divider')
++            box = dialog.findChild(QtWidgets.QDialogButtonBox)
++            QtTest.QTest.mouseClick(box.button(QtWidgets.QDialogButtonBox.StandardButton.Ok), QtCore.Qt.MouseButton.LeftButton)
++        except BaseException as exc:
++            errors.append(repr(exc))
++            if app.activeModalWidget(): app.activeModalWidget().reject()
++
++    def answer_exit():
++        try:
++            dialog = app.activeModalWidget()
++            check('actual_exit_confirmation', isinstance(dialog, QtWidgets.QMessageBox))
++            QtTest.QTest.mouseClick(dialog.button(QtWidgets.QMessageBox.StandardButton.Yes), QtCore.Qt.MouseButton.LeftButton)
++        except BaseException as exc:
++            errors.append(repr(exc))
++
++    try:
++        check('actual_esim_window_visible', window.isVisible() and panel.isVisible() and circuit.isVisible())
++        check('menus_in_window', not window.menuBar().isNativeMenuBar())
++        check('five_menu_names', [a.text().replace('&', '') for a in window.menuBar().actions()] == ['File', 'Edit', 'View', 'Tools', 'Help'])
++        button = next(b for b in panel.findChildren(QtWidgets.QPushButton) if b.text() == 'New project')
++        QtCore.QTimer.singleShot(80, answer_input)
++        QtTest.QTest.mouseClick(button, QtCore.Qt.MouseButton.LeftButton)
++        check('project_created', project.current is not None and project.current.name == 'Divider')
++        def new_text_file():
++            try:
++                dialog = app.activeModalWidget()
++                check('new_text_file_dialog', isinstance(dialog, QtWidgets.QInputDialog))
++                edit = dialog.findChild(QtWidgets.QLineEdit)
++                edit.setFocus(); QtTest.QTest.keyClicks(edit, 'review.txt')
++                box = dialog.findChild(QtWidgets.QDialogButtonBox)
++                QtTest.QTest.mouseClick(box.button(QtWidgets.QDialogButtonBox.StandardButton.Ok), QtCore.Qt.MouseButton.LeftButton)
++            except BaseException as exc:
++                errors.append(repr(exc))
++                if app.activeModalWidget(): app.activeModalWidget().reject()
++        new_button = next(b for b in panel.findChildren(QtWidgets.QPushButton) if b.text() == 'New text file')
++        QtCore.QTimer.singleShot(80, new_text_file)
++        QtTest.QTest.mouseClick(new_button, QtCore.Qt.MouseButton.LeftButton)
++        check('new_text_file_selected', project.document is not None and project.document.path.name == 'review.txt')
++        check('editor_writable_and_focused', not panel.editor.isReadOnly() and panel.editor.hasFocus())
++        expected_text = 'Mentor build file editing and saving qualified.'
++        QtTest.QTest.keyClicks(panel.editor, expected_text)
++        check('typed_buffer_dirty', project.dirty and panel.editor.toPlainText() == expected_text)
++        save = next(b for b in panel.findChildren(QtWidgets.QPushButton) if b.text() == 'Save')
++        QtTest.QTest.mouseClick(save, QtCore.Qt.MouseButton.LeftButton)
++        check('typed_content_saved', project.store.read(project.current / 'review.txt') == expected_text.encode() and not project.dirty)
++        QtTest.QTest.keyClicks(panel.editor, ' Unsaved check.')
++        expected_text += ' Unsaved check.'
++        def cancel_close():
++            try:
++                dialog = app.activeModalWidget()
++                check('unsaved_close_dialog', isinstance(dialog, QtWidgets.QMessageBox))
++                QtTest.QTest.mouseClick(dialog.button(QtWidgets.QMessageBox.StandardButton.Cancel), QtCore.Qt.MouseButton.LeftButton)
++            except BaseException as exc:
++                errors.append(repr(exc))
++                if app.activeModalWidget(): app.activeModalWidget().reject()
++        close = next(b for b in panel.findChildren(QtWidgets.QPushButton) if b.text() == 'Close project')
++        QtCore.QTimer.singleShot(80, cancel_close)
++        QtTest.QTest.mouseClick(close, QtCore.Qt.MouseButton.LeftButton)
++        check('cancel_retains_project_and_unsaved_editor', project.current is not None and project.dirty and panel.editor.toPlainText() == expected_text)
++        QtTest.QTest.mouseClick(save, QtCore.Qt.MouseButton.LeftButton)
++        check('unsaved_buffer_saved_without_discard', project.store.read(project.current / 'review.txt') == expected_text.encode())
++        QtTest.QTest.mouseClick(circuit.example_button, QtCore.Qt.MouseButton.LeftButton)
++        check('example_and_deck_saved', (project.current / 'divider.xml').is_file() and (project.current / 'basic.cir').is_file())
++        check('conversion_success', circuit.last_error is None)
++        panel.refresh()
++        item = next(panel.files.item(i) for i in range(panel.files.count()) if panel.files.item(i).text() == 'basic.cir')
++        QtTest.QTest.mouseClick(panel.files.viewport(), QtCore.Qt.MouseButton.LeftButton, pos=panel.files.visualItemRect(item).center())
++        check('deck_activated_in_editor', project.document is not None and project.document.path.name == 'basic.cir')
++        check('saved_deck_matches_editor', project.store.read(project.document.path).decode() == panel.editor.toPlainText())
++        check('one_simulation_button_enabled', circuit.run_button.isEnabled())
++        QtTest.QTest.mouseClick(circuit.run_button, QtCore.Qt.MouseButton.LeftButton)
++        check('run_no_ui_error', circuit.last_error is None)
++        check('native_attempt_consumed', circuit.executor.attempted and circuit.executor.gate.used)
++        check('one_simulation_button_now_disabled', not circuit.run_button.isEnabled())
++        trace = circuit.loaded_trace
++        check('six_real_samples', trace is not None and len(trace.rows) == 6)
++        check('numerical_divider_oracle', all(abs(row[0] - i) < 1e-6 and abs(row[1] - i) < 1e-6 and abs(row[2] - i / 2) < 1e-6 for i, row in enumerate(trace.rows)))
++        check('result_table_six_rows', circuit.table.rowCount() == 6 and circuit.table.item(5, 2).text() == '2.5')
++        check('actual_saved_result_matches_ui', circuit.circuits.result('simulation.raw') == trace)
++        native_record = json.loads((circuit.executor.last_job / 'run.json').read_text())
++        check('ngspice_os_exit_zero', native_record['os_exit_code'] == 0 and native_record['status'] == 'PASS_REAL_DIVIDER')
++        check('no_ngspice_runtime_warning', native_record['stderr'] == '')
++        check('project_consistent', not project.stopped and not project.dirty and project.current is not None)
++        restricted = ('kicad', 'conversion', 'ngspice', 'model', 'subcircuit',
++                      'makerchip', 'nghdl', 'omedit', 'omoptim', 'conToeSim')
++        check('other_native_actions_disabled', all(hasattr(window, name) and not getattr(window, name).isEnabled() for name in restricted))
++        original = project.current
++        check('project_close', panel.close_project())
++        project.open(original); panel.refresh(); panel.open_file('basic.cir')
++        check('project_reopen_preserves_result', circuit.circuits.result('simulation.raw') == trace)
++        panel.open_file('review.txt')
++        check('reopened_typed_file_preserved', panel.editor.toPlainText() == expected_text and project.store.read(project.current / 'review.txt') == expected_text.encode())
++        QtTest.QTest.qWait(100)
++        check('actual_plot_screenshot', circuit.plot.grab().save(str(evidence / 'real-divider-plot.png')))
++        check('actual_window_screenshot', window.grab().save(str(evidence / 'frozen-circuit-window.png')))
++        QtCore.QTimer.singleShot(80, answer_exit)
++        window.close()
++        check('normal_window_close', not window.isVisible())
++        check('project_closed_before_exit', project.current is None and project.document is None)
++    except BaseException as exc:
++        errors.append(repr(exc))
++    finally:
++        (evidence / 'scenario.json').write_text(json.dumps({
++            'status': 'PASS_MENTOR_PROJECT_DIVIDER' if not errors and all(checks.values()) else 'FAIL',
++            'checks': checks, 'errors': errors, 'kicad_qualified': False,
++            'scope': 'Only the exact basic DC divider; no arbitrary models, HDL or circuits'}, indent=2) + '\n')
++        app.exit(0 if not errors and all(checks.values()) else 1)
+diff --git a/src/configuration/circuit_runtime/panel.py b/src/configuration/circuit_runtime/panel.py
+new file mode 100644
+--- /dev/null
++++ b/src/configuration/circuit_runtime/panel.py
+@@ -0,0 +1,164 @@
++"""Separate circuit dock for the next candidate, not installed into build 5.
++
++Native buttons stay disabled. A Qt-only table/plot avoids claiming that local
++Python 3.12 NumPy/Matplotlib packages qualify in the Python 3.11 frozen runtime.
++"""
++from PyQt6 import QtCore, QtGui, QtWidgets
++from .basic import CircuitSession
++
++
++class TracePlot(QtWidgets.QWidget):
++    def __init__(self, parent=None):
++        super().__init__(parent)
++        self.trace = None
++        self.setMinimumSize(320, 180)
++        self.setObjectName('basicCircuitPlot')
++
++    def set_trace(self, trace):
++        self.trace = trace
++        self.update()
++
++    def paintEvent(self, event):
++        painter = QtGui.QPainter(self)
++        painter.fillRect(self.rect(), self.palette().base())
++        painter.setPen(self.palette().text().color())
++        if self.trace is None:
++            painter.drawText(self.rect(), QtCore.Qt.AlignmentFlag.AlignCenter,
++                             'No simulation result loaded')
++            return
++        trace = self.trace
++        box = QtCore.QRectF(self.rect()).adjusted(55, 35, -15, -30)
++        painter.drawRect(box)
++        painter.drawText(10, 20, trace.names[0] + ' → ' + ', '.join(trace.names[1:]))
++        xs = [row[0] for row in trace.rows]
++        ys = [value for row in trace.rows for value in row[1:]]
++        lo, hi = min(ys), max(ys)
++        if lo == hi:
++            lo -= 1; hi += 1
++        colors = ['#2070c0', '#c04020', '#308040', '#8030a0']
++        painter.save(); painter.setClipRect(box)
++        for column in range(1, len(trace.names)):
++            painter.setPen(QtGui.QPen(QtGui.QColor(colors[(column - 1) % len(colors)]), 2))
++            points = QtGui.QPolygonF([
++                QtCore.QPointF(box.left() + (row[0] - xs[0]) / (xs[-1] - xs[0]) * box.width(),
++                              box.bottom() - (row[column] - lo) / (hi - lo) * box.height())
++                for row in trace.rows])
++            painter.drawPolyline(points)
++        painter.restore()
++        painter.setPen(self.palette().text().color())
++        painter.drawText(4, int(box.top()) + 10, f'{hi:.3g}')
++        painter.drawText(4, int(box.bottom()), f'{lo:.3g}')
++        painter.drawText(int(box.left()), self.height() - 8, f'{xs[0]:.3g}')
++        painter.drawText(int(box.right()) - 40, self.height() - 8, f'{xs[-1]:.3g}')
++
++
++class CircuitPanel(QtWidgets.QDockWidget):
++    def __init__(self, window, project, executor=None):
++        super().__init__('Basic circuit preparation and results', window)
++        self.setObjectName('basicCircuitWorkspace')
++        self.circuits = CircuitSession(project)
++        self.last_error = None
++        self.loaded_trace = None
++        self.executor = executor
++        body = QtWidgets.QWidget(); layout = QtWidgets.QVBoxLayout(body)
++        self.status = QtWidgets.QLabel('Preparation only — schematic editor and simulation are disabled')
++        self.status.setWordWrap(True); layout.addWidget(self.status)
++        row = QtWidgets.QHBoxLayout(); layout.addLayout(row)
++        self.convert_button = QtWidgets.QPushButton('Convert managed XML')
++        self.convert_button.setObjectName('convertManagedXml')
++        self.convert_button.clicked.connect(lambda: self.invoke(self.choose_xml))
++        row.addWidget(self.convert_button)
++        self.example_button = QtWidgets.QPushButton('Create divider test circuit')
++        self.example_button.clicked.connect(lambda: self.invoke(self.create_example))
++        row.addWidget(self.example_button)
++        self.results_button = QtWidgets.QPushButton('Open managed result')
++        self.results_button.setObjectName('openManagedResult')
++        self.results_button.clicked.connect(lambda: self.invoke(self.choose_result))
++        row.addWidget(self.results_button)
++        for title in ('Open schematic editor', 'Run ngspice'):
++            button = QtWidgets.QPushButton(title)
++            button.setEnabled(False)
++            button.setToolTip('Requires a separately qualified ARM64 dependency and execution authorization')
++            row.addWidget(button)
++        self.preview = QtWidgets.QPlainTextEdit(); self.preview.setReadOnly(True)
++        self.preview.setObjectName('preparedSpiceDeck'); layout.addWidget(self.preview)
++        self.table = QtWidgets.QTableWidget(); self.table.setObjectName('circuitResultTable')
++        self.table.setEditTriggers(QtWidgets.QAbstractItemView.EditTrigger.NoEditTriggers)
++        layout.addWidget(self.table)
++        self.plot = TracePlot(); layout.addWidget(self.plot)
++        self.setWidget(body)
++        self.run_button = QtWidgets.QPushButton('Run divider test once')
++        self.run_button.setEnabled(executor is not None)
++        self.run_button.setToolTip('Requires a fresh frozen-profile grant; runs only the exact divider fixture')
++        self.run_button.clicked.connect(lambda: self.invoke(self.run_divider))
++        layout.addWidget(self.run_button)
++
++    def create_example(self):
++        from .fixtures import DIVIDER_XML
++        project = self.circuits.project
++        project.check()
++        if project.current is None or project.dirty:
++            raise ValueError('Create a managed project and save the current buffer first')
++        path = project.store.project_file(project.current, 'divider.xml')
++        project.store.write(path, DIVIDER_XML)
++        return self.prepare('divider.xml')
++
++    def run_divider(self):
++        if self.executor is None:
++            raise ValueError('Native execution is not authorized in this profile')
++        try:
++            trace = self.executor(self.circuits)
++            self.display_trace(trace)
++            self.status.setText('Real ngspice divider test passed — six samples verified; no further run permitted')
++            return trace
++        finally:
++            if self.executor.attempted:
++                self.run_button.setEnabled(False)
++
++    def invoke(self, callback):
++        try:
++            return callback()
++        except (OSError, ValueError, RuntimeError) as exc:
++            self.last_error = str(exc)
++            self.status.setText('STOPPED: ' + str(exc))
++            QtWidgets.QMessageBox.critical(self, 'Circuit operation stopped', str(exc))
++            return False
++
++    def choose(self, suffix, title):
++        project = self.circuits.project
++        project.check()
++        choices = [leaf for leaf in project.files() if leaf.endswith(suffix)]
++        if not choices:
++            raise ValueError('No managed ' + suffix + ' files; native export is not yet qualified')
++        name, ok = QtWidgets.QInputDialog.getItem(self, title, 'Managed project file:', choices, 0, False)
++        return name if ok else None
++
++    def choose_xml(self):
++        leaf = self.choose('.xml', 'Convert circuit')
++        if leaf is not None:
++            self.prepare(leaf)
++
++    def prepare(self, leaf):
++        path, vectors = self.circuits.prepare(leaf)
++        self.preview.setPlainText(self.circuits.project.store.read(path).decode('utf-8'))
++        self.status.setText('Prepared ' + path.name + ' — NOT simulated; vectors: ' + ', '.join(vectors))
++        return path
++
++    def choose_result(self):
++        leaf = self.choose('.raw', 'Open circuit result')
++        if leaf is not None:
++            self.show_result(leaf)
++
++    def show_result(self, leaf):
++        trace = self.circuits.result(leaf)
++        self.display_trace(trace)
++        self.status.setText('Loaded result file ' + leaf + ' — origin must be verified separately')
++        return trace
++
++    def display_trace(self, trace):
++        self.table.setRowCount(len(trace.rows)); self.table.setColumnCount(len(trace.names))
++        self.table.setHorizontalHeaderLabels([f'{n} [{u}]' for n, u in zip(trace.names, trace.units)])
++        for row, values in enumerate(trace.rows):
++            for col, value in enumerate(values):
++                self.table.setItem(row, col, QtWidgets.QTableWidgetItem(format(value, '.12g')))
++        self.plot.set_trace(trace); self.loaded_trace = trace
+diff --git a/src/configuration/circuit_runtime/upstream/KicadNetlister.py b/src/configuration/circuit_runtime/upstream/KicadNetlister.py
+new file mode 100644
+--- /dev/null
++++ b/src/configuration/circuit_runtime/upstream/KicadNetlister.py
+@@ -0,0 +1,327 @@
++# ==============================================================================
++#             FILE: KicadNetlister.py
++#
++#      DESCRIPTION: Generate an eSim-compatible spice netlist (<proj>.cir) from a
++#                   KiCad schematic, independent of KiCad's own spice exporter.
++#
++#                   KiCad >= 7 rewrote `--format spice` around its Simulation
++#                   Model system; symbols without a Sim.* model (every eSim
++#                   symbol: plots, behavioural u-blocks, sources, custom models)
++#                   are exported with their connectivity stripped, e.g.
++#                   "U2 __U2" / "v3 __v3" (one placeholder node, no nets).
++#                   That is unrecoverable, so we never use `--format spice`.
++#
++#                   Instead we use `--format kicadxml`, the generic netlist that
++#                   always lists every comp + every net + pin->net mapping
++#                   regardless of simulation models, and rewrite it into the flat
++#                   spice form eSim's Processing expects:
++#                       "<ref> <net-per-pin-in-node-order> <value>"
++#                   Node order is pin-number order (eSim symbols number pins in
++#                   spice node order); an optional `Spice_Node_Sequence` user
++#                   field reorders when present. `Spice_Netlist_Enabled=N` drops
++#                   a component.
++#
++#  ORGANIZATION: eSim Team at FOSSEE, IIT Bombay
++# ==============================================================================
++
++import os
++import shutil
++import subprocess
++import xml.etree.ElementTree as ET
++
++
++def _kicad_cli():
++    """Locate kicad-cli (KiCad >= 7). ESIM_KICAD_CLI overrides PATH lookup."""
++    return os.environ.get('ESIM_KICAD_CLI') or shutil.which('kicad-cli')
++
++
++def _no_window_kwargs():
++    """subprocess kwargs that fully suppress the console flash on Windows.
++
++    CREATE_NO_WINDOW alone still lets a console exe (kicad-cli) blink a black
++    box when the GUI parent has no console. Pairing it with a STARTUPINFO that
++    forces SW_HIDE kills the flash for good. No-op on non-Windows.
++    """
++    if os.name != 'nt':
++        return {}
++    si = subprocess.STARTUPINFO()
++    si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
++    si.wShowWindow = 0  # SW_HIDE
++    return {
++        'startupinfo': si,
++        'creationflags': getattr(subprocess, 'CREATE_NO_WINDOW', 0),
++    }
++
++
++def _esim_subckt_lib():
++    """Return the eSim SubcircuitLibrary root, or None if not installed."""
++    here = os.path.dirname(os.path.abspath(__file__))
++    lib = os.path.normpath(os.path.join(here, '../../library/SubcircuitLibrary'))
++    return lib if os.path.isdir(lib) else None
++
++
++def _modelparam_dir():
++    """Return the eSim modelParamXML root, or None if not installed.
++
++    Holds the XML definition of every eSim *model* block: ngspice behavioural
++    primitives (adc_bridge_N, dac_bridge_N, d_xor, …) and ngveri/makerchip
++    Verilog models (modelParamXML/Ngveri/<name>.xml, written by
++    createkicad.AutoSchematic.createXML).
++    """
++    here = os.path.dirname(os.path.abspath(__file__))
++    d = os.path.normpath(os.path.join(here, '../../library/modelParamXML'))
++    return d if os.path.isdir(d) else None
++
++
++def _is_model_value(value):
++    """True if `value` is a registered eSim model (a <value>.xml exists under
++    library/modelParamXML/**).
++
++    Covers all model namespaces via os.walk:
++      - modelParamXML/Ngveri/<name>.xml  — Verilog models built with ngveri/makerchip
++      - modelParamXML/Nghdl/<name>.xml   — VHDL models built with nghdl/ghdl
++      - modelParamXML/*.xml              — built-in eSim behavioural primitives
++
++    All three keep their 'u' prefix; Processing.convertICintoBasicBlocks routes
++    Ngveri → modelList (Ngspice Model tab) and Nghdl → microcontrollerList
++    (Microcontroller tab).  A model XML wins over a same-named .sub — a stray
++    .sub in the project dir must not demote a compiled model to a subcircuit.
++    """
++    if not value:
++        return False
++    root = _modelparam_dir()
++    if not root:
++        return False
++    target = value + '.xml'
++    for _dirpath, _dirs, files in os.walk(root):
++        if target in files:
++            return True
++    return False
++
++
++def _is_subcircuit_value(value, proj_dir):
++    """True if `value` is a known eSim subcircuit (a .sub file exists for it).
++
++    Checks the project directory first (local copy of the .sub), then the eSim
++    system library (library/SubcircuitLibrary/<value>/<value>.sub). Returns
++    False for plain device values (10k, 1e-6, eSim_PNP) and for eSim
++    behavioural block names (plot_v1, PORT, adc_bridge_1, d_dff, …) which have
++    no .sub file, so those keep their original U prefix unchanged.
++    """
++    if not value:
++        return False
++    if os.path.isfile(os.path.join(proj_dir, value + '.sub')):
++        return True
++    lib = _esim_subckt_lib()
++    if lib and os.path.isfile(os.path.join(lib, value, value + '.sub')):
++        return True
++    return False
++
++
++def _sanitize_net(name):
++    """Make a KiCad net name a safe, consistent ngspice node.
++
++    Lowercases (ngspice is case-insensitive; the historical eSim netlist used
++    lowercase) and maps every character that is not [a-z0-9_] to '_'. KiCad
++    auto-net names embed '(', ')', '+', '-' and '/' (taken from pin names like
++    'v1-+' and from hierarchical sheet paths). Of these, '+', '-' and '/' are
++    arithmetic operators *inside* ngspice 'v()'/'i()' vector references, so an
++    internal node such as 'Net-(v1-+)' could be simulated but never plotted by
++    name. Mapping them to '_' keeps such nodes addressable. User-named nets
++    (in, out, gnd, v_out, c_out) contain none of these and are unaffected.
++    Topology is preserved; only the spelling of auto-named internal nets changes.
++
++    Returns '' for a name with no usable characters so the caller can fall back
++    to a code-based name. Distinct nets that collapse to the same string are
++    disambiguated by the caller (see xml_to_spice_lines); never short here.
++    """
++    raw = name.strip().lower()
++    # The bundled eSim power symbol exports its value as ``eSim_GND``.  Unlike
++    # KiCad's stock ``GND`` spelling, ngspice does not treat ``esim_gnd`` as
++    # its reference node, so the previously generated circuit floated and
++    # failed with a singular matrix.  Normalize both spellings explicitly;
++    # SPICE node 0 is the only portable ground representation.
++    if raw in ('0', 'gnd', 'esim_gnd'):
++        return '0'
++    safe = ''.join(c if (c.isalnum() or c == '_') else '_'
++                   for c in raw)
++    return safe.strip('_')
++
++
++def _node_sort_key(pin, seen_index):
++    """Order a component's pins: numeric pin numbers first (ascending), then any
++    non-numeric/blank pins (e.g. eSim plot markers expose a blank pin) in the
++    order encountered, so single-pin parts and oddities never crash."""
++    if pin.isdigit():
++        return (0, int(pin), seen_index)
++    return (1, 0, seen_index)
++
++
++def _apply_node_sequence(nodes, seq_field):
++    """Reorder `nodes` (already in default pin order) by a Spice_Node_Sequence
++    field: a comma/space list of 0-based indices, e.g. '2,1,0'. Ignored if it
++    is malformed or not a permutation of range(len(nodes))."""
++    tokens = seq_field.replace(',', ' ').split()
++    try:
++        order = [int(t) for t in tokens]
++    except ValueError:
++        return nodes
++    if sorted(order) != list(range(len(nodes))):
++        return nodes
++    return [nodes[i] for i in order]
++
++
++def xml_to_spice_lines(xml_path, title="KiCad schematic", proj_dir=None):
++    """Convert a KiCad `kicadxml` netlist into eSim flat-spice component lines."""
++    root = ET.parse(xml_path).getroot()
++
++    # Components in document order: ref -> value, ref -> {field name: value}
++    order_refs = []
++    value = {}
++    fields = {}
++    comps_el = root.find('components')
++    for comp in (comps_el.findall('comp') if comps_el is not None else []):
++        ref = comp.get('ref')
++        order_refs.append(ref)
++        v = comp.find('value')
++        value[ref] = (v.text or '').strip() if v is not None else ''
++        fd = {}
++        fel = comp.find('fields')
++        if fel is not None:
++            for f in fel.findall('field'):
++                # Lower-case field-name keys so Spice_* lookups are
++                # case-insensitive (KiCad lets users type the field name).
++                fd[(f.get('name') or '').strip().lower()] = (f.text or '').strip()
++        fields[ref] = fd
++
++    # Connectivity: ref -> [(sort_key, net_name), ...]
++    # First assign every net a collision-free, ngspice-safe name. Two distinct
++    # KiCad nets must never collapse to the same node (that would short them), so
++    # any sanitized name clash is disambiguated with the net's unique code.
++    pins = {}
++    seen = {}
++    nets_el = root.find('nets')
++    net_name = {}
++    used = set()
++    for net in (nets_el.findall('net') if nets_el is not None else []):
++        code = net.get('code') or '0'
++        raw = net.get('name') or ('net' + code)
++        safe = _sanitize_net(raw) or ('net' + code)
++        # All accepted ground spellings intentionally collapse to SPICE node
++        # zero.  Other sanitized collisions must remain distinct nets.
++        if safe != '0' and safe in used:
++            safe = safe + '_' + code
++        used.add(safe)
++        net_name[net] = safe
++
++    for net in (nets_el.findall('net') if nets_el is not None else []):
++        net_clean = net_name[net]
++        for node in net.findall('node'):
++            ref = node.get('ref')
++            pin = node.get('pin') or ''
++            idx = seen.get(ref, 0)
++            seen[ref] = idx + 1
++            pins.setdefault(ref, []).append((_node_sort_key(pin, idx), net_clean))
++
++    lines = ['* ' + title + ' (eSim netlist via kicad-cli kicadxml)',
++             '* Sheet Name: /']
++    # Values that disable a component, matching the legacy Spice_Netlist_Enabled
++    # convention (N) plus the obvious boolean spellings.
++    disabled = ('n', 'no', 'false', '0')
++    for ref in order_refs:
++        fd = fields.get(ref, {})
++        if fd.get('spice_netlist_enabled', '').strip().lower() in disabled:
++            continue
++        ordered = [n for _, n in sorted(pins.get(ref, []), key=lambda t: t[0])]
++        seq = fd.get('spice_node_sequence', '').strip()
++        if seq:
++            ordered = _apply_node_sequence(ordered, seq)
++        nets = ' '.join(ordered)
++        val = value.get(ref, '')
++        ref_out = ref.lower()
++        # A registered eSim model (a <value>.xml under library/modelParamXML/**)
++        # is a behavioural / ngveri-Verilog block that Processing expands into an
++        # XSPICE 'a' device; it must keep its 'u' prefix. The model XML wins over
++        # a same-named .sub — a stray half_adder.sub in the project dir must not
++        # turn the ngveri half_adder block into a subcircuit instantiation.
++        is_model = _is_model_value(val)
++        # Prepend 'x' when the value is an eSim subcircuit (.sub exists) but
++        # the schematic ref doesn't already carry the X prefix.  In SPICE,
++        # subcircuit instantiation requires the X prefix; students often use U1
++        # for an opamp (lm_741) whose golden .cir correctly has XU1.
++        if ref_out and ref_out[0] != 'x' and not is_model \
++                and _is_subcircuit_value(val, proj_dir or ''):
++            ref_out = 'x' + ref_out
++        # KiCad 6→kicadxml: Spice_Primitive=X becomes Sim.Device=SPICE with
++        # Sim.Params containing type="X".  Detect ngveri/subcircuit blocks that
++        # have no .sub in the project dir but carry the Spice_Primitive field.
++        if ref_out and ref_out[0] != 'x' and not is_model:
++            _sd = fd.get('sim.device', '').lower()
++            _sp = fd.get('sim.params', '').lower()
++            if _sd == 'spice' and ('type="x"' in _sp or "type='x'" in _sp):
++                ref_out = 'x' + ref_out
++        lines.append((ref_out + ' ' + nets + ' ' + val).strip())
++    lines.append('.end')
++    return lines
++
++
++def generate_netlist(proj_dir, proj_name):
++    """Regenerate <proj>.cir from <proj>.kicad_sch via kicad-cli kicadxml.
++
++    Returns (ok, message). Leaves any existing .cir untouched on failure so the
++    legacy/manual workflow still applies on KiCad < 7 or odd installs.
++    """
++    sch = os.path.join(proj_dir, proj_name + '.kicad_sch')
++    if not os.path.isfile(sch):
++        return False, "No .kicad_sch found; using existing .cir if present."
++
++    cli = _kicad_cli()
++    if not cli:
++        return False, "kicad-cli not found; using existing .cir if present."
++
++    xml_path = os.path.join(proj_dir, proj_name + '.netlist.xml')
++    try:
++        proc = subprocess.run(
++            [cli, 'sch', 'export', 'netlist', '--format', 'kicadxml',
++             '-o', xml_path, sch],
++            capture_output=True, text=True, timeout=120,
++            # No blank console window on Windows (GUI parent has no console).
++            **_no_window_kwargs())
++        if proc.returncode != 0 or not os.path.isfile(xml_path):
++            return False, "kicad-cli netlist export failed: " + proc.stderr.strip()
++
++        lines = xml_to_spice_lines(xml_path, title=proj_name, proj_dir=proj_dir)
++
++        # Never overwrite a working netlist with an empty one. A .kicad_sch can
++        # legitimately exist and contain no components: KiCad 6+ migration
++        # writes a sibling .kicad_sch beside a legacy .sch, and some of those
++        # in eSim's own Subcircuit Library are empty stubs (3_nor is one) next
++        # to a perfectly good hand-made .cir. Export "succeeds" on them, and
++        # writing the result would destroy the netlist the subcircuit is built
++        # from. Decline instead, exactly as when there is no schematic at all.
++        components = [ln for ln in lines
++                      if ln and not ln.startswith('*') and ln != '.end']
++        if not components:
++            return False, ("Schematic has no components; keeping the existing "
++                           ".cir.")
++
++        cir_path = os.path.join(proj_dir, proj_name + '.cir')
++        with open(cir_path, 'w') as fh:
++            fh.write('\n'.join(lines) + '\n')
++        return True, "Generated " + cir_path + " from schematic (KiCad 7-10 safe)."
++    except Exception as e:
++        return False, "Netlist generation error: " + str(e)
++    finally:
++        if os.path.isfile(xml_path):
++            os.remove(xml_path)
++
++
++if __name__ == '__main__':
++    import sys
++    d, n = os.path.split(os.path.abspath(sys.argv[1]))
++    name = n[:-len('.kicad_sch')] if n.endswith('.kicad_sch') else n
++    ok, msg = generate_netlist(d, name)
++    print(msg)
++    if ok:
++        with open(os.path.join(d, name + '.cir')) as fh:
++            print(fh.read())
+diff --git a/src/configuration/circuit_runtime/upstream/__init__.py b/src/configuration/circuit_runtime/upstream/__init__.py
+new file mode 100644
+--- /dev/null
++++ b/src/configuration/circuit_runtime/upstream/__init__.py
+@@ -0,0 +1 @@
++"""Unmodified pinned eSim source; see ../provenance.json and LICENSE."""
+diff --git a/src/configuration/paths.py b/src/configuration/paths.py
+--- a/src/configuration/paths.py
++++ b/src/configuration/paths.py
+@@ -5,10 +5,25 @@
+ """
+ 
+ import os
++import sys
+ 
+ 
+ def repo_root():
+-    """Return the eSim checkout/install root."""
++    """Return source resources, or Contents/Resources in a frozen macOS app.
++
++    No current-working-directory, user-home or ambient tool-path fallback.
++    Writable configuration still uses the existing separate user-state helpers.
++    """
++    if getattr(sys, "frozen", False) and sys.platform == "darwin":
++        executable = sys.executable
++        if not os.path.isabs(executable):
++            raise RuntimeError("Frozen macOS executable must be absolute")
++        executable_dir = os.path.dirname(executable)
++        contents = os.path.dirname(executable_dir)
++        if (os.path.basename(executable_dir) != "MacOS"
++                or os.path.basename(contents) != "Contents"):
++            raise RuntimeError("Expected Contents/MacOS bundle executable")
++        return os.path.join(contents, "Resources")
+     return os.path.dirname(os.path.dirname(os.path.dirname(
+         os.path.abspath(__file__))))
+ 
+diff --git a/src/configuration/project_runtime/__init__.py b/src/configuration/project_runtime/__init__.py
+new file mode 100644
+--- /dev/null
++++ b/src/configuration/project_runtime/__init__.py
+@@ -0,0 +1 @@
++"""Inert protected project-workflow implementation; no launch authorization."""
+diff --git a/src/configuration/project_runtime/core.py b/src/configuration/project_runtime/core.py
+new file mode 100644
+--- /dev/null
++++ b/src/configuration/project_runtime/core.py
+@@ -0,0 +1,171 @@
++"""Project operations used by the actual candidate UI; no Qt or native tools.
++
++The injected Store supplies existing ownership/path/atomic-write protections.
++Closing persists first, then releases the buffer; no editor is hidden on failure.
++"""
++import json
++from pathlib import Path
++from .managed_files import digest, name
++from .runtime_paths import IsolationError
++
++TEXT_LIMIT = 16 * 1024 * 1024
++
++
++class ProjectSession:
++    def __init__(self, store):
++        self.store = store
++        self.workspace = store.target('projects')
++        self.history = Path(store.runtime.writable('home','.esim','project-session.json'))
++        self.current = None; self.document = None; self.text = ''; self.saved_text = ''
++        self.recent = []; self.wrap = False; self.stopped = False; self.busy = False
++        self.recovery_path = None; self.recovery_error = None
++        self.history_version = None
++        if self.history.exists():
++            raw = store.read(self.history)
++            data = json.loads(raw)
++            if (type(data) is not dict or set(data) != {'schema','workspace','current','recent','wrap'}
++                    or data['schema'] != 1 or data['workspace'] != str(self.workspace)
++                    or type(data['recent']) is not list or len(data['recent']) > 20
++                    or type(data['wrap']) is not bool):
++                raise IsolationError('Unexpected project configuration')
++            for item in data['recent']:
++                if type(item) is not str:raise IsolationError('Invalid recent project')
++                self.store.project(Path(item))
++            if data['current'] is not None:
++                self.store.project(Path(data['current']))
++            self.recent = list(dict.fromkeys(data['recent'])); self.wrap = data['wrap']
++            self.history_version = digest(raw)
++        # A persisted current path is evidence, not automatic restoration authority.
++
++    def check(self):
++        if self.stopped:raise IsolationError('Session stopped after persistence failure; preserve evidence')
++        if self.busy:raise IsolationError('Reentrant project transition refused')
++
++    @property
++    def dirty(self):
++        return self.document is not None and self.text != self.saved_text
++
++    def _persist(self, current, recent=None, wrap=None):
++        recent = self.recent if recent is None else recent
++        wrap = self.wrap if wrap is None else wrap
++        data = {'schema':1,'workspace':str(self.workspace),'current':str(current) if current else None,
++                'recent':recent,'wrap':wrap}
++        try:
++            version = self.store.write(self.history,json.dumps(data,sort_keys=True).encode(),
++                                       expected=self.history_version)
++        except (OSError,ValueError,RuntimeError):
++            self.stop_with_draft()
++            raise
++        self.history_version = version; self.recent = list(recent); self.wrap = wrap
++
++    def stop_with_draft(self):
++        self.stopped = True
++        if self.dirty:
++            try:self.recovery_path = self.store.autosave(self.document,self.text)
++            except (OSError,ValueError,RuntimeError) as error:self.recovery_error = str(error)
++
++    def choose_workspace(self, path):
++        self.check()
++        if Path(self.store.runtime.require_project(path)) != self.workspace:
++            raise IsolationError('Only this isolated managed workspace is permitted')
++        self._persist(self.current)
++        return self.workspace
++
++    def _activate(self, directory):
++        project = self.store.project(directory)
++        anchor = self.store.project_file(project,project.name+'.proj')
++        if self.store.read(anchor) != ('schematicFile '+project.name+'.kicad_sch\n').encode():
++            raise IsolationError('Unsupported project metadata')
++        recent = [str(project)]+[p for p in self.recent if p != str(project)]
++        self._persist(project,recent[:20])
++        self.current = project
++        return project
++
++    def create(self, label):
++        self.check()
++        if self.current is not None:raise IsolationError('Close the active project first')
++        self.busy = True
++        try:return self._activate(self.store.create_project(name(label)))
++        finally:self.busy = False
++
++    def open(self, directory):
++        self.check()
++        if self.current is not None:raise IsolationError('Close the active project first')
++        self.busy = True
++        try:return self._activate(directory)
++        finally:self.busy = False
++
++    def projects(self):
++        self.check(); result = []
++        for path in sorted(self.workspace.iterdir()):
++            self.store.project(path)  # Unexpected foreign/symlink entry is not silently skipped.
++            result.append(path)
++        return result
++
++    def files(self):
++        self.check()
++        if self.current is None:return []
++        project = self.store.project(self.current); result = []
++        for path in sorted(project.iterdir()):
++            if path.name == '.esim-project.json':continue
++            self.store.project_file(project,path.name)
++            if not path.is_file():raise IsolationError('Nested/special project resources outside text scope')
++            result.append(path.name)
++        return result
++
++    def _text_path(self, leaf):
++        if self.current is None:raise IsolationError('No active project')
++        leaf = name(leaf)
++        if Path(leaf).suffix not in {'.txt','.cir'}:
++            raise IsolationError('Only text and SPICE input text may be edited; tools remain disabled')
++        return self.store.project_file(self.current,leaf)
++
++    def new_file(self, leaf):
++        self.check()
++        if self.dirty:raise IsolationError('Save or close the current buffer first')
++        path = self._text_path(leaf); self.store.write(path,b'')
++        return self.open_file(leaf)
++
++    def open_file(self, leaf):
++        self.check()
++        if self.dirty:raise IsolationError('Unsaved buffer must be saved or explicitly closed')
++        document, raw = self.store.document(self._text_path(leaf),max_bytes=TEXT_LIMIT)
++        text = raw.decode('utf-8')  # Decode before replacing a live buffer.
++        self.document = document; self.text = self.saved_text = text
++        return text
++
++    def edit(self, text):
++        self.check()
++        if self.document is None or type(text) is not str:raise IsolationError('No editable buffer')
++        if len(text.encode('utf-8')) > TEXT_LIMIT:raise IsolationError('Text limit exceeded')
++        self.text = text
++
++    def save(self):
++        self.check()
++        if self.document is None:raise IsolationError('No editable buffer')
++        self._text_path(self.document.path.name)
++        try:self.document.save(self.text.encode('utf-8'))
++        except (OSError,ValueError,RuntimeError):
++            self.stop_with_draft()
++            raise
++        self.saved_text = self.text
++        return True
++
++    def set_wrap(self, enabled):
++        self.check()
++        if type(enabled) is not bool:raise IsolationError('Invalid editor preference')
++        self._persist(self.current,wrap=enabled)
++
++    def close(self, decision='cancel'):
++        self.check()
++        if self.current is None:return True
++        if self.dirty:
++            if decision == 'cancel':return False
++            if decision == 'save':self.save()  # Save failure preserves buffer/project.
++            elif decision != 'discard':raise IsolationError('Explicit save/discard/cancel required')
++        self.busy = True
++        try:
++            self._persist(None)  # History failure latches STOP before any UI/buffer teardown.
++            self.current = None; self.document = None; self.text = self.saved_text = ''
++            return True
++        finally:self.busy = False
+diff --git a/src/configuration/project_runtime/gui_scenario.py b/src/configuration/project_runtime/gui_scenario.py
+new file mode 100644
+--- /dev/null
++++ b/src/configuration/project_runtime/gui_scenario.py
+@@ -0,0 +1,120 @@
++"""Explicitly authorized actual-widget scenario; unittest discovery never runs it.
++
++No application/model shortcuts: real Qt buttons, dialogs, selection and key events.
++The caller must establish authorization, runtime isolation and an external bound.
++"""
++import json
++
++
++def run(window, panel, application, output, *, diagnostic=False):
++    from PyQt6 import QtCore, QtGui, QtWidgets, QtTest
++    QTest=QtTest.QTest; left=QtCore.Qt.MouseButton.LeftButton
++    checks=[]; failures=[]; errors=[]
++    def check(name, condition, detail=None, usability=False):
++        row={'check':name,'pass':bool(condition),'detail':detail};checks.append(row)
++        if not condition:
++            failures.append(name)
++            if not (diagnostic and usability):raise AssertionError(name+': '+str(detail))
++    def button(text):
++        found=[b for b in panel.findChildren(QtWidgets.QPushButton) if b.text()==text]
++        check('button '+text,len(found)==1)
++        return found[0]
++    def click(text):QTest.mouseClick(button(text),left);QTest.qWait(50)
++    def modal(operation, *, text=None, choice=None):
++        def respond():
++            try:
++                dialog=application.activeModalWidget()
++                if dialog is None:raise AssertionError('Expected modal dialog')
++                if isinstance(dialog,QtWidgets.QInputDialog):
++                    if text is not None:
++                        field=dialog.findChild(QtWidgets.QLineEdit)
++                        if field is None:raise AssertionError('No filename/name input')
++                        field.setFocus();QTest.keyClicks(field,text)
++                    else:
++                        combo=dialog.findChild(QtWidgets.QComboBox)
++                        if combo is not None:
++                            index=combo.findText('Fixture')
++                            if index>=0:combo.setCurrentIndex(index)
++                    box=dialog.findChild(QtWidgets.QDialogButtonBox)
++                    QTest.mouseClick(box.button(QtWidgets.QDialogButtonBox.StandardButton.Ok),left)
++                elif isinstance(dialog,QtWidgets.QMessageBox):
++                    target=dialog.button(choice)
++                    if target is None:raise AssertionError('Missing requested response button')
++                    QTest.mouseClick(target,left)
++                else:raise AssertionError('Unexpected modal '+type(dialog).__name__)
++            except BaseException as error:
++                errors.append(repr(error))
++                if application.activeModalWidget() is not None:application.activeModalWidget().reject()
++        QtCore.QTimer.singleShot(80,respond)
++        operation();QTest.qWait(80)
++        check('modal response completed',not errors,list(errors))
++    def item(text):
++        found=panel.files.findItems(text,QtCore.Qt.MatchFlag.MatchExactly)
++        check('file listed '+text,len(found)==1)
++        return found[0]
++    try:
++        window.show();window.raise_();window.activateWindow();QTest.qWait(200)
++        check('window visible',window.isVisible())
++        if hasattr(window,'ngspice'):
++            restricted=('kicad','conversion','ngspice','model','subcircuit','makerchip','nghdl','omedit','omoptim','conToeSim')
++            check('frozen native tool actions disabled',all(hasattr(window,n) and not getattr(window,n).isEnabled() for n in restricted),list(restricted))
++        modal(lambda:click('Workspace'))
++        modal(lambda:click('New project'),text='Fixture')
++        modal(lambda:click('New text file'),text='review.txt')
++        check('new file physically created',(panel.session.current/'review.txt').is_file())
++        check('editor visible and enabled',panel.editor.isVisibleTo(window) and panel.editor.isEnabled())
++        check('editor writable',not panel.editor.isReadOnly())
++        screen=window.screen().availableGeometry()
++        rectangle=QtCore.QRect(panel.editor.mapToGlobal(QtCore.QPoint(0,0)),panel.editor.size())
++        check('editor within screen',screen.contains(rectangle),{'editor':rectangle.getRect(),'screen':screen.getRect()},usability=True)
++        check('new file automatically selected',panel.files.currentItem() is not None and panel.files.currentItem().text()=='review.txt',usability=True)
++        check('opened filename visibly identified','review.txt' in panel.title.text(),panel.title.text(),usability=True)
++        check('automatic editor keyboard focus',panel.editor.hasFocus(),type(application.focusWidget()).__name__,usability=True)
++        # Baseline can continue after recorded usability defects; post-fix cannot.
++        QTest.mouseClick(panel.editor.viewport(),left);QTest.keyClicks(panel.editor,'FOSSEE actual widget test')
++        check('typing updates model',panel.session.text=='FOSSEE actual widget test',panel.session.text)
++        check('dirty state detected',panel.session.dirty)
++        click('Save');project=panel.session.current
++        check('nonempty saved bytes',(project/'review.txt').read_bytes()==b'FOSSEE actual widget test')
++        modal(lambda:click('New text file'),text='second.txt')
++        row=item('review.txt');QTest.mouseClick(panel.files.viewport(),left,pos=panel.files.visualItemRect(row).center());QTest.qWait(60)
++        active=panel.session.document is not None and panel.session.document.path.name=='review.txt'
++        check('single selection opens file',active,usability=True)
++        if diagnostic and not active:
++            QTest.mouseDClick(panel.files.viewport(),left,pos=panel.files.visualItemRect(row).center());QTest.qWait(100)
++        check('selected file contents shown',panel.editor.toPlainText()=='FOSSEE actual widget test')
++        panel.editor.moveCursor(QtGui.QTextCursor.MoveOperation.End)
++        QTest.mouseClick(panel.editor.viewport(),left)
++        panel.editor.moveCursor(QtGui.QTextCursor.MoveOperation.End)
++        QTest.keyClicks(panel.editor,' - retained after Cancel')
++        final='FOSSEE actual widget test - retained after Cancel'
++        modal(lambda:click('Close project'),choice=QtWidgets.QMessageBox.StandardButton.Cancel)
++        check('Cancel keeps project editor and unsaved text',panel.session.current==project and panel.editor.toPlainText()==final and panel.session.dirty and panel.isVisible())
++        click('Save');check('final saved bytes',(project/'review.txt').read_bytes()==final.encode())
++        QTest.mouseClick(panel.wrap,left,pos=QtCore.QPoint(8,panel.wrap.height()//2));QTest.qWait(50)
++        check('preference persisted',json.loads(panel.session.history.read_text())['wrap'] is True)
++        click('Close project');check('project closes coherently',panel.session.current is None and panel.editor.isReadOnly())
++        modal(lambda:click('Open project'))
++        row=item('review.txt');QTest.mouseClick(panel.files.viewport(),left,pos=panel.files.visualItemRect(row).center());QTest.mouseDClick(panel.files.viewport(),left,pos=panel.files.visualItemRect(row).center());QTest.qWait(100)
++        check('reopened saved text',panel.editor.toPlainText()==final)
++        history=json.loads(panel.session.history.read_text())
++        check('recent history persisted',str(project) in history['recent'] and history['current']==str(project))
++        check('wrap preference survives project reopen',panel.wrap.isChecked() and history['wrap'])
++        window.grab().save(str(output/'editor-reopened.png'))
++        click('Close project')
++        window.grab().save(str(output/'window.png'))
++        modal(window.close,choice=QtWidgets.QMessageBox.StandardButton.Yes)
++        check('normal window close',not window.isVisible())
++        status='BASELINE_USABILITY_DEFECTS' if failures else 'PASS_ACTUAL_WIDGET_SCENARIO'
++    except BaseException as error:
++        status='FAIL_ACTUAL_WIDGET_SCENARIO';errors.append(repr(error))
++        try:window.grab().save(str(output/'failure-window.png'))
++        except Exception:pass
++        # Synthetic buffer evidence only; never discard real projects.
++        (output/'failure-buffer.txt').write_text(panel.editor.toPlainText())
++        application.exit(1)
++    report={'status':status,'checks':checks,'failed_checks':failures,'errors':errors,
++            'test_kind':'Actual Qt widgets; source or frozen caller recorded separately',
++            'cross_launch_persistence_qualified':False}
++    (output/'scenario.json').write_text(json.dumps(report,indent=2)+'\n')
++    return report
+diff --git a/src/configuration/project_runtime/managed_files.py b/src/configuration/project_runtime/managed_files.py
+new file mode 100644
+--- /dev/null
++++ b/src/configuration/project_runtime/managed_files.py
+@@ -0,0 +1,300 @@
++"""Pure development file operations. No Qt, tools or import-time I/O.
++
++Only this session's explicitly created projects acquire write authority.
++This policy cannot contain hostile Python/native tools or filesystem races;
++it is not an operating-system sandbox. External viewing never grants writes.
++"""
++from dataclasses import dataclass
++import hashlib
++import json
++import os
++from pathlib import Path
++import stat
++import tempfile
++import uuid
++from .runtime_paths import IsolationError, _contained
++
++class ConflictError(IsolationError):
++    """The destination exists or changed since it was opened."""
++
++def name(value):
++    value = str(value)
++    if (not value or value in ('.', '..') or value.strip() != value
++            or any(c in value for c in '/\\:')
++            or any(ord(c) < 32 or ord(c) == 127 for c in value)
++            or value.startswith('.') or value.endswith('.')):
++        raise IsolationError('A plain, non-hidden filename is required')
++    return value
++
++def digest(data):
++    return hashlib.sha256(data).hexdigest()
++
++def read_bytes(path, max_bytes=None):
++    """Bounded read when a UI supplies a limit; callers validate path/type."""
++    path = Path(path)
++    if max_bytes is not None and path.stat().st_size > max_bytes:
++        raise IsolationError('Text file exceeds the 16 MiB editor limit')
++    with path.open('rb') as handle:
++        data = handle.read() if max_bytes is None else handle.read(max_bytes + 1)
++    if max_bytes is not None and len(data) > max_bytes:
++        raise IsolationError('Text file grew beyond the editor limit')
++    return data
++
++class Store:
++    def __init__(self, runtime=None):
++        if runtime is None:
++            raise IsolationError("Explicit isolated runtime required")
++        self.runtime = runtime
++
++    def target(self, area, *parts):
++        if area not in ('projects', 'models', 'outputs', 'cache', 'tmp'):
++            raise IsolationError('Unknown managed area')
++        for part in parts:
++            name(part)
++        return Path(self.runtime.writable(area, *parts))
++
++    def check(self, path):
++        p = Path(self.runtime.require_state(path))
++        if p == self.runtime.state:
++            raise IsolationError('The session root is not a file destination')
++        for item in (p, *p.parents):
++            if item.exists():
++                info = item.lstat()
++                if info.st_uid != os.getuid():
++                    raise IsolationError("Foreign-owned state path")
++                mode = info.st_mode
++                if not (stat.S_ISREG(mode) or stat.S_ISDIR(mode)):
++                    raise IsolationError('Special files are forbidden')
++            if item == self.runtime.state:
++                break
++        return p
++
++    def read(self, path):
++        p = self.check(path)
++        if not p.is_file():
++            raise IsolationError('Expected a regular file')
++        return p.read_bytes()
++
++    def write(self, path, data, *, expected=None):
++        """Create exclusively; replace only a caller's digest-matched version.
++
++        Same-directory staging, fsync and cleanup. No recursive rollback.
++        Check-and-replace is not an adversarial concurrent-writer guarantee.
++        """
++        p = self.check(path)
++        if not isinstance(data, bytes):
++            raise TypeError('Writes require bytes')
++        p.parent.mkdir(parents=True, exist_ok=True)
++        self.check(p)
++        def unchanged():
++            self.check(p)
++            if expected is None:
++                if p.exists():
++                    raise ConflictError('Destination already exists')
++            elif not p.is_file() or digest(self.read(p)) != expected:
++                raise ConflictError('Destination changed; reopen or save a new copy')
++        unchanged()
++        fd, tmp = tempfile.mkstemp(prefix='.esim-write-', dir=p.parent)
++        try:
++            with os.fdopen(fd, 'wb') as handle:
++                handle.write(data); handle.flush(); os.fsync(handle.fileno())
++            unchanged()
++            if expected is None:
++                # Unlike replace(), link() fails rather than overwrites a new file.
++                os.link(tmp, p)
++            else:
++                os.replace(tmp, p)
++        finally:
++            if os.path.lexists(tmp):
++                os.unlink(tmp)
++        return digest(data)
++
++    def owner(self):
++        return digest(str(self.runtime.state).encode())
++
++    def project(self, directory):
++        p = Path(self.runtime.require_project(directory))
++        root = self.target('projects')
++        if p.parent != root:
++            raise IsolationError('Only direct managed project directories are accepted')
++        marker = self.check(p / '.esim-project.json')
++        try:
++            info = json.loads(self.read(marker))
++        except (OSError, ValueError) as exc:
++            raise IsolationError('Project has no valid development ownership marker') from exc
++        if info != {'schema': 1, 'session': self.owner(), 'name': p.name}:
++            raise IsolationError('Project belongs to another session or is not managed')
++        return p
++
++    def project_file(self, directory, relative):
++        project = self.project(directory)
++        name(relative)
++        return self.check(project / relative)
++
++    def create_project(self, label, workspace=None):
++        label = name(label)
++        if workspace is not None and Path(self.runtime.require_project(workspace)) != self.target('projects'):
++            raise IsolationError('Use the explicitly provisioned project root')
++        return self.create_project_files(label, {
++            label + '.proj': ('schematicFile ' + label + '.kicad_sch\n').encode()})
++
++    def create_project_files(self, label, files):
++        """Publish a new flat project; marker last; rollback only owned bytes."""
++        label = name(label)
++        if not files or sum(str(k).endswith('.proj') for k in files) != 1:
++            raise IsolationError('Exactly one project anchor is required')
++        for leaf, data in files.items():
++            name(leaf)
++            if not isinstance(data, bytes):
++                raise TypeError('Project artifacts require bytes')
++        root = self.target('projects')
++        root.mkdir(parents=True, exist_ok=True)
++        p = self.target('projects', label)
++        p.mkdir()
++        created = []
++        try:
++            for leaf, data in files.items():
++                file = self.check(p / leaf)
++                self.write(file, data); created.append((file, digest(data)))
++            marker = p / '.esim-project.json'
++            data = json.dumps({'schema': 1, 'session': self.owner(), 'name': label}).encode()
++            self.write(marker, data); created.append((marker, digest(data)))
++            return self.project(p)
++        except BaseException:
++            for file, expected in reversed(created):
++                try:
++                    if digest(self.read(file)) == expected:
++                        self.check(file).unlink()
++                except (OSError, IsolationError):
++                    pass
++            try:
++                self.check(p).rmdir()
++            except (OSError, IsolationError):
++                pass
++            raise
++
++
++    def document(self, path, *, external_read=False, max_bytes=None):
++        p = Path(path)
++        if external_read:
++            # Explicit view-only API, never used automatically by startup.
++            # Reject links, account configuration components and special files.
++            if any(c in p.parts for c in ('.esim', '.nghdl', 'Preferences')):
++                raise IsolationError('User configuration cannot be viewed here')
++            if not p.is_absolute() or '..' in p.parts:
++                raise IsolationError('Explicit absolute view path required')
++            for item in (p, *p.parents):
++                if item.is_symlink():
++                    raise IsolationError('External symlink views are forbidden')
++            if not p.is_file() or p.stat().st_nlink != 1:
++                raise IsolationError('View requires an unlinked regular file')
++            data = read_bytes(p, max_bytes)
++            return Document(self, p, digest(data), False), data
++        self.project(p.parent)
++        self.project_file(p.parent, p.name)
++        self.check(p)
++        if not p.is_file():
++            raise IsolationError('Expected a regular file')
++        data = read_bytes(p, max_bytes)
++        return Document(self, p, digest(data), True), data
++
++    def autosave(self, document, data):
++        document.authorize()
++        record = {'schema': 1, 'project': document.path.parent.name,
++                  'file': document.path.name, 'base': document.version,
++                  'text': data}
++        target = self.target('cache', 'recovery', uuid.uuid4().hex + '.json')
++        self.write(target, json.dumps(record).encode())
++        return target
++
++    def recovery(self, path):
++        root = self.target('cache', 'recovery')
++        p = _contained(path, root)
++        record = json.loads(self.read(p))
++        if not isinstance(record, dict) or set(record) != {'schema','project','file','base','text'}:
++            raise IsolationError('Invalid recovery record')
++        if record['schema'] != 1 or not isinstance(record['text'], str):
++            raise IsolationError('Invalid recovery payload')
++        project = self.target('projects', name(record['project']))
++        target = self.project_file(project, record['file'])
++        document, _ = self.document(target)
++        if document.version != record['base']:
++            raise ConflictError('Recovery base differs from current file')
++        # Returning a draft does not alter the project. Explicit save required.
++        return document, record['text']
++
++    def publish(self, kind, label, files):
++        if kind not in ('deviceModelLibrary', 'SubcircuitLibrary'):
++            raise IsolationError('Unsupported model output category')
++        label = name(label)
++        for leaf, data in files.items():
++            name(leaf)
++            if not isinstance(data, bytes):
++                raise TypeError('Model artifacts require bytes')
++        parent = self.target('models', kind)
++        parent.mkdir(parents=True, exist_ok=True)
++        output = self.target('models', kind, label)
++        output.mkdir()
++        created = []
++        try:
++            for leaf, data in files.items():
++                file = output / leaf
++                self.write(file, data); created.append((file, digest(data)))
++            return output
++        except BaseException:
++            for file, expected in reversed(created):
++                try:
++                    if digest(self.read(file)) == expected:
++                        self.check(file).unlink()
++                except (OSError, IsolationError):
++                    pass
++            try:
++                self.check(output).rmdir()
++            except (OSError, IsolationError):
++                pass
++            raise
++
++    def simulation_run(self, directory, netlist):
++        project = self.project(directory)
++        source = self.project_file(project, netlist)
++        data = self.read(source)
++        parent = self.target('outputs', project.name)
++        parent.mkdir(parents=True, exist_ok=True)
++        run = self.target('outputs', project.name, uuid.uuid4().hex)
++        run.mkdir()
++        try:
++            self.write(run / 'input.cir', data)
++        except BaseException:
++            try:
++                self.check(run).rmdir()
++            except OSError:
++                pass
++            raise
++        return {'directory': run, 'input': run / 'input.cir',
++                'raw': run / 'simulation.raw', 'log': run / 'simulation.log'}
++
++@dataclass
++class Document:
++    store: Store
++    path: Path
++    version: str
++    writable: bool
++
++    def authorize(self):
++        if not self.writable:
++            raise IsolationError('External document is view-only; opening grants no write permission')
++        self.store.project_file(self.path.parent, self.path.name)
++
++    def reload(self):
++        fresh, data = self.store.document(self.path, external_read=not self.writable)
++        self.version = fresh.version
++        return data
++
++    def save(self, data):
++        self.authorize()
++        self.version = self.store.write(self.path, data, expected=self.version)
++
++    def save_as(self, directory, filename, data):
++        target = self.store.project_file(directory, filename)
++        self.store.write(target, data)  # Explicit new copy only; never overwrite.
++        return self.store.document(target)[0]
+diff --git a/src/configuration/project_runtime/panel.py b/src/configuration/project_runtime/panel.py
+new file mode 100644
+--- /dev/null
++++ b/src/configuration/project_runtime/panel.py
+@@ -0,0 +1,110 @@
++"""Small actual Qt project/editor panel; native tools and arbitrary pickers absent."""
++from PyQt6 import QtCore, QtWidgets
++from .runtime_paths import IsolationError
++
++
++class ProjectPanel(QtWidgets.QDockWidget):
++    def __init__(self, window, session):
++        super().__init__('Managed project workspace',window)
++        self.session = session; self.setObjectName('managedProjectWorkspace')
++        body=QtWidgets.QWidget(); layout=QtWidgets.QVBoxLayout(body)
++        self.title=QtWidgets.QLabel();layout.addWidget(self.title)
++        row=QtWidgets.QHBoxLayout();layout.addLayout(row)
++        for title,callback in [('Workspace',self.workspace),('New project',self.new_project),
++                               ('Open project',self.open_project),('New text file',self.new_file),
++                               ('Save',self.save),('Close project',self.close_project)]:
++            button=QtWidgets.QPushButton(title);button.clicked.connect(lambda checked=False,f=callback:self.invoke(f));row.addWidget(button)
++        self.files=QtWidgets.QListWidget();self.files.itemDoubleClicked.connect(lambda item:self.invoke(lambda:self.open_file(item.text())))
++        self.files.itemClicked.connect(lambda item:self.invoke(lambda:self.open_file(item.text())))
++        layout.addWidget(self.files)
++        self.editor=QtWidgets.QPlainTextEdit();self.editor.textChanged.connect(self.changed);layout.addWidget(self.editor)
++        self.editor.setObjectName('managedTextEditor')
++        self.editor.setPlaceholderText('Create or select a .txt or .cir file to start editing')
++        self.wrap=QtWidgets.QCheckBox('Wrap text');self.wrap.setChecked(session.wrap)
++        self.wrap.toggled.connect(lambda value:self.invoke(lambda:self.set_wrap(value)));layout.addWidget(self.wrap)
++        self.setWidget(body);self.refresh()
++
++    def invoke(self, operation):
++        try:return operation()
++        except (OSError,ValueError,RuntimeError) as error:
++            QtWidgets.QMessageBox.critical(self,'Project operation stopped',str(error))
++            # Do not refresh/clear the editor after failure. Persistence errors
++            # leave the exact buffer visible and prohibit further project actions.
++            if self.session.stopped:self.title.setText('STOPPED — preserve this buffer and diagnostics')
++            return False
++
++    def refresh(self, focus_editor=False):
++        s=self.session
++        current=s.document.path.name if s.document is not None else None
++        self.title.setText(('Project: '+s.current.name+' — '+('Editing: '+current if current else 'Select a text file')) if s.current else 'Managed project workspace')
++        self.title.setToolTip(str(s.current or s.workspace))
++        self.files.blockSignals(True)
++        self.files.clear();self.files.addItems(s.files())
++        for index in range(self.files.count()):
++            item=self.files.item(index)
++            if not item.text().endswith(('.txt','.cir')):
++                item.setFlags(item.flags() & ~QtCore.Qt.ItemFlag.ItemIsEnabled)
++            if item.text()==current:self.files.setCurrentItem(item)
++        self.files.blockSignals(False)
++        self.editor.blockSignals(True);self.editor.setPlainText(s.text);self.editor.blockSignals(False)
++        self.editor.setReadOnly(s.document is None)
++        self.editor.setLineWrapMode(QtWidgets.QPlainTextEdit.LineWrapMode.WidgetWidth if s.wrap else QtWidgets.QPlainTextEdit.LineWrapMode.NoWrap)
++        if focus_editor and s.document is not None:
++            self.editor.setFocus(QtCore.Qt.FocusReason.OtherFocusReason)
++
++    def workspace(self):
++        # A reviewed in-window selection, never a personal-directory chooser.
++        path,ok=QtWidgets.QInputDialog.getItem(self,'Workspace','Isolated workspace:',[str(self.session.workspace)],0,False)
++        if ok:self.session.choose_workspace(path)
++
++    def new_project(self):
++        label,ok=QtWidgets.QInputDialog.getText(self,'New project','Project name:')
++        if ok:self.session.create(label);self.refresh()
++
++    def open_project(self):
++        paths=self.session.projects()
++        if not paths:
++            QtWidgets.QMessageBox.information(self,'Open project','No managed projects yet.');return
++        label,ok=QtWidgets.QInputDialog.getItem(self,'Open project','Managed projects:',[p.name for p in paths],0,False)
++        if ok:self.session.open(self.session.workspace/label);self.refresh()
++
++    def new_file(self):
++        leaf,ok=QtWidgets.QInputDialog.getText(self,'New text file','Filename (.txt or .cir):')
++        if ok:self.session.new_file(leaf);self.refresh(focus_editor=True)
++
++    def open_file(self, leaf):
++        if self.session.document is not None and self.session.document.path.name==leaf:
++            self.editor.setFocus(QtCore.Qt.FocusReason.OtherFocusReason)
++            return
++        self.session.open_file(leaf);self.refresh(focus_editor=True)
++
++    def changed(self):
++        try:self.session.edit(self.editor.toPlainText())
++        except (OSError,ValueError,RuntimeError) as error:
++            # Do not save stale model text after the visible editor was refused.
++            self.session.stopped=True;self.editor.setReadOnly(True)
++            self.title.setText('STOPPED — copy/recover the visible buffer before exiting')
++            QtWidgets.QMessageBox.critical(self,'Editor stopped',str(error))
++
++    def save(self):
++        self.session.save()
++        self.editor.setFocus(QtCore.Qt.FocusReason.OtherFocusReason)
++
++    def set_wrap(self, value):
++        self.session.set_wrap(value)
++        self.editor.setLineWrapMode(QtWidgets.QPlainTextEdit.LineWrapMode.WidgetWidth if value else QtWidgets.QPlainTextEdit.LineWrapMode.NoWrap)
++
++    def close_project(self):
++        choice='cancel'
++        if self.session.dirty:
++            B=QtWidgets.QMessageBox.StandardButton
++            reply=QtWidgets.QMessageBox.question(self,'Unsaved changes','Save changes before closing?',B.Save|B.Discard|B.Cancel,B.Cancel)
++            choice={B.Save:'save',B.Discard:'discard',B.Cancel:'cancel'}.get(reply,'cancel')
++        result=self.session.close(choice)
++        if result:self.refresh()  # Only committed close may clear the editor.
++        return result
++
++    def closeEvent(self,event):
++        # Closing the dock is subject to the same save/cancel/history transaction.
++        if self.invoke(self.close_project):event.accept()
++        else:event.ignore()
+diff --git a/src/configuration/project_runtime/runtime_paths.py b/src/configuration/project_runtime/runtime_paths.py
+new file mode 100644
+--- /dev/null
++++ b/src/configuration/project_runtime/runtime_paths.py
+@@ -0,0 +1,152 @@
++"""Development-only resource/state policy. Standard library; no import-time I/O.
++
++This is an application boundary, not a security sandbox against hostile code or
++concurrent filesystem replacement. No production-home fallback is provided.
++"""
++from dataclasses import dataclass
++from pathlib import Path
++import os
++import stat
++
++
++class IsolationError(ValueError):
++    """A path is outside this explicitly selected development session."""
++
++
++def _absolute(path):
++    path = Path(path)
++    if not path.is_absolute() or '..' in path.parts:
++        raise IsolationError('An absolute path without parent traversal is required')
++    return path
++
++
++def _contained(path, root):
++    path, root = _absolute(path), _absolute(root)
++    try:
++        path.relative_to(root)
++    except ValueError as exc:
++        raise IsolationError('Path is outside the development boundary') from exc
++    # lstat-style symlink checks before resolve/open; no escaping links accepted.
++    for part in (path, *path.parents):
++        if part.exists() and not (stat.S_ISREG(part.lstat().st_mode) or stat.S_ISDIR(part.lstat().st_mode)):
++            raise IsolationError('Special state files are not accepted')
++        if part.is_symlink():
++            raise IsolationError('Symlinked state paths are not accepted')
++        if part == root:
++            break
++    if path.exists() and path.is_file() and path.stat().st_nlink != 1:
++        raise IsolationError('Hard-linked state files are not accepted')
++    return path
++
++
++def _join(root, parts):
++    for part in parts:
++        p = Path(part)
++        if p.is_absolute() or '..' in p.parts:
++            raise IsolationError('Absolute components and parent traversal are forbidden')
++    return root.joinpath(*parts)
++
++
++def discover_resources(module_file, *, frozen=False, executable=None):
++    """Recognize a source root or a future Contents/Resources data layout.
++
++    No CWD, HOME, /usr/local or ambiguous _MEIPASS fallback. The frozen data
++    layout must explicitly contain VERSION, src, images and library.
++    """
++    if frozen:
++        if not executable:
++            raise IsolationError('Frozen resource discovery needs an executable')
++        exe = _absolute(executable)
++        if exe.parent.name != 'MacOS' or exe.parent.parent.name != 'Contents':
++            raise IsolationError('Expected Contents/MacOS executable layout')
++        root = exe.parent.parent / 'Resources'
++    else:
++        root = _absolute(module_file).parent.parent.parent
++    if not (root / 'VERSION').is_file() or any(
++            not (root / name).is_dir() for name in ('src', 'images', 'library')):
++        raise IsolationError('Incomplete eSim resource layout')
++    return root.resolve()
++
++
++@dataclass(frozen=True)
++class RuntimePaths:
++    resources: Path
++    state: Path
++    sandbox: Path
++
++    def __post_init__(self):
++        resources = _absolute(self.resources).resolve()
++        sandbox = _absolute(self.sandbox)
++        # Sandbox ancestors must not redirect validation outside the workspace.
++        for part in (sandbox, *sandbox.parents):
++            if part.is_symlink():
++                raise IsolationError('Sandbox boundary must not be a symlink')
++        marker = sandbox / '.esim-development-sandbox'
++        if marker.is_symlink() or not marker.is_file():
++            raise IsolationError('Development sandbox marker is required')
++        state = _contained(self.state, sandbox)
++        if state == sandbox:
++            raise IsolationError('Select a dedicated session below the sandbox')
++        if resources == state or resources in state.parents or state in resources.parents:
++            raise IsolationError('Resources and writable state must be disjoint')
++        object.__setattr__(self, 'resources', resources.resolve())
++        object.__setattr__(self, 'sandbox', sandbox)
++        object.__setattr__(self, 'state', state)
++
++    def resource(self, *parts, required=False):
++        path = _join(self.resources, parts)
++        if not path.resolve().is_relative_to(self.resources):
++            raise IsolationError('Resource link escapes the declared root')
++        if required and not path.exists():
++            raise FileNotFoundError(str(path))
++        return str(path)
++
++    def _validate_boundary(self):
++        for part in (self.sandbox, *self.sandbox.parents):
++            if part.is_symlink():
++                raise IsolationError('Sandbox boundary changed to a symlink')
++        marker = self.sandbox / '.esim-development-sandbox'
++        if marker.is_symlink() or not marker.is_file():
++            raise IsolationError('Development sandbox marker is unavailable')
++        _contained(self.state, self.sandbox)
++
++    def writable(self, *parts):
++        self._validate_boundary()
++        return str(_contained(_join(self.state, parts), self.state))
++
++    def require_state(self, path):
++        self._validate_boundary()
++        return str(_contained(path, self.state))
++
++    def require_project(self, path):
++        self._validate_boundary()
++        return str(_contained(path, Path(self.writable('projects'))))
++
++    def prepare(self):
++        # Only an explicit call creates files/directories; importing never does.
++        for parts in [('home', '.esim'), ('home', '.nghdl'), ('projects',),
++                      ('models',), ('outputs',), ('cache',), ('tmp',)]:
++            Path(self.writable(*parts)).mkdir(parents=True, exist_ok=True)
++
++
++# M1 intentionally exposes no external tools, project editing or HDL features.
++# Extending this requires a reviewed implementation milestone, not an env flag.
++OPTIONAL_FEATURES = ('managed_projects', 'project_import', 'external_view', 'projects', 'snapshots', 'editor', 'kicad', 'spice',
++                     'models', 'hdl', 'pdk', 'modelica', 'converters', 'doctor', 'enhanced_editor')
++
++
++def require_feature(feature):
++    """Guard a callback before any optional import, file access or tool launch."""
++    from functools import wraps
++    def decorate(function):
++        @wraps(function)
++        def isolated(*args, **kwargs):
++            if feature in OPTIONAL_FEATURES:
++                from configuration.capabilities import available, reason
++                if available(feature):
++                    return function(*args, **kwargs)
++                raise IsolationError(reason(feature))
++            raise IsolationError('Unknown development feature: ' + feature)
++        isolated.__esim_feature__ = feature
++        return isolated
++    return decorate
+diff --git a/src/frontEnd/Application.py b/src/frontEnd/Application.py
+--- a/src/frontEnd/Application.py
++++ b/src/frontEnd/Application.py
+@@ -1863,9 +1863,7 @@
+         # does natively on Ubuntu. Static weights register under the single
+         # family "Ubuntu"; QSS font-weight values snap to the nearest of
+         # 400/500/700 (600/800 fall back to Bold, which Qt does not synthesize).
+-        fonts_dir = os.path.join(
+-            os.path.dirname(__file__), '..', '..', 'images', 'fonts'
+-        )
++        fonts_dir = paths.image_path('fonts')
+         for fname in ('Ubuntu-Regular.ttf', 'Ubuntu-Medium.ttf',
+                       'Ubuntu-Bold.ttf'):
+             font_path = os.path.join(fonts_dir, fname)
+@@ -2049,7 +2047,7 @@
+ 
+         threading.Thread(target=_warm, daemon=True).start()
+ 
+-    QtCore.QTimer.singleShot(3000, _prewarm_tool_imports)
++    # GUI-only development build: optional tool prewarming is prohibited.
+ 
+     # Startup made it to the event loop: stand down the hang watchdog and
+     # drop its (empty) log so a stale file never reads as a current freeze.

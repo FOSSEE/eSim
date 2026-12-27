@@ -1,0 +1,1379 @@
+{
+  "schema": 1,
+  "revision": "d86c1891b4e1aced7ce84b910d6fba17025bd87c",
+  "status": "REVIEW_ONLY_EXACT_QUALIFIED_SUBSET_NOT_GENERAL_SOURCE_SELECTION_APPROVAL",
+  "source_files": [
+    {
+      "path": "src/browser/UserManual.py",
+      "base_git_oid": "35214951abb8ae6d7b20f4b2936a73c5a933e588",
+      "base_git_mode": "100644",
+      "base_sha256": "dfa55595aef35a26d9c5853b5aec28556743f19f32d3618e6c97d38bf762f0dc",
+      "qualified_sha256": "dfa55595aef35a26d9c5853b5aec28556743f19f32d3618e6c97d38bf762f0dc",
+      "bytes": 1440,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/browser/Welcome.py",
+      "base_git_oid": "28759b9964cd7604c9fd74555c1f513e9ec9e662",
+      "base_git_mode": "100644",
+      "base_sha256": "83fd912fda70239439850e01f5ab528a096ccbe7768155dc35cdb0f2ec99fae4",
+      "qualified_sha256": "63127c4287a7d9c795e4be8da0bed5e8e01ad4df5ab657fd0054ded993de3bf3",
+      "bytes": 24474,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": true
+    },
+    {
+      "path": "src/browser/__init__.py",
+      "base_git_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "base_git_mode": "100644",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "qualified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/codeEditor/CodeEditor.py",
+      "base_git_oid": "a7ab4b004642af95a0a18dba37b73412f438c261",
+      "base_git_mode": "100644",
+      "base_sha256": "200d15c0c0613198be737dcebbe1969e1fe0826be1af87d21245899cd7f80d86",
+      "qualified_sha256": "200d15c0c0613198be737dcebbe1969e1fe0826be1af87d21245899cd7f80d86",
+      "bytes": 20762,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/codeEditor/EditorWindow.py",
+      "base_git_oid": "b0ca378c3063bb42282029a8d1ae65c9f1205ef7",
+      "base_git_mode": "100644",
+      "base_sha256": "0ff3d0e811b0f96cd27c915cde1626bf403a0222fe62eb9e64d5f5321fadb5aa",
+      "qualified_sha256": "0ff3d0e811b0f96cd27c915cde1626bf403a0222fe62eb9e64d5f5321fadb5aa",
+      "bytes": 32988,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/codeEditor/FindBar.py",
+      "base_git_oid": "aa39e9ad3f49c1db4aebe1e73c76b099dc5577da",
+      "base_git_mode": "100644",
+      "base_sha256": "c5793ec61b0f642a136b61917e2528a51e44f856e3157db03ad2dd878a061c5d",
+      "qualified_sha256": "c5793ec61b0f642a136b61917e2528a51e44f856e3157db03ad2dd878a061c5d",
+      "bytes": 12964,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/codeEditor/InfoBar.py",
+      "base_git_oid": "57c8207099e5652219655e0262229ce6f40a1cc9",
+      "base_git_mode": "100644",
+      "base_sha256": "25e9882d5a0db3b292fe1b717d430c5bb5d657540f8d6e14c27016d6de9df68e",
+      "qualified_sha256": "25e9882d5a0db3b292fe1b717d430c5bb5d657540f8d6e14c27016d6de9df68e",
+      "bytes": 3587,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/codeEditor/PlainEditor.py",
+      "base_git_oid": "476995fa711eb6471c551a042e4c197dc54dc427",
+      "base_git_mode": "100644",
+      "base_sha256": "4d16053d371e40d556acdd7a5767078b6354df858f434f9701e9e40704de76d7",
+      "qualified_sha256": "4d16053d371e40d556acdd7a5767078b6354df858f434f9701e9e40704de76d7",
+      "bytes": 2503,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/codeEditor/__init__.py",
+      "base_git_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "base_git_mode": "100644",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "qualified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/codeEditor/lexers.py",
+      "base_git_oid": "d837cf8b55af9223c103acfda42220f0894b1efb",
+      "base_git_mode": "100644",
+      "base_sha256": "442d60a085cf8e01a96cb167284b3cabafd59c8a4cc2a8b2bff0474fb20737b4",
+      "qualified_sha256": "442d60a085cf8e01a96cb167284b3cabafd59c8a4cc2a8b2bff0474fb20737b4",
+      "bytes": 20575,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/codeEditor/theme.py",
+      "base_git_oid": "1d5d69d1fc8e0f1e806761f5f1b0761e8def5577",
+      "base_git_mode": "100644",
+      "base_sha256": "57866edf40043a440a728fc73db2d7e8d791bb4e87d3a59d9eba6bea45a46af5",
+      "qualified_sha256": "57866edf40043a440a728fc73db2d7e8d791bb4e87d3a59d9eba6bea45a46af5",
+      "bytes": 12711,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/configuration/Appconfig.py",
+      "base_git_oid": "b28cfd47479465b721dd84b227718caca0b1b796",
+      "base_git_mode": "100644",
+      "base_sha256": "06fcb42cd0ebccad08fcd70d177463290f354113ef91ad7748087b2639d378fb",
+      "qualified_sha256": "06fcb42cd0ebccad08fcd70d177463290f354113ef91ad7748087b2639d378fb",
+      "bytes": 20581,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/configuration/Dialogs.py",
+      "base_git_oid": "c545a716d8558cf3b2f888694e9ff4ec15f65719",
+      "base_git_mode": "100644",
+      "base_sha256": "26cbc5d957d9fa772ab1ce0b95647889aa69f72e03582984eb5e9ae31faeec00",
+      "qualified_sha256": "26cbc5d957d9fa772ab1ce0b95647889aa69f72e03582984eb5e9ae31faeec00",
+      "bytes": 6426,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/configuration/Sky130Prepare.py",
+      "base_git_oid": "394df774e250338abbebd977818288e925c905be",
+      "base_git_mode": "100644",
+      "base_sha256": "2260de97ef8219343fbb8ef783e12dade014bc547c9254c423d1c770ce6f807d",
+      "qualified_sha256": "2260de97ef8219343fbb8ef783e12dade014bc547c9254c423d1c770ce6f807d",
+      "bytes": 3113,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/configuration/__init__.py",
+      "base_git_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "base_git_mode": "100644",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "qualified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/configuration/circuit_runtime/__init__.py",
+      "base_git_oid": null,
+      "base_git_mode": null,
+      "base_sha256": null,
+      "qualified_sha256": "011d9e6aa709309250193ecf77439ac6da5b46b2c02448142060cbd1e0dae552",
+      "bytes": 77,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": true
+    },
+    {
+      "path": "src/configuration/circuit_runtime/basic.py",
+      "base_git_oid": null,
+      "base_git_mode": null,
+      "base_sha256": null,
+      "qualified_sha256": "775fdc4934b5cfcb028ec00aea2ee8dc5403034bc7d2d8a761fb1f101ee662ed",
+      "bytes": 13327,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": true
+    },
+    {
+      "path": "src/configuration/circuit_runtime/execution.py",
+      "base_git_oid": null,
+      "base_git_mode": null,
+      "base_sha256": null,
+      "qualified_sha256": "d3f7c430f970260d685d861f36eda0c7dfb5b64a9fccb08a32e5b9bfed1ff387",
+      "bytes": 6579,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": true
+    },
+    {
+      "path": "src/configuration/circuit_runtime/fixtures.py",
+      "base_git_oid": null,
+      "base_git_mode": null,
+      "base_sha256": null,
+      "qualified_sha256": "df0694c0a74805abb2a9af893ede05f46890df6b189a5090eecba3639d9ad61c",
+      "bytes": 574,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": true
+    },
+    {
+      "path": "src/configuration/circuit_runtime/gui_frozen_scenario.py",
+      "base_git_oid": null,
+      "base_git_mode": null,
+      "base_sha256": null,
+      "qualified_sha256": "2a2a7b5e13858b69566575b017997dd3c4bd127728697b34104b68df8c73dbcc",
+      "bytes": 8945,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": true
+    },
+    {
+      "path": "src/configuration/circuit_runtime/panel.py",
+      "base_git_oid": null,
+      "base_git_mode": null,
+      "base_sha256": null,
+      "qualified_sha256": "6fc7414ae838a9bc8e15a16f3043514d0b4edb02516b2d3d7ec4d87d13f2604e",
+      "bytes": 7936,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": true
+    },
+    {
+      "path": "src/configuration/circuit_runtime/upstream/KicadNetlister.py",
+      "base_git_oid": null,
+      "base_git_mode": null,
+      "base_sha256": null,
+      "qualified_sha256": "f5df3dc6ddc6cacb78be1ebb6d7dc6801d282b0f2a3239395817b5a16689c6e9",
+      "bytes": 14662,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": true
+    },
+    {
+      "path": "src/configuration/circuit_runtime/upstream/__init__.py",
+      "base_git_oid": null,
+      "base_git_mode": null,
+      "base_sha256": null,
+      "qualified_sha256": "6e1b2da7f052eddabe504327089529c19ea0bbe96c61f12f45372d2d65511852",
+      "bytes": 73,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": true
+    },
+    {
+      "path": "src/configuration/paths.py",
+      "base_git_oid": "a99057910490867b22c40670eebd0cfc38281f85",
+      "base_git_mode": "100644",
+      "base_sha256": "b4685deb10dab4b6e56197b337959830de366e1a7a79d6849bfffee5b78b09b4",
+      "qualified_sha256": "5335ca93158b490697bf45498f8cb85d09b6955e68e63421e6a6e5c9c0341574",
+      "bytes": 5302,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": true
+    },
+    {
+      "path": "src/configuration/project_runtime/__init__.py",
+      "base_git_oid": null,
+      "base_git_mode": null,
+      "base_sha256": null,
+      "qualified_sha256": "445799ee407e38ee5fc2888450570ee78762ba8387bbd852e59cf08fc2c45319",
+      "bytes": 80,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": true
+    },
+    {
+      "path": "src/configuration/project_runtime/core.py",
+      "base_git_oid": null,
+      "base_git_mode": null,
+      "base_sha256": null,
+      "qualified_sha256": "8633a5df2520978bf010eff94d1530abd397580961db853d6c37baf6f69a03bd",
+      "bytes": 7689,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": true
+    },
+    {
+      "path": "src/configuration/project_runtime/gui_scenario.py",
+      "base_git_oid": null,
+      "base_git_mode": null,
+      "base_sha256": null,
+      "qualified_sha256": "8d52ba5b3ab3aba4985449cd4d7a1a30b9e24dbaafa0e1ba9b7a65ab1a02de0c",
+      "bytes": 8315,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": true
+    },
+    {
+      "path": "src/configuration/project_runtime/managed_files.py",
+      "base_git_oid": null,
+      "base_git_mode": null,
+      "base_sha256": null,
+      "qualified_sha256": "5cedd4590da1610e7536667478000bcc4458b99c046c4f3eabc0dd1ae4b731e8",
+      "bytes": 12433,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": true
+    },
+    {
+      "path": "src/configuration/project_runtime/panel.py",
+      "base_git_oid": null,
+      "base_git_mode": null,
+      "base_sha256": null,
+      "qualified_sha256": "a402009fb8b236d46185b49e1c17876c9930a93539bd6357e9f24101d0e9c4a2",
+      "bytes": 6357,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": true
+    },
+    {
+      "path": "src/configuration/project_runtime/runtime_paths.py",
+      "base_git_oid": null,
+      "base_git_mode": null,
+      "base_sha256": null,
+      "qualified_sha256": "69165803a41cc4514575fd873ba58a6703ed9130bbb87cb374787a23d014b156",
+      "bytes": 6404,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": true
+    },
+    {
+      "path": "src/frontEnd/Application.py",
+      "base_git_oid": "92601b70fc804c70edc9fb60b64cb209b00e0be5",
+      "base_git_mode": "100644",
+      "base_sha256": "955f42682a0ec842a4f362585143e40dfe5474dc6f4c467ec81b85d2699a748f",
+      "qualified_sha256": "dc4a2020d0eb186a41b799d5116ee14964a05f1398c45b72b66669f4c37c0f98",
+      "bytes": 92902,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": true
+    },
+    {
+      "path": "src/frontEnd/DockArea.py",
+      "base_git_oid": "ff06273d485ea16e41b7888601909d94f5430067",
+      "base_git_mode": "100755",
+      "base_sha256": "b204c5f734cb5a0c119dc410cebbd5335ff8a36bf6dc9d0cff778034c04bd56f",
+      "qualified_sha256": "b204c5f734cb5a0c119dc410cebbd5335ff8a36bf6dc9d0cff778034c04bd56f",
+      "bytes": 60977,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/FullScreen.py",
+      "base_git_oid": "3b0e19634b5049dec8a1a411d7aa4242478e7ff1",
+      "base_git_mode": "100644",
+      "base_sha256": "6a88d24bcd076d5a3fc27ae217df557b8eadc5c6e6881248e41cad464e10ab4f",
+      "qualified_sha256": "6a88d24bcd076d5a3fc27ae217df557b8eadc5c6e6881248e41cad464e10ab4f",
+      "bytes": 17383,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/PreferencesDialog.py",
+      "base_git_oid": "769b080db6ac332785c1bebc00542f2214ac642e",
+      "base_git_mode": "100644",
+      "base_sha256": "ad0ff1baa16986ed9834daae70111616b50da9d89717d5e5c1f16210dd636014",
+      "qualified_sha256": "ad0ff1baa16986ed9834daae70111616b50da9d89717d5e5c1f16210dd636014",
+      "bytes": 22101,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/ProjectExplorer.py",
+      "base_git_oid": "e145df7dd2593d876b746220d85cfbaf22ae9f2f",
+      "base_git_mode": "100644",
+      "base_sha256": "cdd53aa602d4c3f41f535cd5d4cff8a88c42bf441743f3258add9512eb5a518e",
+      "qualified_sha256": "cdd53aa602d4c3f41f535cd5d4cff8a88c42bf441743f3258add9512eb5a518e",
+      "bytes": 45049,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/SnapshotStore.py",
+      "base_git_oid": "8723e8304af5ad0ba6fb5f31e3231d6243c11e87",
+      "base_git_mode": "100644",
+      "base_sha256": "4afc5cf9be003d8eceb16d39a9a4738b5941177140c926a615a137da051b585c",
+      "qualified_sha256": "4afc5cf9be003d8eceb16d39a9a4738b5941177140c926a615a137da051b585c",
+      "bytes": 13259,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/TerminalUi.py",
+      "base_git_oid": "5dc6a02ea9d1c6080426c5f37f17a74483b655d8",
+      "base_git_mode": "100644",
+      "base_sha256": "f38f496661b1b2aeb4ff79845cb974c13672d5f3d8123ed1c4fe5a89829f7011",
+      "qualified_sha256": "f38f496661b1b2aeb4ff79845cb974c13672d5f3d8123ed1c4fe5a89829f7011",
+      "bytes": 7783,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/TerminalUi.ui",
+      "base_git_oid": "4b30f49c50e4bd761885832a6b05150138691856",
+      "base_git_mode": "100644",
+      "base_sha256": "85dfbd5b3028c33d471868495a3cfde703eabbc2af3217113ca9fd91fc51060a",
+      "qualified_sha256": "85dfbd5b3028c33d471868495a3cfde703eabbc2af3217113ca9fd91fc51060a",
+      "bytes": 4263,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/TimeExplorer.py",
+      "base_git_oid": "a84e7ab740f3d672e6ff25a5b8bdd4bc804aced4",
+      "base_git_mode": "100644",
+      "base_sha256": "ea19182096c6652cf01aeb5f7f9046434a92978d3296ef9921b5e182614a2a81",
+      "qualified_sha256": "ea19182096c6652cf01aeb5f7f9046434a92978d3296ef9921b5e182614a2a81",
+      "bytes": 15728,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/Workspace.py",
+      "base_git_oid": "87c801eb470e47f009a386c62b06ba4fce22e4b5",
+      "base_git_mode": "100755",
+      "base_sha256": "e409a3ce2bc9f3e360aeb48293427ee37f7a68e0d255e4462fb2909fecf4b3b9",
+      "qualified_sha256": "e409a3ce2bc9f3e360aeb48293427ee37f7a68e0d255e4462fb2909fecf4b3b9",
+      "bytes": 12803,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/__init__.py",
+      "base_git_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "base_git_mode": "100755",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "qualified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/dialogs.py",
+      "base_git_oid": "ac9b629fe44ff82f46d9f5f092c5549cac821e95",
+      "base_git_mode": "100644",
+      "base_sha256": "f68f28f417de2b3d386c14b3a3936ed570eab937604a2250ca022ebac9c607cb",
+      "qualified_sha256": "f68f28f417de2b3d386c14b3a3936ed570eab937604a2250ca022ebac9c607cb",
+      "bytes": 11518,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/elevation.py",
+      "base_git_oid": "4485e25eea72519d134388b474b530e199e2e896",
+      "base_git_mode": "100644",
+      "base_sha256": "42d9ec08b82712b8970c3e75dbe51bae541c0421e1c5e44786f0cd319279ee59",
+      "qualified_sha256": "42d9ec08b82712b8970c3e75dbe51bae541c0421e1c5e44786f0cd319279ee59",
+      "bytes": 14836,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/icon_paths.py",
+      "base_git_oid": "c2c35db74ceca6e2e786d0b8c0480a46fd8b1b94",
+      "base_git_mode": "100644",
+      "base_sha256": "f13cc3616c8d5a5d10efb424f5940acb2f43463403710c8a40b52a4b753b5342",
+      "qualified_sha256": "f13cc3616c8d5a5d10efb424f5940acb2f43463403710c8a40b52a4b753b5342",
+      "bytes": 10428,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/check_dark.svg",
+      "base_git_oid": "5191c39c32ddb9192e2faf6a1fcc0ba80a987b2a",
+      "base_git_mode": "100644",
+      "base_sha256": "acb886b5eb302cab291e207b2da6d1f19fcc907bf91f96a00c05335c2d4fdd19",
+      "qualified_sha256": "acb886b5eb302cab291e207b2da6d1f19fcc907bf91f96a00c05335c2d4fdd19",
+      "bytes": 214,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/check_light.svg",
+      "base_git_oid": "bf0d7a3cfcb8c0eac4c687cccfa585154b05ba1c",
+      "base_git_mode": "100644",
+      "base_sha256": "533609fd1274d9937ffa4453df97955e790d8b061e62d24e95ecdab7bf86a61f",
+      "qualified_sha256": "533609fd1274d9937ffa4453df97955e790d8b061e62d24e95ecdab7bf86a61f",
+      "bytes": 214,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/chevron_down_dark.svg",
+      "base_git_oid": "c8b44958e2fcadeb7cc7d35182de8f2e14fa75fe",
+      "base_git_mode": "100644",
+      "base_sha256": "64a2bf348ebaa9ec33fcbe5665309dac306612ffabfdfab4eaa6870f3a3db1e2",
+      "qualified_sha256": "64a2bf348ebaa9ec33fcbe5665309dac306612ffabfdfab4eaa6870f3a3db1e2",
+      "bytes": 223,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/chevron_down_light.svg",
+      "base_git_oid": "a2ff11c6ac762c87d5605ba5fa57e0e25079e80f",
+      "base_git_mode": "100644",
+      "base_sha256": "1ffe3e9317da2ada353fd51b2f6f7603c055647a5eead3f0a682cd3e3f5fa97b",
+      "qualified_sha256": "1ffe3e9317da2ada353fd51b2f6f7603c055647a5eead3f0a682cd3e3f5fa97b",
+      "bytes": 223,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/chevron_right_dark.svg",
+      "base_git_oid": "6cd0e1869a0e4a4a77719f4590efe1980b1fbede",
+      "base_git_mode": "100644",
+      "base_sha256": "8f2e9574641126608bbff3b36dc73295b3443b68fdcac49eb961b68a55fa3ca6",
+      "qualified_sha256": "8f2e9574641126608bbff3b36dc73295b3443b68fdcac49eb961b68a55fa3ca6",
+      "bytes": 223,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/chevron_right_light.svg",
+      "base_git_oid": "1b58e8784928dd0fa1e510e088ee21b802cdc8a8",
+      "base_git_mode": "100644",
+      "base_sha256": "02bfe880e9520f9b63c9f67d4f8b3659a8a2c446e90ef8a824e18383687ec593",
+      "qualified_sha256": "02bfe880e9520f9b63c9f67d4f8b3659a8a2c446e90ef8a824e18383687ec593",
+      "bytes": 223,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/dock_close_dark.svg",
+      "base_git_oid": "8d038dbe76773241721f3f3ad30d0019dcb98430",
+      "base_git_mode": "100644",
+      "base_sha256": "ac61f687740c8bf57f5fd87dc0a3d11ab545476fbd0332ab77cc903a9ea878b4",
+      "qualified_sha256": "ac61f687740c8bf57f5fd87dc0a3d11ab545476fbd0332ab77cc903a9ea878b4",
+      "bytes": 211,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/dock_close_dark_hover.svg",
+      "base_git_oid": "3b472ae2829b8f2635855b0faa8ab6dcd1291a6e",
+      "base_git_mode": "100644",
+      "base_sha256": "3c9a0cb83b5523f215ee098608ed53f36c8fee6f8737eb304ba468567d4bfb24",
+      "qualified_sha256": "3c9a0cb83b5523f215ee098608ed53f36c8fee6f8737eb304ba468567d4bfb24",
+      "bytes": 211,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/dock_close_light.svg",
+      "base_git_oid": "1aa56d7b4626f7d3da2dcd53320891e883d4b1a6",
+      "base_git_mode": "100644",
+      "base_sha256": "0adff48e4484346209fc7343eb5acf9da762da16eec0fb470e8f2ca8c219ecff",
+      "qualified_sha256": "0adff48e4484346209fc7343eb5acf9da762da16eec0fb470e8f2ca8c219ecff",
+      "bytes": 211,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/dock_close_light_hover.svg",
+      "base_git_oid": "e04d42958192d93055c710577c9b8627cc115c2d",
+      "base_git_mode": "100644",
+      "base_sha256": "c7fde31eb152c3c45b631daccdb743afa44862b9b0742ce66d78b981797344b1",
+      "qualified_sha256": "c7fde31eb152c3c45b631daccdb743afa44862b9b0742ce66d78b981797344b1",
+      "bytes": 211,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/dock_fullscreen_dark.svg",
+      "base_git_oid": "c8b8d8fffc1c2e20f306aa7a83e605e18317cfd7",
+      "base_git_mode": "100644",
+      "base_sha256": "ee1d70992c55b644c03ae4c22af634ec42211285c3010fb559c47ca505f56148",
+      "qualified_sha256": "ee1d70992c55b644c03ae4c22af634ec42211285c3010fb559c47ca505f56148",
+      "bytes": 231,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/dock_fullscreen_dark_hover.svg",
+      "base_git_oid": "9e361790fc0938185c36d9ff03473b592bc3306c",
+      "base_git_mode": "100644",
+      "base_sha256": "39172a8aa30d503a7847ec8d5bde81195a794a9fe8380553c170084d76a625d7",
+      "qualified_sha256": "39172a8aa30d503a7847ec8d5bde81195a794a9fe8380553c170084d76a625d7",
+      "bytes": 231,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/dock_fullscreen_light.svg",
+      "base_git_oid": "13a615c36d42c7d6099d95fc111aca83357aabcd",
+      "base_git_mode": "100644",
+      "base_sha256": "8954bac8f4824ef95133d0472428d21e5dcf9b2ddf811555712fc424ba0a80ab",
+      "qualified_sha256": "8954bac8f4824ef95133d0472428d21e5dcf9b2ddf811555712fc424ba0a80ab",
+      "bytes": 231,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/dock_fullscreen_light_hover.svg",
+      "base_git_oid": "18c32643520ff34d8e52fc82e38e87a8683da52a",
+      "base_git_mode": "100644",
+      "base_sha256": "a46d31a7e9288f0792b4661add1ed83d29d8e97381bbdde85a9d71a5c9ce813b",
+      "qualified_sha256": "a46d31a7e9288f0792b4661add1ed83d29d8e97381bbdde85a9d71a5c9ce813b",
+      "bytes": 231,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/dock_pop_dark.svg",
+      "base_git_oid": "fef5bfc7342411549be37a1e79b0a935b29c6efc",
+      "base_git_mode": "100644",
+      "base_sha256": "88f38c26f83ecfeec6a822a62d802c55c8f547354396346c73c136a718f1ccc4",
+      "qualified_sha256": "88f38c26f83ecfeec6a822a62d802c55c8f547354396346c73c136a718f1ccc4",
+      "bytes": 246,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/dock_pop_dark_hover.svg",
+      "base_git_oid": "3077156fc08a3d3b4f363ee88e6c10ec9f955565",
+      "base_git_mode": "100644",
+      "base_sha256": "d77a063155929c081bc3920da6442c7e28a7a65c493aa876174bf2cbd746183f",
+      "qualified_sha256": "d77a063155929c081bc3920da6442c7e28a7a65c493aa876174bf2cbd746183f",
+      "bytes": 246,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/dock_pop_light.svg",
+      "base_git_oid": "4e7ebd6c4a47fc07b7f73378b4e7624ca5a54019",
+      "base_git_mode": "100644",
+      "base_sha256": "7485134c578b8b319f0eaadceea1195df646cb2af72407c4f9ffac8b8f41fd35",
+      "qualified_sha256": "7485134c578b8b319f0eaadceea1195df646cb2af72407c4f9ffac8b8f41fd35",
+      "bytes": 246,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/dock_pop_light_hover.svg",
+      "base_git_oid": "e3689c9e0851710726306c340e7876de6bb32d5b",
+      "base_git_mode": "100644",
+      "base_sha256": "bc766a5f481f580a5c39a112298016ce44516f5794d7d2208261870cd88830a3",
+      "qualified_sha256": "bc766a5f481f580a5c39a112298016ce44516f5794d7d2208261870cd88830a3",
+      "bytes": 246,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/radio_dot_dark.svg",
+      "base_git_oid": "c900d1fbff9722a77a6a107550c9fdb0781743fa",
+      "base_git_mode": "100644",
+      "base_sha256": "0c27088824e0fc76069f016e901d29ce8fcbfac52771e8154681deb3bf6efb5e",
+      "qualified_sha256": "0c27088824e0fc76069f016e901d29ce8fcbfac52771e8154681deb3bf6efb5e",
+      "bytes": 117,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/radio_dot_light.svg",
+      "base_git_oid": "43e7e6634f17b758469aecd2da8835aee1fb19d4",
+      "base_git_mode": "100644",
+      "base_sha256": "8ec9c51504af0260731a5182a6e7fc4231373171629fca35812d94abfe0945c3",
+      "qualified_sha256": "8ec9c51504af0260731a5182a6e7fc4231373171629fca35812d94abfe0945c3",
+      "bytes": 117,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/text_find_dark.svg",
+      "base_git_oid": "5a0dd78a59df0ee6f96779b4e82e6c6de8f7ef42",
+      "base_git_mode": "100644",
+      "base_sha256": "88383203cc982111f3cf62e5727bee4f1c4e4c74786bf392b06fc8e522f31c00",
+      "qualified_sha256": "88383203cc982111f3cf62e5727bee4f1c4e4c74786bf392b06fc8e522f31c00",
+      "bytes": 249,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/text_find_light.svg",
+      "base_git_oid": "f5360017215aa2ee9fe0933765c8d896a5cd4fa7",
+      "base_git_mode": "100644",
+      "base_sha256": "8081a5fbf57f447be7dc8493d034693e9f0d737de91161f56ce40d29fb49da1e",
+      "qualified_sha256": "8081a5fbf57f447be7dc8493d034693e9f0d737de91161f56ce40d29fb49da1e",
+      "bytes": 249,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/text_save_as_dark.svg",
+      "base_git_oid": "15b6dd6ac7bed6691807bde9034cf77e1270f810",
+      "base_git_mode": "100644",
+      "base_sha256": "72a9a2aab94d7631cbf176e186720e7db68d9090d3f119d9b50224812ab8b309",
+      "qualified_sha256": "72a9a2aab94d7631cbf176e186720e7db68d9090d3f119d9b50224812ab8b309",
+      "bytes": 480,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/text_save_as_light.svg",
+      "base_git_oid": "40b6607025a3b7ce57fb8e4cb1d302476ffde164",
+      "base_git_mode": "100644",
+      "base_sha256": "11421a307ca541301986c88638ff0cb0398b8e758e9b190f549eb8c117836966",
+      "qualified_sha256": "11421a307ca541301986c88638ff0cb0398b8e758e9b190f549eb8c117836966",
+      "bytes": 480,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/text_save_dark.svg",
+      "base_git_oid": "3ee7eb8bfebff65f3a1c458895a12ab6db65a67c",
+      "base_git_mode": "100644",
+      "base_sha256": "4ec710ea635604f9b1d268075a72a5f9e2a3dfa2b6ad6f477fb2bece330bfb98",
+      "qualified_sha256": "4ec710ea635604f9b1d268075a72a5f9e2a3dfa2b6ad6f477fb2bece330bfb98",
+      "bytes": 335,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/text_save_light.svg",
+      "base_git_oid": "269c3d776a0a88626355c729174950cb951221f1",
+      "base_git_mode": "100644",
+      "base_sha256": "2fd86f24ca2c7ee9307710b2f984dfa94384343c96d994ea4a36dfd0b12b3643",
+      "qualified_sha256": "2fd86f24ca2c7ee9307710b2f984dfa94384343c96d994ea4a36dfd0b12b3643",
+      "bytes": 335,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/text_wrap_dark.svg",
+      "base_git_oid": "d5a137683d4d0472b8e3e3c16ad7bd4c9de355e8",
+      "base_git_mode": "100644",
+      "base_sha256": "87529588a11bcf430096400e52950f81bffa0f19cf941c216a326c61f79a0032",
+      "qualified_sha256": "87529588a11bcf430096400e52950f81bffa0f19cf941c216a326c61f79a0032",
+      "bytes": 248,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/images/text_wrap_light.svg",
+      "base_git_oid": "e97a65c8d8bf81d2efdb9d86f65b1caad1b41a28",
+      "base_git_mode": "100644",
+      "base_sha256": "057f202003556c91d7d4e0e713e7b5e339b635563f9782370393d93f003a9911",
+      "qualified_sha256": "057f202003556c91d7d4e0e713e7b5e339b635563f9782370393d93f003a9911",
+      "bytes": 248,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/launcher_windows.py",
+      "base_git_oid": "ab76d1495bb2a7964b90659d92eaab230c051c8f",
+      "base_git_mode": "100644",
+      "base_sha256": "0a3ecf93c80553644dd38f222d966114be79adb11efa7969d2509433d65cead4",
+      "qualified_sha256": "0a3ecf93c80553644dd38f222d966114be79adb11efa7969d2509433d65cead4",
+      "bytes": 3456,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/motion.py",
+      "base_git_oid": "1aa0f2bff098ba139062d0e388760a1c3a731aa9",
+      "base_git_mode": "100644",
+      "base_sha256": "b0f7bdcf982b6601ea04b0249336d37020fdf803c5b0a16b9fcb13ea3637bf35",
+      "qualified_sha256": "b0f7bdcf982b6601ea04b0249336d37020fdf803c5b0a16b9fcb13ea3637bf35",
+      "bytes": 35934,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/pathmagic.py",
+      "base_git_oid": "c1a6976602517757a687ce6af6fc69c6952a959a",
+      "base_git_mode": "100755",
+      "base_sha256": "6e32b66c1ca61b097a3755be8e160530945fbbd48692c4120e28473807e523f8",
+      "qualified_sha256": "6e32b66c1ca61b097a3755be8e160530945fbbd48692c4120e28473807e523f8",
+      "bytes": 307,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/style_dark.qss",
+      "base_git_oid": "8e5963f8caeac7a89fb55c5c4d53609cf7454b04",
+      "base_git_mode": "100644",
+      "base_sha256": "83b8aff2fd7aa3c6a9225a89c63559ee95f84b9251cb58839e2cdef0863abf92",
+      "qualified_sha256": "83b8aff2fd7aa3c6a9225a89c63559ee95f84b9251cb58839e2cdef0863abf92",
+      "bytes": 51320,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/style_light.qss",
+      "base_git_oid": "ca2b26723dcce13a77de3f6f0b11aa597ca65542",
+      "base_git_mode": "100644",
+      "base_sha256": "1f2ddede87ef5be6f75a277964c09f784732c724796a0f0fb119f47a3d3b3916",
+      "qualified_sha256": "1f2ddede87ef5be6f75a277964c09f784732c724796a0f0fb119f47a3d3b3916",
+      "bytes": 52454,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/theme_utils.py",
+      "base_git_oid": "f66e3079380b174382b05c82f3ec0d5a3b37a2fa",
+      "base_git_mode": "100644",
+      "base_sha256": "e3fb16f6779c107ee9c69a5ca6332d324c53a3e93c78a27531cb0f9522eb66d8",
+      "qualified_sha256": "e3fb16f6779c107ee9c69a5ca6332d324c53a3e93c78a27531cb0f9522eb66d8",
+      "bytes": 65908,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/tokens.py",
+      "base_git_oid": "ebe55c639ac684ae28ad5bfe88bd62d89d35e70d",
+      "base_git_mode": "100644",
+      "base_sha256": "20023db0699376ad0052d2cedf265b0479b47c9317d8d84bcb62d03def1fc3a2",
+      "qualified_sha256": "20023db0699376ad0052d2cedf265b0479b47c9317d8d84bcb62d03def1fc3a2",
+      "bytes": 2887,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/tooltips.py",
+      "base_git_oid": "8e822f0505b84029e8ec0a8ee64fe5c9792c82e2",
+      "base_git_mode": "100644",
+      "base_sha256": "9b2ae9a87c6de4b16fe67f28d92c8fd6e136fb1111254edc83966ed40291ad21",
+      "qualified_sha256": "9b2ae9a87c6de4b16fe67f28d92c8fd6e136fb1111254edc83966ed40291ad21",
+      "bytes": 11873,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/frontEnd/widgets.py",
+      "base_git_oid": "5a555f7df8423e9147a8ef703823d322b382ba1b",
+      "base_git_mode": "100644",
+      "base_sha256": "31397f0c892e322a41cc59f0ee870a2c22e0ab6b09d27594c67ebf4b94f1cb4f",
+      "qualified_sha256": "31397f0c892e322a41cc59f0ee870a2c22e0ab6b09d27594c67ebf4b94f1cb4f",
+      "bytes": 25659,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/projManagement/Kicad.py",
+      "base_git_oid": "09467fc3670101abefbe9b42760cdc2dbe7de479",
+      "base_git_mode": "100644",
+      "base_sha256": "f579c42f0c402ff7e79c68c2b9829f24272d300c6269b3a60a06e52f66f85d3e",
+      "qualified_sha256": "f579c42f0c402ff7e79c68c2b9829f24272d300c6269b3a60a06e52f66f85d3e",
+      "bytes": 13237,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/projManagement/Validation.py",
+      "base_git_oid": "710f33fabb31599c759339a10ee534a22b1cab82",
+      "base_git_mode": "100644",
+      "base_sha256": "962bd467de84bb0f680e3f0701c8f30a742eca384015f34fd03986513f4a2ca8",
+      "qualified_sha256": "962bd467de84bb0f680e3f0701c8f30a742eca384015f34fd03986513f4a2ca8",
+      "bytes": 9136,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/projManagement/Worker.py",
+      "base_git_oid": "2b6260d67d194224ad02391d23fdca17fc17c71b",
+      "base_git_mode": "100644",
+      "base_sha256": "7a58dd736515af83b75196dbb645d287f6327605d9b75fe48393dfac45161a58",
+      "qualified_sha256": "7a58dd736515af83b75196dbb645d287f6327605d9b75fe48393dfac45161a58",
+      "bytes": 10860,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/projManagement/__init__.py",
+      "base_git_oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "base_git_mode": "100644",
+      "base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "qualified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/projManagement/modelCache.py",
+      "base_git_oid": "a0f43bfcd1e59fd0fcc474b05f15dcd72aabcd96",
+      "base_git_mode": "100644",
+      "base_sha256": "5b955430d0716ef8dc66307d5e0eb943ac9f8c94260554eceaf7a347331cfd84",
+      "qualified_sha256": "5b955430d0716ef8dc66307d5e0eb943ac9f8c94260554eceaf7a347331cfd84",
+      "bytes": 3362,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/projManagement/newProject.py",
+      "base_git_oid": "3c49335c320bb04ae15514281b64c096e609b502",
+      "base_git_mode": "100644",
+      "base_sha256": "b18e293055ae5304d33c59cdea7d34d772a7a5f74ca46d5ec9889488689af3e4",
+      "qualified_sha256": "b18e293055ae5304d33c59cdea7d34d772a7a5f74ca46d5ec9889488689af3e4",
+      "bytes": 5927,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/projManagement/openProject.py",
+      "base_git_oid": "5e2b3175e4583ff52cc291a3c827a68350025aa7",
+      "base_git_mode": "100644",
+      "base_sha256": "b2980ab6ebab6ebc8cf7c05de47095dcceb744c6eaedffe6369c1e5558eb169a",
+      "qualified_sha256": "b2980ab6ebab6ebc8cf7c05de47095dcceb744c6eaedffe6369c1e5558eb169a",
+      "bytes": 8100,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "src/projManagement/projectPaths.py",
+      "base_git_oid": "fe29597ba8b7b6f7349838971917c73c7e2f329d",
+      "base_git_mode": "100644",
+      "base_sha256": "50b75bfefd3578ce16c5c12d9060ab8655eee35af275ea53cf83a9665e083358",
+      "qualified_sha256": "50b75bfefd3578ce16c5c12d9060ab8655eee35af275ea53cf83a9665e083358",
+      "bytes": 11811,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    }
+  ],
+  "resource_references": [
+    {
+      "path": "LICENSE",
+      "base_git_oid": "6b156fe1db9c5cd21ca1c68b7025bae40d0c5764",
+      "base_git_mode": "100644",
+      "base_sha256": "12ac5047f2af0522f06798b1589ffc4599bc29c91f954d7874e0320634e777c0",
+      "qualified_sha256": "12ac5047f2af0522f06798b1589ffc4599bc29c91f954d7874e0320634e777c0",
+      "bytes": 35122,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "VERSION",
+      "base_git_oid": "5154b3f68e9afc8b2e239deba25eed650425e3ce",
+      "base_git_mode": "100644",
+      "base_sha256": "8b6f2a818985188f55a3e4e26e239c69a21b70e1306b5231e65694ea4a547128",
+      "qualified_sha256": "8b6f2a818985188f55a3e4e26e239c69a21b70e1306b5231e65694ea4a547128",
+      "bytes": 4,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/Ps2Ki.png",
+      "base_git_oid": "f58756b7e5181b10ac896f646fa4841a0fddef99",
+      "base_git_mode": "100755",
+      "base_sha256": "6a88abcd494319c85c511259df981f45a34403ba758b5d0a9d1bfdf1ac9364ed",
+      "qualified_sha256": "6a88abcd494319c85c511259df981f45a34403ba758b5d0a9d1bfdf1ac9364ed",
+      "bytes": 1415,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/branch-closed.png",
+      "base_git_oid": "213ffdd88fc52bcb674966e4c0c197d0dadffc8f",
+      "base_git_mode": "100644",
+      "base_sha256": "f9bc9374ccf11d83142dce72d6ccbe6e2895fc9188a3a68544e22954c21685db",
+      "qualified_sha256": "f9bc9374ccf11d83142dce72d6ccbe6e2895fc9188a3a68544e22954c21685db",
+      "bytes": 334,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/branch-end.png",
+      "base_git_oid": "54915b3b01438f0221eb5c6b9bef022c63e751d8",
+      "base_git_mode": "100644",
+      "base_sha256": "d8455c088e0bba6af67391031b16781bddf9ea0f74fe67be8a401db06cdce227",
+      "qualified_sha256": "d8455c088e0bba6af67391031b16781bddf9ea0f74fe67be8a401db06cdce227",
+      "bytes": 182,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/branch-more.png",
+      "base_git_oid": "664ad44740ef5729cfa2ca5ca8395ebdf8cb2277",
+      "base_git_mode": "100644",
+      "base_sha256": "e38e072eeaead347627bfe3e37d6bdbeb338752fc86fdabc34e4b5edffcc7615",
+      "qualified_sha256": "e38e072eeaead347627bfe3e37d6bdbeb338752fc86fdabc34e4b5edffcc7615",
+      "bytes": 136,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/branch-open.png",
+      "base_git_oid": "e8cad95ccf686d088e8856578271c36be41d4b92",
+      "base_git_mode": "100644",
+      "base_sha256": "625518bdc27c2e92d13d40e388ed1f2609d075a7b62c5a1af4193ebd8e2266e2",
+      "qualified_sha256": "625518bdc27c2e92d13d40e388ed1f2609d075a7b62c5a1af4193ebd8e2266e2",
+      "bytes": 346,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/closeProject.png",
+      "base_git_oid": "2aa0dbb4b31569fb2882dd2b48c5ced4a7298772",
+      "base_git_mode": "100644",
+      "base_sha256": "4fa600de16c0833b87feb3ab2f5614dfda9e973b1b01d3585949c57e388a9b1a",
+      "qualified_sha256": "4fa600de16c0833b87feb3ab2f5614dfda9e973b1b01d3585949c57e388a9b1a",
+      "bytes": 43683,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/dark_mode.png",
+      "base_git_oid": "a29b53f66a3da7a45dd10abd59743b78a03ae9d3",
+      "base_git_mode": "100644",
+      "base_sha256": "264769e6c5ef913cdb1521299ac45a733f1c581eaa04530f622ae8806f486911",
+      "qualified_sha256": "264769e6c5ef913cdb1521299ac45a733f1c581eaa04530f622ae8806f486911",
+      "bytes": 951,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/default.png",
+      "base_git_oid": "cf00aafe1f82e79a8364907cefa0ad395c9e969b",
+      "base_git_mode": "100644",
+      "base_sha256": "837ad7077c3dc05e8019be8127a8bfdc46ef149e02b070f489e608805d636bda",
+      "qualified_sha256": "837ad7077c3dc05e8019be8127a8bfdc46ef149e02b070f489e608805d636bda",
+      "bytes": 14844,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/dev_docs.png",
+      "base_git_oid": "25459717b43fbb7801d6f43a88baaee85450f4db",
+      "base_git_mode": "100644",
+      "base_sha256": "891984f5d7daaf4f4dbaed54db5f15aa349a4742c855aca5012566ab90d28469",
+      "qualified_sha256": "891984f5d7daaf4f4dbaed54db5f15aa349a4742c855aca5012566ab90d28469",
+      "bytes": 152831,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/disable.png",
+      "base_git_oid": "2fea329f5cbab3f9dfa392536817e0b2a9deef81",
+      "base_git_mode": "100644",
+      "base_sha256": "ffed8a191861c59c07bbf792906b126481bab3e8024566983378c3d6ac128ca6",
+      "qualified_sha256": "ffed8a191861c59c07bbf792906b126481bab3e8024566983378c3d6ac128ca6",
+      "bytes": 42019,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/esim.ico",
+      "base_git_oid": "f9cd5a52061d9ce40db9fa739f6457fb299be562",
+      "base_git_mode": "100644",
+      "base_sha256": "0f35ab9a1babd18429d79aa721ea418ac1e6098c057261ee0547c44177ced166",
+      "qualified_sha256": "0f35ab9a1babd18429d79aa721ea418ac1e6098c057261ee0547c44177ced166",
+      "bytes": 138298,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/esim_text.png",
+      "base_git_oid": "fe8fc6e38de04d1835dd5253a9f0f7a26cd548bb",
+      "base_git_mode": "100644",
+      "base_sha256": "325eebcad29837c0fc95250716660adbf3c9dd3f720a5be72314515283937bd1",
+      "qualified_sha256": "325eebcad29837c0fc95250716660adbf3c9dd3f720a5be72314515283937bd1",
+      "bytes": 185837,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/fonts/UFL.txt",
+      "base_git_oid": "ae78a8f94eae372cb1ca4e14b67244342fce604e",
+      "base_git_mode": "100644",
+      "base_sha256": "2f0015108d68627bd788d313f529c21ff4da2c2c42a5e1f3883acc83480f9002",
+      "qualified_sha256": "2f0015108d68627bd788d313f529c21ff4da2c2c42a5e1f3883acc83480f9002",
+      "bytes": 4673,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/fonts/Ubuntu-Bold.ttf",
+      "base_git_oid": "7b855154e9fad7f3d115d2d491598e242ad117cf",
+      "base_git_mode": "100644",
+      "base_sha256": "679b5c1e09cab3156bb8ef529735f9382bf31ca7ac737382ab959297f8d82ad4",
+      "qualified_sha256": "679b5c1e09cab3156bb8ef529735f9382bf31ca7ac737382ab959297f8d82ad4",
+      "bytes": 331612,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/fonts/Ubuntu-Medium.ttf",
+      "base_git_oid": "c6f048e44c6c16431cd6d95193186df6562929a8",
+      "base_git_mode": "100644",
+      "base_sha256": "3cd952b8b52581e48a8fa95b31c8829c2baa41b635042a69587d57f98092961e",
+      "qualified_sha256": "3cd952b8b52581e48a8fa95b31c8829c2baa41b635042a69587d57f98092961e",
+      "bytes": 339360,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/fonts/Ubuntu-Regular.ttf",
+      "base_git_oid": "2001d6ec68f3022580a87e7ca69b092ff1c520de",
+      "base_git_mode": "100644",
+      "base_sha256": "3128df86a31805618436d0ae5651ba4285d0c9de0a39057d025f64ee33bceb64",
+      "qualified_sha256": "3128df86a31805618436d0ae5651ba4285d0c9de0a39057d025f64ee33bceb64",
+      "bytes": 351884,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/footprint.png",
+      "base_git_oid": "30dcb61931de4fa30e2e165201dc25bdeb16c88e",
+      "base_git_mode": "100644",
+      "base_sha256": "e685608ed61e296b5e46e46c5aac296f9631ab4d06769f3fcc493d60dcc2182c",
+      "qualified_sha256": "e685608ed61e296b5e46e46c5aac296f9631ab4d06769f3fcc493d60dcc2182c",
+      "bytes": 46330,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/fosseeLogo.png",
+      "base_git_oid": "3a64d09a6522a4671c8ccdf9b215b174a8141ae2",
+      "base_git_mode": "100644",
+      "base_sha256": "cc3ed4a0fb9845ac1257edefcb2ec76330ee374b861b01fe6a9d383cd2100243",
+      "qualified_sha256": "cc3ed4a0fb9845ac1257edefcb2ec76330ee374b861b01fe6a9d383cd2100243",
+      "bytes": 21645,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/helpProject.png",
+      "base_git_oid": "1be6a7bc078eb2efef06c813928ca326a0bd6d1c",
+      "base_git_mode": "100644",
+      "base_sha256": "8a2da35229dd662d6b07a174a40d14ddf3d50f6df1be06d7e58acdfa3b31c7fe",
+      "qualified_sha256": "8a2da35229dd662d6b07a174a40d14ddf3d50f6df1be06d7e58acdfa3b31c7fe",
+      "bytes": 44903,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/history.png",
+      "base_git_oid": "82fc156f4e372946abbc6a0bfe7ce836ecac91dc",
+      "base_git_mode": "100644",
+      "base_sha256": "acee424af35c69d80f7bf68c9eaeb3af4e5de5031aac9bcadf46054214c6eff6",
+      "qualified_sha256": "acee424af35c69d80f7bf68c9eaeb3af4e5de5031aac9bcadf46054214c6eff6",
+      "bytes": 8417,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/icon.png",
+      "base_git_oid": "e3677d55c9e57d0431267e70666d4cbebe6c588d",
+      "base_git_mode": "100644",
+      "base_sha256": "b47dda8e86ec9fb34939445b3ea8a641023101ffb20d4bde2ebbbfea50659a77",
+      "qualified_sha256": "b47dda8e86ec9fb34939445b3ea8a641023101ffb20d4bde2ebbbfea50659a77",
+      "bytes": 59950,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/icons/history.svg",
+      "base_git_oid": "ccf74303fbae11b0a3fbf2c3012341fc3c437bbc",
+      "base_git_mode": "100644",
+      "base_sha256": "f290fcc77569deeb2d3f20cf255378a90ac89c93bcbc466aff67da11e821b86b",
+      "qualified_sha256": "f290fcc77569deeb2d3f20cf255378a90ac89c93bcbc466aff67da11e821b86b",
+      "bytes": 411,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/iitblogo.png",
+      "base_git_oid": "03159d33b14b7d381b411ba86c5ee95ead55d1ef",
+      "base_git_mode": "100644",
+      "base_sha256": "446d510928ef5c220e32e11c5306947c97c7b223a793ba99874b9afb7b526c92",
+      "qualified_sha256": "446d510928ef5c220e32e11c5306947c97c7b223a793ba99874b9afb7b526c92",
+      "bytes": 14821,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/import_icon.png",
+      "base_git_oid": "6415e11f55df7ae87a3e20e4c1e0978b5c8896e0",
+      "base_git_mode": "100644",
+      "base_sha256": "54235749cf19a9e0719c9d023c3d166b76e55fd3a3a582b5481fcccf149fe573",
+      "qualified_sha256": "54235749cf19a9e0719c9d023c3d166b76e55fd3a3a582b5481fcccf149fe573",
+      "bytes": 1261,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/ki-ng.png",
+      "base_git_oid": "fc4a5c335db5c88ce7bf48cb819c79c4792288cc",
+      "base_git_mode": "100644",
+      "base_sha256": "88671425bae0376bfb0a447782f07bb93cc27ae3007c37913c670593a16627c5",
+      "qualified_sha256": "88671425bae0376bfb0a447782f07bb93cc27ae3007c37913c670593a16627c5",
+      "bytes": 27902,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/kicad.png",
+      "base_git_oid": "353f6205391b1cd04990c2fcc1e7c0c540e91a1b",
+      "base_git_mode": "100644",
+      "base_sha256": "c2149a7b743f638b7a991f13a22476838c76ef20ad249a741247c77ddd59c1b4",
+      "qualified_sha256": "c2149a7b743f638b7a991f13a22476838c76ef20ad249a741247c77ddd59c1b4",
+      "bytes": 46390,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/light_mode.png",
+      "base_git_oid": "b40872c43294a5535e1544bbf5dc70f206b3f2eb",
+      "base_git_mode": "100644",
+      "base_sha256": "d25d8d223a46adc30a9449f5ae46cce84d307df3b07abab7f7c5e218183b06f4",
+      "qualified_sha256": "d25d8d223a46adc30a9449f5ae46cce84d307df3b07abab7f7c5e218183b06f4",
+      "bytes": 989,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/logo.png",
+      "base_git_oid": "48d4c6561d918adfe7ac408718807bec58b6d7f2",
+      "base_git_mode": "100644",
+      "base_sha256": "6a498aa6fb396ed8024f4b718529a986f81b79db714f5cde7900fb6fbbc4628d",
+      "qualified_sha256": "6a498aa6fb396ed8024f4b718529a986f81b79db714f5cde7900fb6fbbc4628d",
+      "bytes": 39873,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/makerchip.png",
+      "base_git_oid": "848b24a53c09bbcb830964906e24dd86c75c66c2",
+      "base_git_mode": "100755",
+      "base_sha256": "602f77d95db62cdeb92302405edc0b40f7f6f92d33019a7407d114c903b8b77d",
+      "qualified_sha256": "602f77d95db62cdeb92302405edc0b40f7f6f92d33019a7407d114c903b8b77d",
+      "bytes": 24537,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/model.png",
+      "base_git_oid": "e411b6269604fcfb1fc47425750ca7cf9d31c0d2",
+      "base_git_mode": "100644",
+      "base_sha256": "be0dfcf6749d3acdbe12a557dbd70a96527c3732190d53853c42c2492e3e29eb",
+      "qualified_sha256": "be0dfcf6749d3acdbe12a557dbd70a96527c3732190d53853c42c2492e3e29eb",
+      "bytes": 52596,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/newProject.png",
+      "base_git_oid": "edc9b9bbca0b504d7875a6ae1b9144d9c55cd75e",
+      "base_git_mode": "100644",
+      "base_sha256": "2210b74d055b122120d45ce310603ad9b131d422ae3fa51a7f376ed75a9d205d",
+      "qualified_sha256": "2210b74d055b122120d45ce310603ad9b131d422ae3fa51a7f376ed75a9d205d",
+      "bytes": 53055,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/nghdl.png",
+      "base_git_oid": "a373e4c26ba90128899bc475efaa889225af8f64",
+      "base_git_mode": "100644",
+      "base_sha256": "9910b74881f247bc308251666b2f6bd668e25f4b7602097157cc3a8a389cae06",
+      "qualified_sha256": "9910b74881f247bc308251666b2f6bd668e25f4b7602097157cc3a8a389cae06",
+      "bytes": 34285,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/ngspice.png",
+      "base_git_oid": "565df98dc8d4704dff6a8c3fc37e1a6974df8e92",
+      "base_git_mode": "100644",
+      "base_sha256": "a9b03c6edf88ce5ae870c85a24f04c1e3e4a5780b97c40a2a846f1a62c92423f",
+      "qualified_sha256": "a9b03c6edf88ce5ae870c85a24f04c1e3e4a5780b97c40a2a846f1a62c92423f",
+      "bytes": 50330,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/offline.png",
+      "base_git_oid": "85d07b20aa70ebe0149663e45a05beef978f38a0",
+      "base_git_mode": "100644",
+      "base_sha256": "1efc8dc7b14083ec9ef79e4160aed85953a43b0ab47cd1284bb48e5d1ecce69a",
+      "qualified_sha256": "1efc8dc7b14083ec9ef79e4160aed85953a43b0ab47cd1284bb48e5d1ecce69a",
+      "bytes": 37454,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/omedit.png",
+      "base_git_oid": "67c36cd304d48f2132bbe04ccc30af58fd573c06",
+      "base_git_mode": "100644",
+      "base_sha256": "2d53ec890d564e3bb53bdd88a64c712173143ef8b492a809bce7f5f72ac5108b",
+      "qualified_sha256": "2d53ec890d564e3bb53bdd88a64c712173143ef8b492a809bce7f5f72ac5108b",
+      "bytes": 6317,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/omoptim.png",
+      "base_git_oid": "66b5d72ef0a8131c960408e471df161b4fb69f69",
+      "base_git_mode": "100644",
+      "base_sha256": "74f0f8ff7f96376db98b18f1435a1dae6584ed8436221259f5c02f81687ef69e",
+      "qualified_sha256": "74f0f8ff7f96376db98b18f1435a1dae6584ed8436221259f5c02f81687ef69e",
+      "bytes": 3757,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/online.png",
+      "base_git_oid": "957679fdcc62774169f54119280a92ccf4d1370e",
+      "base_git_mode": "100644",
+      "base_sha256": "5d9b23e4e0fb655089faf03a3a75245124b6026db06be1df5809eac6f808ccc2",
+      "qualified_sha256": "5d9b23e4e0fb655089faf03a3a75245124b6026db06be1df5809eac6f808ccc2",
+      "bytes": 35561,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/openProject.png",
+      "base_git_oid": "c755399ad9230a5f17c2df2145ca6b4295eb3f42",
+      "base_git_mode": "100644",
+      "base_sha256": "3fec05ffe341cd2c4b6b519b36a2b1a68c7a4d4da34550dd0c13b99963de25ee",
+      "qualified_sha256": "3fec05ffe341cd2c4b6b519b36a2b1a68c7a4d4da34550dd0c13b99963de25ee",
+      "bytes": 49794,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/pcb.png",
+      "base_git_oid": "0dc59572c297af19e2599829568d8595b9ce97ed",
+      "base_git_mode": "100644",
+      "base_sha256": "2420c9ad2178add90f39cd09bbe4a9b159604146cc5f6c261eff81c1c86e398e",
+      "qualified_sha256": "2420c9ad2178add90f39cd09bbe4a9b159604146cc5f6c261eff81c1c86e398e",
+      "bytes": 32011,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/splash_screen_esim.png",
+      "base_git_oid": "5e0f022378a3abe71aa5c7b043cb62ef406bb095",
+      "base_git_mode": "100644",
+      "base_sha256": "5eab5c8c7d4aef87fb8a426b8ff4546492b61d333d4d5965d59a236d6ea06fe6",
+      "qualified_sha256": "5eab5c8c7d4aef87fb8a426b8ff4546492b61d333d4d5965d59a236d6ea06fe6",
+      "bytes": 275754,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/subckt.png",
+      "base_git_oid": "7775f178f2d3c1040cc3c4aa10c0abf650343d0a",
+      "base_git_mode": "100644",
+      "base_sha256": "000e453f1c71140067d65c6272b1a1ce31887babce6dff64ea90a3b82fa1da2f",
+      "qualified_sha256": "000e453f1c71140067d65c6272b1a1ce31887babce6dff64ea90a3b82fa1da2f",
+      "bytes": 22996,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/vline.png",
+      "base_git_oid": "8f0c336fd8c07b851766be334a0b3ab2744afaff",
+      "base_git_mode": "100644",
+      "base_sha256": "e14d52a7738cfa970e559e7618b78942c1a9d2eb8d5107a2cee2a752d9041c49",
+      "qualified_sha256": "e14d52a7738cfa970e559e7618b78942c1a9d2eb8d5107a2cee2a752d9041c49",
+      "bytes": 124,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/warning.png",
+      "base_git_oid": "e3dee87a6e48c833b33a2ac99d96f0bea383f19b",
+      "base_git_mode": "100644",
+      "base_sha256": "f175c4a21bbe2aa0244e1de7f498cd0234d1256ba5e019701f3b5d134be09646",
+      "qualified_sha256": "f175c4a21bbe2aa0244e1de7f498cd0234d1256ba5e019701f3b5d134be09646",
+      "bytes": 64071,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    },
+    {
+      "path": "images/workspace.ico",
+      "base_git_oid": "b669ccf82f08527263eafba22099ffe741ae86f4",
+      "base_git_mode": "100644",
+      "base_sha256": "ff283387333e140281bc3d53418cfc3055d37c45cf3cfd8afe11ab50043571e4",
+      "qualified_sha256": "ff283387333e140281bc3d53418cfc3055d37c45cf3cfd8afe11ab50043571e4",
+      "bytes": 173026,
+      "purpose": "Exact qualified Build8 limited resource; no full-source selection",
+      "requires_patch": false
+    }
+  ],
+  "source_counts": {
+    "modified": 3,
+    "new": 14,
+    "unchanged": 72
+  },
+  "full_source_collision_groups": 97,
+  "gitlinks": [
+    {
+      "git_oid": "de13d725c1ffd3e0754b22c0070c0a8be8b829e3",
+      "mode": "160000",
+      "path": "library/SubcircuitLibrary/esim_ic_files/sn54ls48/eSim"
+    },
+    {
+      "git_oid": "de13d725c1ffd3e0754b22c0070c0a8be8b829e3",
+      "mode": "160000",
+      "path": "library/SubcircuitLibrary/sn54ls48/eSim"
+    }
+  ],
+  "resource_note": "Only source-identities and qualified hashes proposed; binary assets not copied into contribution. Unchanged resources retain pinned identity, modified/new resource requires explicit patch/asset provenance review before rebuilding from PR.",
+  "unrelated_inclusion_exclusion_decisions": "Deferred"
+}
