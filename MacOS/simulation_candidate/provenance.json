@@ -1,0 +1,23 @@
+{
+  "revision": "d86c1891b4e1aced7ce84b910d6fba17025bd87c",
+  "resources": [
+    {
+      "source_path": "src/kicadtoNgspice/KicadNetlister.py",
+      "destination": "upstream/KicadNetlister.py",
+      "git_blob": "33f9ef3ce821f5cd107b2e8b01dc9949a2aa649f",
+      "sha256": "f5df3dc6ddc6cacb78be1ebb6d7dc6801d282b0f2a3239395817b5a16689c6e9",
+      "bytes": 14662,
+      "purpose": "Exact upstream XML connectivity converter, or its required license. Native entry points are not called."
+    },
+    {
+      "source_path": "LICENSE",
+      "destination": "upstream/LICENSE",
+      "git_blob": "6b156fe1db9c5cd21ca1c68b7025bae40d0c5764",
+      "sha256": "12ac5047f2af0522f06798b1589ffc4599bc29c91f954d7874e0320634e777c0",
+      "bytes": 35122,
+      "purpose": "Exact upstream XML connectivity converter, or its required license. Native entry points are not called."
+    }
+  ],
+  "collision_resources_selected": false,
+  "gitlinks_selected": false
+}
