@@ -1,0 +1,134 @@
+* Subcircuit 74HC4094
+.subckt 74HC4094 str d cp qp0 qp1 qp2 qp3 gnd qs1 qs2 qp7 qp6 qp5 qp4 oe vcc 
+* 74hc4094 (esim netlist via kicad-cli kicadxml)
+* u1 net__u1_in net__u1_en qp0 d_tristate
+* u2 net__u2_din net__u10_clk gnd_d gnd_d net__u2_dout unconnected__u2_ndout_pad6 d_dff
+* u3 net__u2_dout net__u11_en gnd_d gnd_d net__u1_in unconnected__u3_ndout_pad6 d_dlatch
+* u4 net__u2_dout net__u10_clk gnd_d gnd_d net__u4_dout unconnected__u4_ndout_pad6 d_dff
+* u5 net__u4_dout net__u11_en gnd_d gnd_d net__u5_dout unconnected__u5_ndout_pad6 d_dlatch
+* u6 net__u5_dout net__u1_en qp1 d_tristate
+* u7 net__u4_dout net__u10_clk gnd_d gnd_d net__u10_din unconnected__u7_ndout_pad6 d_dff
+* u8 net__u10_din net__u11_en gnd_d gnd_d net__u8_dout unconnected__u8_ndout_pad6 d_dlatch
+* u9 net__u8_dout net__u1_en qp2 d_tristate
+* u10 net__u10_din net__u10_clk gnd_d gnd_d net__u10_dout unconnected__u10_ndout_pad6 d_dff
+* u11 net__u10_dout net__u11_en gnd_d gnd_d net__u11_dout unconnected__u11_ndout_pad6 d_dlatch
+* u12 net__u11_dout net__u1_en qp3 d_tristate
+* u13 net__u10_dout net__u10_clk gnd_d gnd_d net__u13_dout unconnected__u13_ndout_pad6 d_dff
+* u14 net__u13_dout net__u11_en gnd_d gnd_d net__u14_dout unconnected__u14_ndout_pad6 d_dlatch
+* u15 net__u14_dout net__u1_en qp4 d_tristate
+* u16 net__u13_dout net__u10_clk gnd_d gnd_d net__u16_dout unconnected__u16_ndout_pad6 d_dff
+* u17 net__u16_dout net__u11_en gnd_d gnd_d net__u17_dout unconnected__u17_ndout_pad6 d_dlatch
+* u18 net__u17_dout net__u1_en qp5 d_tristate
+* u19 net__u16_dout net__u10_clk gnd_d gnd_d net__u19_dout unconnected__u19_ndout_pad6 d_dff
+* u20 net__u19_dout net__u11_en gnd_d gnd_d net__u20_dout unconnected__u20_ndout_pad6 d_dlatch
+* u21 net__u20_dout net__u1_en qp6 d_tristate
+* u22 net__u19_dout net__u10_clk gnd_d gnd_d net__u22_dout unconnected__u22_ndout_pad6 d_dff
+* u23 net__u22_dout net__u11_en gnd_d gnd_d net__u23_dout unconnected__u23_ndout_pad6 d_dlatch
+* u24 net__u23_dout net__u1_en qp7 d_tristate
+* u25 d net__u2_din d_buffer
+* u26 cp net__u10_clk d_buffer
+* u27 str net__u11_en d_buffer
+* u28 oe net__u1_en d_buffer
+* u29 net__u22_dout net__u29_en gnd_d gnd_d qs2 unconnected__u29_ndout_pad6 d_dlatch
+* u30 net__u22_dout qs1 d_buffer
+* u31 gnd_d d_pulldown
+* u56 net__u10_clk net__u29_en d_inverter
+a1 net__u1_in net__u1_en qp0 u1
+a2 net__u2_din net__u10_clk gnd_d gnd_d net__u2_dout unconnected__u2_ndout_pad6 u2
+a3 net__u2_dout net__u11_en gnd_d gnd_d net__u1_in unconnected__u3_ndout_pad6 u3
+a4 net__u2_dout net__u10_clk gnd_d gnd_d net__u4_dout unconnected__u4_ndout_pad6 u4
+a5 net__u4_dout net__u11_en gnd_d gnd_d net__u5_dout unconnected__u5_ndout_pad6 u5
+a6 net__u5_dout net__u1_en qp1 u6
+a7 net__u4_dout net__u10_clk gnd_d gnd_d net__u10_din unconnected__u7_ndout_pad6 u7
+a8 net__u10_din net__u11_en gnd_d gnd_d net__u8_dout unconnected__u8_ndout_pad6 u8
+a9 net__u8_dout net__u1_en qp2 u9
+a10 net__u10_din net__u10_clk gnd_d gnd_d net__u10_dout unconnected__u10_ndout_pad6 u10
+a11 net__u10_dout net__u11_en gnd_d gnd_d net__u11_dout unconnected__u11_ndout_pad6 u11
+a12 net__u11_dout net__u1_en qp3 u12
+a13 net__u10_dout net__u10_clk gnd_d gnd_d net__u13_dout unconnected__u13_ndout_pad6 u13
+a14 net__u13_dout net__u11_en gnd_d gnd_d net__u14_dout unconnected__u14_ndout_pad6 u14
+a15 net__u14_dout net__u1_en qp4 u15
+a16 net__u13_dout net__u10_clk gnd_d gnd_d net__u16_dout unconnected__u16_ndout_pad6 u16
+a17 net__u16_dout net__u11_en gnd_d gnd_d net__u17_dout unconnected__u17_ndout_pad6 u17
+a18 net__u17_dout net__u1_en qp5 u18
+a19 net__u16_dout net__u10_clk gnd_d gnd_d net__u19_dout unconnected__u19_ndout_pad6 u19
+a20 net__u19_dout net__u11_en gnd_d gnd_d net__u20_dout unconnected__u20_ndout_pad6 u20
+a21 net__u20_dout net__u1_en qp6 u21
+a22 net__u19_dout net__u10_clk gnd_d gnd_d net__u22_dout unconnected__u22_ndout_pad6 u22
+a23 net__u22_dout net__u11_en gnd_d gnd_d net__u23_dout unconnected__u23_ndout_pad6 u23
+a24 net__u23_dout net__u1_en qp7 u24
+a25 d net__u2_din u25
+a26 cp net__u10_clk u26
+a27 str net__u11_en u27
+a28 oe net__u1_en u28
+a29 net__u22_dout net__u29_en gnd_d gnd_d qs2 unconnected__u29_ndout_pad6 u29
+a30 net__u22_dout qs1 u30
+a31 gnd_d u31
+a32 net__u10_clk net__u29_en u56
+* Schematic Name:                             d_tristate, Ngspice Name: d_tristate
+.model u1 d_tristate(delay=1.0e-9 input_load=1.0e-12 enable_load=1.0e-12 )
+* Schematic Name:                             d_dff, Ngspice Name: d_dff
+.model u2 d_dff(clk_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0 ic=0 data_load=1.0e-12 clk_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_dlatch, Ngspice Name: d_dlatch
+.model u3 d_dlatch(data_delay=1.0e-9 enable_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0e-9 ic=0 data_load=1.0e-12 enable_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_dff, Ngspice Name: d_dff
+.model u4 d_dff(clk_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0 ic=0 data_load=1.0e-12 clk_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_dlatch, Ngspice Name: d_dlatch
+.model u5 d_dlatch(data_delay=1.0e-9 enable_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0e-9 ic=0 data_load=1.0e-12 enable_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_tristate, Ngspice Name: d_tristate
+.model u6 d_tristate(delay=1.0e-9 input_load=1.0e-12 enable_load=1.0e-12 )
+* Schematic Name:                             d_dff, Ngspice Name: d_dff
+.model u7 d_dff(clk_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0 ic=0 data_load=1.0e-12 clk_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_dlatch, Ngspice Name: d_dlatch
+.model u8 d_dlatch(data_delay=1.0e-9 enable_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0e-9 ic=0 data_load=1.0e-12 enable_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_tristate, Ngspice Name: d_tristate
+.model u9 d_tristate(delay=1.0e-9 input_load=1.0e-12 enable_load=1.0e-12 )
+* Schematic Name:                             d_dff, Ngspice Name: d_dff
+.model u10 d_dff(clk_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0 ic=0 data_load=1.0e-12 clk_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_dlatch, Ngspice Name: d_dlatch
+.model u11 d_dlatch(data_delay=1.0e-9 enable_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0e-9 ic=0 data_load=1.0e-12 enable_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_tristate, Ngspice Name: d_tristate
+.model u12 d_tristate(delay=1.0e-9 input_load=1.0e-12 enable_load=1.0e-12 )
+* Schematic Name:                             d_dff, Ngspice Name: d_dff
+.model u13 d_dff(clk_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0 ic=0 data_load=1.0e-12 clk_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_dlatch, Ngspice Name: d_dlatch
+.model u14 d_dlatch(data_delay=1.0e-9 enable_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0e-9 ic=0 data_load=1.0e-12 enable_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_tristate, Ngspice Name: d_tristate
+.model u15 d_tristate(delay=1.0e-9 input_load=1.0e-12 enable_load=1.0e-12 )
+* Schematic Name:                             d_dff, Ngspice Name: d_dff
+.model u16 d_dff(clk_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0 ic=0 data_load=1.0e-12 clk_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_dlatch, Ngspice Name: d_dlatch
+.model u17 d_dlatch(data_delay=1.0e-9 enable_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0e-9 ic=0 data_load=1.0e-12 enable_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_tristate, Ngspice Name: d_tristate
+.model u18 d_tristate(delay=1.0e-9 input_load=1.0e-12 enable_load=1.0e-12 )
+* Schematic Name:                             d_dff, Ngspice Name: d_dff
+.model u19 d_dff(clk_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0 ic=0 data_load=1.0e-12 clk_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_dlatch, Ngspice Name: d_dlatch
+.model u20 d_dlatch(data_delay=1.0e-9 enable_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0e-9 ic=0 data_load=1.0e-12 enable_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_tristate, Ngspice Name: d_tristate
+.model u21 d_tristate(delay=1.0e-9 input_load=1.0e-12 enable_load=1.0e-12 )
+* Schematic Name:                             d_dff, Ngspice Name: d_dff
+.model u22 d_dff(clk_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0 ic=0 data_load=1.0e-12 clk_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_dlatch, Ngspice Name: d_dlatch
+.model u23 d_dlatch(data_delay=1.0e-9 enable_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0e-9 ic=0 data_load=1.0e-12 enable_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_tristate, Ngspice Name: d_tristate
+.model u24 d_tristate(delay=1.0e-9 input_load=1.0e-12 enable_load=1.0e-12 )
+* Schematic Name:                             d_buffer, Ngspice Name: d_buffer
+.model u25 d_buffer(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_buffer, Ngspice Name: d_buffer
+.model u26 d_buffer(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_buffer, Ngspice Name: d_buffer
+.model u27 d_buffer(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_buffer, Ngspice Name: d_buffer
+.model u28 d_buffer(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_dlatch, Ngspice Name: d_dlatch
+.model u29 d_dlatch(data_delay=1.0e-9 enable_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0e-9 ic=0 data_load=1.0e-12 enable_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_buffer, Ngspice Name: d_buffer
+.model u30 d_buffer(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_pulldown, Ngspice Name: d_pulldown
+.model u31 d_pulldown(load=1.0e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u56 d_inverter(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Control Statements
+
+.ends 74HC4094

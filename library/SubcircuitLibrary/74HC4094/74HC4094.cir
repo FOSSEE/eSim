@@ -1,0 +1,36 @@
+* 74HC4094 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+u1 net__u1_in net__u1_en qp0 d_tristate
+u2 net__u2_din net__u10_clk gnd_d gnd_d net__u2_dout unconnected__u2_ndout_pad6 d_dff
+u3 net__u2_dout net__u11_en gnd_d gnd_d net__u1_in unconnected__u3_ndout_pad6 d_dlatch
+u4 net__u2_dout net__u10_clk gnd_d gnd_d net__u4_dout unconnected__u4_ndout_pad6 d_dff
+u5 net__u4_dout net__u11_en gnd_d gnd_d net__u5_dout unconnected__u5_ndout_pad6 d_dlatch
+u6 net__u5_dout net__u1_en qp1 d_tristate
+u7 net__u4_dout net__u10_clk gnd_d gnd_d net__u10_din unconnected__u7_ndout_pad6 d_dff
+u8 net__u10_din net__u11_en gnd_d gnd_d net__u8_dout unconnected__u8_ndout_pad6 d_dlatch
+u9 net__u8_dout net__u1_en qp2 d_tristate
+u10 net__u10_din net__u10_clk gnd_d gnd_d net__u10_dout unconnected__u10_ndout_pad6 d_dff
+u11 net__u10_dout net__u11_en gnd_d gnd_d net__u11_dout unconnected__u11_ndout_pad6 d_dlatch
+u12 net__u11_dout net__u1_en qp3 d_tristate
+u13 net__u10_dout net__u10_clk gnd_d gnd_d net__u13_dout unconnected__u13_ndout_pad6 d_dff
+u14 net__u13_dout net__u11_en gnd_d gnd_d net__u14_dout unconnected__u14_ndout_pad6 d_dlatch
+u15 net__u14_dout net__u1_en qp4 d_tristate
+u16 net__u13_dout net__u10_clk gnd_d gnd_d net__u16_dout unconnected__u16_ndout_pad6 d_dff
+u17 net__u16_dout net__u11_en gnd_d gnd_d net__u17_dout unconnected__u17_ndout_pad6 d_dlatch
+u18 net__u17_dout net__u1_en qp5 d_tristate
+u19 net__u16_dout net__u10_clk gnd_d gnd_d net__u19_dout unconnected__u19_ndout_pad6 d_dff
+u20 net__u19_dout net__u11_en gnd_d gnd_d net__u20_dout unconnected__u20_ndout_pad6 d_dlatch
+u21 net__u20_dout net__u1_en qp6 d_tristate
+u22 net__u19_dout net__u10_clk gnd_d gnd_d net__u22_dout unconnected__u22_ndout_pad6 d_dff
+u23 net__u22_dout net__u11_en gnd_d gnd_d net__u23_dout unconnected__u23_ndout_pad6 d_dlatch
+u24 net__u23_dout net__u1_en qp7 d_tristate
+u25 d net__u2_din d_buffer
+u26 cp net__u10_clk d_buffer
+u27 str net__u11_en d_buffer
+u28 oe net__u1_en d_buffer
+u29 net__u22_dout net__u29_en gnd_d gnd_d qs2 unconnected__u29_ndout_pad6 d_dlatch
+u30 net__u22_dout qs1 d_buffer
+u31 gnd_d d_pulldown
+u32 str d cp qp0 qp1 qp2 qp3 gnd qs1 qs2 qp7 qp6 qp5 qp4 oe vcc PORT
+u56 net__u10_clk net__u29_en d_inverter
+.end
