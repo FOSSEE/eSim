@@ -1,0 +1,110 @@
+* 74HC112 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+c1 out gnd 50f
+c2 0 net__m3_d 20f
+c3 0 net__m10_s 20f
+c4 0 net__m5_d 20f
+c5 0 net__m7_s 20f
+c6 out2 gnd 50f
+c7 0 net__m15_d 20f
+c8 0 net__m23_d 20f
+c9 0 net__m25_s 20f
+c10 0 net__m25_d 20f
+m1 out2 cp2 n2 gnd eSim_MOS_N
+m2 n2 cp2 gnd gnd eSim_MOS_N
+m3 net__m3_d cbar d_sig gnd eSim_MOS_N
+m4 net__m3_d c d_sig vcc eSim_MOS_P
+m5 net__m5_d c net__m3_d gnd eSim_MOS_N
+m6 net__m5_d cbar net__m3_d vcc eSim_MOS_P
+m7 net__m10_s cbar net__m7_s vcc eSim_MOS_P
+m8 net__m10_s c net__m7_s gnd eSim_MOS_N
+m9 net__m10_d c net__m10_s vcc eSim_MOS_P
+m10 net__m10_d cbar net__m10_s gnd eSim_MOS_N
+m11 p2 cp2 vcc vcc eSim_MOS_P
+m12 out2 cp2 p2 vcc eSim_MOS_P
+m13 vcc out2 n2 gnd eSim_MOS_N
+m14 p2 out2 gnd vcc eSim_MOS_P
+m15 net__m15_d c2 d_sig2 vcc eSim_MOS_P
+m16 net__m15_d cbar2 d_sig2 gnd eSim_MOS_N
+m17 out cp1 n gnd eSim_MOS_N
+m18 n cp1 gnd gnd eSim_MOS_N
+m19 p cp1 vcc vcc eSim_MOS_P
+m20 out cp1 p vcc eSim_MOS_P
+m21 vcc out n gnd eSim_MOS_N
+m22 p out gnd vcc eSim_MOS_P
+m23 net__m23_d cbar2 net__m15_d vcc eSim_MOS_P
+m24 net__m23_d c2 net__m15_d gnd eSim_MOS_N
+m25 net__m25_d cbar2 net__m25_s vcc eSim_MOS_P
+m26 net__m25_d c2 net__m25_s gnd eSim_MOS_N
+m27 net__m27_d c2 net__m25_d vcc eSim_MOS_P
+m28 net__m27_d cbar2 net__m25_d gnd eSim_MOS_N
+u1 net__u23_out1 net__u3_in1 d_inverter
+u2 net__u24_out1 net__u4_in2 d_inverter
+u3 net__u3_in1 net__u3_in2 net__u3_out d_nor
+u4 net__u3_in2 net__u4_in2 net__u4_out d_and
+u5 net__u3_out net__u4_out net__u30_in1 d_nor
+u6 net__u11_in2 net__u16_out net__u31_in1 d_nand
+u7 net__u11_out net__u33_in1 d_inverter
+u8 net__u11_out net__u8_pad2 d_inverter
+u9 net__u8_pad2 net__u36_in1 d_inverter
+u10 net__u11_out net__u37_in1 d_inverter
+u11 net__u11_in1 net__u11_in2 net__u11_out d_nand
+u12 net__u25_out1 net__u12_pad2 d_inverter
+u13 net__u12_pad2 net__u11_in2 d_inverter
+u14 net__u26_out1 net__u19_in1 d_inverter
+u15 net__u19_in1 net__u16_in2 d_inverter
+u16 net__u16_in1 net__u16_in2 net__u16_out d_nand
+u17 cp1 k1 j1 sbar1 q1 qbar1 qbar2 gnd q2 sbar2 j2 k2 cp2 rbar2 rbar1 vcc PORT
+u19 net__u19_in1 net__u19_in2 net__u19_out d_or
+u20 net__u19_out net__u35_in1 d_inverter
+u23 k1 net__u23_out1 adc_bridge_1
+u24 j1 net__u24_out1 adc_bridge_1
+u25 sbar1 net__u25_out1 adc_bridge_1
+u26 rbar1 net__u26_out1 adc_bridge_1
+u27 out net__u19_in2 adc_bridge_1
+u28 net__m3_d net__u16_in1 adc_bridge_1
+u29 net__m10_s net__u11_in1 adc_bridge_1
+u30 net__u30_in1 d_sig dac_bridge_1
+u31 net__u31_in1 net__m5_d dac_bridge_1
+u32 net__u16_out net__m7_s dac_bridge_1
+u33 net__u33_in1 net__m10_d dac_bridge_1
+u34 net__u19_out c dac_bridge_1
+u35 net__u35_in1 cbar dac_bridge_1
+u36 net__u36_in1 q1 dac_bridge_1
+u37 net__u37_in1 qbar1 dac_bridge_1
+u38 net__m10_s net__u3_in2 adc_bridge_1
+u45 sbar2 net__u45_out1 adc_bridge_1
+u46 rbar2 net__u46_out1 adc_bridge_1
+u47 k2 net__u47_out1 adc_bridge_1
+u48 j2 net__u48_out1 adc_bridge_1
+u49 net__u48_out1 net__u57_in2 d_inverter
+u50 net__u47_out1 net__u56_in1 d_inverter
+u51 net__u45_out1 net__u51_pad2 d_inverter
+u52 net__u46_out1 net__u60_in1 d_inverter
+u54 net__u51_pad2 net__u72_in1 d_inverter
+u55 net__u60_in1 net__u69_in2 d_inverter
+u56 net__u56_in1 net__u56_in2 net__u56_out d_nor
+u57 net__u56_in2 net__u57_in2 net__u57_out d_and
+u58 out2 net__u58_out1 adc_bridge_1
+u59 net__u56_out net__u57_out net__u59_out d_nor
+u60 net__u60_in1 net__u58_out1 net__u60_out d_or
+u61 net__u59_out d_sig2 dac_bridge_1
+u63 net__u60_out net__u67_in1 d_inverter
+u64 net__u60_out c2 dac_bridge_1
+u66 net__m15_d net__u66_out1 adc_bridge_1
+u67 net__u67_in1 cbar2 dac_bridge_1
+u69 net__u66_out1 net__u69_in2 net__u69_out d_nand
+u71 net__u71_in1 net__m23_d dac_bridge_1
+u72 net__u72_in1 net__u69_out net__u71_in1 d_nand
+u73 net__u69_out net__m25_s dac_bridge_1
+u74 net__m25_d net__u56_in2 adc_bridge_1
+u76 net__m25_d net__u76_out1 adc_bridge_1
+u77 net__u76_out1 net__u72_in1 net__u77_out d_nand
+u78 net__u78_in1 net__m27_d dac_bridge_1
+u79 net__u77_out net__u78_in1 d_inverter
+u80 net__u77_out net__u80_pad2 d_inverter
+u81 net__u80_pad2 net__u84_in1 d_inverter
+u82 net__u77_out net__u83_in1 d_inverter
+u83 net__u83_in1 qbar2 dac_bridge_1
+u84 net__u84_in1 q2 dac_bridge_1
+.end
