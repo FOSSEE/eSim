@@ -1,0 +1,114 @@
+* 74HC4053 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+d1 vee 1y0 eSim_Diode
+d2 1y0 vcc eSim_Diode
+d3 1z vcc eSim_Diode
+d4 vee 1z eSim_Diode
+d5 1z vcc eSim_Diode
+d6 1y1 vcc eSim_Diode
+d7 vee 1z eSim_Diode
+d8 vee 1y1 eSim_Diode
+d9 2z vcc eSim_Diode
+d10 2y0 vcc eSim_Diode
+d11 vee 2z eSim_Diode
+d12 vee 2y0 eSim_Diode
+d13 2z vcc eSim_Diode
+d14 2y1 vcc eSim_Diode
+d15 vee 2z eSim_Diode
+d16 vee 2y1 eSim_Diode
+d17 3z vcc eSim_Diode
+d18 3y1 vcc eSim_Diode
+d19 vee 3z eSim_Diode
+d20 vee 3y1 eSim_Diode
+d21 3z vcc eSim_Diode
+d22 3y0 vcc eSim_Diode
+d23 vee 3z eSim_Diode
+d24 vee 3y0 eSim_Diode
+m1 1y0 net__m1_g net__m1_b net__m1_b mosfet_n
+m2 1y0 net__m2_g net__m1_b vcc mosfet_p
+m3 1y0 net__m1_g 1z net__m1_b mosfet_n
+m4 1y0 net__m2_g 1z vcc mosfet_p
+m5 net__m1_b net__m2_g vee vee mosfet_n
+m6 net__m6_d net__m10_g vee vee mosfet_n
+m7 1y1 net__m10_g net__m6_d vcc mosfet_p
+m8 1y1 net__m8_g net__m6_d net__m6_d mosfet_n
+m9 1y1 net__m8_g 1z net__m6_d mosfet_n
+m10 1y1 net__m10_g 1z vcc mosfet_p
+m11 net__m11_d net__m11_g vee vee mosfet_n
+m12 2y0 net__m11_g net__m11_d vcc mosfet_p
+m13 2y0 net__m13_g net__m11_d net__m11_d mosfet_n
+m14 2y0 net__m13_g 2z net__m11_d mosfet_n
+m15 2y0 net__m11_g 2z vcc mosfet_p
+m16 net__m16_d net__m16_g vee vee mosfet_n
+m17 2y1 net__m16_g net__m16_d vcc mosfet_p
+m18 2y1 net__m18_g net__m16_d net__m16_d mosfet_n
+m19 2y1 net__m18_g 2z net__m16_d mosfet_n
+m20 2y1 net__m16_g 2z vcc mosfet_p
+m21 net__m21_d net__m21_g vee vee mosfet_n
+m22 3y1 net__m21_g net__m21_d vcc mosfet_p
+m23 3y1 net__m23_g net__m21_d net__m21_d mosfet_n
+m24 3y1 net__m23_g 3z net__m21_d mosfet_n
+m25 3y1 net__m21_g 3z vcc mosfet_p
+m26 net__m26_d net__m26_g vee vee mosfet_n
+m27 3y0 net__m26_g net__m26_d vcc mosfet_p
+m28 3y0 net__m28_g net__m26_d net__m26_d mosfet_n
+m29 3y0 net__m28_g 3z net__m26_d mosfet_n
+m30 3y0 net__m26_g 3z vcc mosfet_p
+r1 vee gnd 1G
+u1 on0 net__u4_in2 d_inverter
+u2 net__u4_in2 net__u5_in2 d_inverter
+u3 net__u5_in2 net__u4_in1 d_inverter
+u4 net__u4_in1 net__u4_in2 net__u4_out d_nor
+u5 on0 net__u5_in2 net__u5_out d_nand
+u6 net__u5_out net__m2_g dac_bridge_1
+u7 net__u4_out net__m1_g dac_bridge_1
+u8 s1 s1_d adc_bridge_1
+u9 2y1 2y0 3y1 3z 3y0 e vee gnd s3 s2 s1 1y0 1y1 1z 2z vcc PORT
+u11 e e_d adc_bridge_1
+u12 s1_d s1_b d_inverter
+u13 s1_d e_d on0 d_nor
+u14 s1_b e_d on1 d_nor
+u15 on1 net__u19_in2 d_inverter
+u16 net__u19_in2 net__u18_in2 d_inverter
+u17 net__u18_in2 net__u19_in1 d_inverter
+u18 on1 net__u18_in2 net__u18_out d_nand
+u19 net__u19_in1 net__u19_in2 net__u19_out d_nor
+u20 net__u18_out net__m10_g dac_bridge_1
+u21 net__u19_out net__m8_g dac_bridge_1
+u24 on2 net__u28_in2 d_inverter
+u25 net__u28_in2 net__u27_in2 d_inverter
+u26 net__u27_in2 net__u28_in1 d_inverter
+u27 on2 net__u27_in2 net__u27_out d_nand
+u28 net__u28_in1 net__u28_in2 net__u28_out d_nor
+u29 net__u27_out net__m11_g dac_bridge_1
+u30 net__u28_out net__m13_g dac_bridge_1
+u33 on3 net__u37_in2 d_inverter
+u34 net__u37_in2 net__u36_in2 d_inverter
+u35 net__u36_in2 net__u37_in1 d_inverter
+u36 on3 net__u36_in2 net__u36_out d_nand
+u37 net__u37_in1 net__u37_in2 net__u37_out d_nor
+u38 net__u36_out net__m16_g dac_bridge_1
+u39 net__u37_out net__m18_g dac_bridge_1
+u42 on5 net__u46_in2 d_inverter
+u43 net__u46_in2 net__u45_in2 d_inverter
+u44 net__u45_in2 net__u46_in1 d_inverter
+u45 on5 net__u45_in2 net__u45_out d_nand
+u46 net__u46_in1 net__u46_in2 net__u46_out d_nor
+u47 net__u45_out net__m21_g dac_bridge_1
+u48 net__u46_out net__m23_g dac_bridge_1
+u51 on4 net__u55_in2 d_inverter
+u52 net__u55_in2 net__u54_in2 d_inverter
+u53 net__u54_in2 net__u55_in1 d_inverter
+u54 on4 net__u54_in2 net__u54_out d_nand
+u55 net__u55_in1 net__u55_in2 net__u55_out d_nor
+u56 net__u54_out net__m26_g dac_bridge_1
+u57 net__u55_out net__m28_g dac_bridge_1
+u60 s2_d s2_b d_inverter
+u61 s2_d e_d on2 d_nor
+u62 s2_b e_d on3 d_nor
+u63 s2 s2_d adc_bridge_1
+u64 s3_d s3_b d_inverter
+u65 s3_d e_d on4 d_nor
+u66 s3_b e_d on5 d_nor
+u67 s3 s3_d adc_bridge_1
+.end
