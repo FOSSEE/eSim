@@ -1,0 +1,129 @@
+* cmos4_bit_fa (esim netlist via kicad-cli kicadxml)
+
+.include PMOS-5um.lib
+.include NMOS-5um.lib
+m1 net__m1_d a1 vdd vdd mos_p W=20u L=5u M=1
+m2 net__m1_d b1 vdd vdd mos_p W=20u L=5u M=1
+m3 c1bar cin net__m1_d vdd mos_p W=20u L=5u M=1
+m4 net__m4_d a1 net__m1_d vdd mos_p W=20u L=5u M=1
+m5 c1bar b1 net__m4_d vdd mos_p W=20u L=5u M=1
+m6 c1bar a1 net__m6_s vss mos_n W=10u L=5u M=1
+m7 net__m6_s b1 vss vss mos_n W=10u L=5u M=1
+m8 c1bar a1 net__m10_d vss mos_n W=10u L=5u M=1
+m9 c1bar b1 net__m10_d vss mos_n W=10u L=5u M=1
+m10 net__m10_d cin vss vss mos_n W=10u L=5u M=1
+m11 c1 c1bar vdd vdd mos_p W=20u L=5u M=1
+m12 c1 c1bar vss vss mos_n W=10u L=5u M=1
+m13 net__m13_d cin vdd vdd mos_p W=20u L=5u M=1
+m14 net__m13_d b1 vdd vdd mos_p W=20u L=5u M=1
+m15 net__m13_d a1 vdd vdd mos_p W=20u L=5u M=1
+m16 net__m16_d a1 net__m13_d vdd mos_p W=20u L=5u M=1
+m17 net__m17_d b1 net__m16_d vdd mos_p W=20u L=5u M=1
+m18 s1bar cin net__m17_d vdd mos_p W=20u L=5u M=1
+m19 s1bar c1bar net__m13_d vdd mos_p W=20u L=5u M=1
+m20 s1bar cin net__m20_s vss mos_n W=10u L=5u M=1
+m21 net__m20_s b1 net__m21_s vss mos_n W=10u L=5u M=1
+m22 net__m21_s a1 vss vss mos_n W=10u L=5u M=1
+m23 s1bar a1 net__m23_s vss mos_n W=10u L=5u M=1
+m24 s1bar b1 net__m23_s vss mos_n W=10u L=5u M=1
+m25 s1bar cin net__m23_s vss mos_n W=10u L=5u M=1
+m26 net__m23_s c1bar vss vss mos_n W=10u L=5u M=1
+m27 s1 s1bar vss vss mos_n W=10u L=5u M=1
+m28 s1 s1bar vdd vdd mos_p W=20u L=5u M=1
+m29 c2bar c1 net__m29_s vdd mos_p W=20u L=5u M=1
+m30 c2bar a2 net__m30_s vss mos_n W=10u L=5u M=1
+m31 net__m30_s b2 vss vss mos_n W=10u L=5u M=1
+m32 net__m29_s a2 vdd vdd mos_p W=20u L=5u M=1
+m33 net__m29_s b2 vdd vdd mos_p W=20u L=5u M=1
+m34 net__m34_d a2 net__m29_s vdd mos_p W=20u L=5u M=1
+m35 c2bar b2 net__m34_d vdd mos_p W=20u L=5u M=1
+m36 c2bar a2 net__m36_s vss mos_n W=10u L=5u M=1
+m37 net__m36_s c1 vss vss mos_n W=10u L=5u M=1
+m38 c2bar b2 net__m36_s vss mos_n W=10u L=5u M=1
+m39 c2 c2bar vss vss mos_n W=10u L=5u M=1
+m40 c2 c2bar vdd vdd mos_p W=20u L=5u M=1
+m41 s2bar c1 net__m41_s vss mos_n W=10u L=5u M=1
+m42 net__m41_s b2 net__m42_s vss mos_n W=10u L=5u M=1
+m43 net__m42_s a2 vss vss mos_n W=10u L=5u M=1
+m44 net__m44_d c1 vdd vdd mos_p W=20u L=5u M=1
+m45 net__m45_d a2 net__m44_d vdd mos_p W=20u L=5u M=1
+m46 net__m46_d b2 net__m45_d vdd mos_p W=20u L=5u M=1
+m47 s2bar c1 net__m46_d vdd mos_p W=20u L=5u M=1
+m48 net__m44_d b2 vdd vdd mos_p W=20u L=5u M=1
+m49 s2bar a2 net__m49_s vss mos_n W=10u L=5u M=1
+m50 s2bar c2bar net__m44_d vdd mos_p W=20u L=5u M=1
+m51 net__m44_d a2 vdd vdd mos_p W=20u L=5u M=1
+m52 s2bar b2 net__m49_s vss mos_n W=10u L=5u M=1
+m53 net__m49_s c2bar vss vss mos_n W=10u L=5u M=1
+m54 s2bar c1 net__m49_s vss mos_n W=10u L=5u M=1
+m55 s2 s2bar vss vss mos_n W=10u L=5u M=1
+m56 s2 s2bar vdd vdd mos_p W=20u L=5u M=1
+m57 c3bar c2 net__m57_s vdd mos_p W=20u L=5u M=1
+m58 c3bar a3 net__m58_s vss mos_n W=10u L=5u M=1
+m59 net__m58_s b3 vss vss mos_n W=10u L=5u M=1
+m60 net__m57_s a3 vdd vdd mos_p W=20u L=5u M=1
+m61 net__m57_s b3 vdd vdd mos_p W=20u L=5u M=1
+m62 net__m62_d a3 net__m57_s vdd mos_p W=20u L=5u M=1
+m63 c3bar b3 net__m62_d vdd mos_p W=20u L=5u M=1
+m64 c3bar a3 net__m64_s vss mos_n W=10u L=5u M=1
+m65 net__m64_s c2 vss vss mos_n W=10u L=5u M=1
+m66 c3bar b3 net__m64_s vss mos_n W=10u L=5u M=1
+m67 c3 c3bar vss vss mos_n W=10u L=5u M=1
+m68 c3 c3bar vdd vdd mos_p W=20u L=5u M=1
+m69 s3bar c2 net__m69_s vss mos_n W=10u L=5u M=1
+m70 net__m69_s b3 net__m70_s vss mos_n W=10u L=5u M=1
+m71 net__m70_s a3 vss vss mos_n W=10u L=5u M=1
+m72 net__m72_d c2 vdd vdd mos_p W=20u L=5u M=1
+m73 net__m73_d a3 net__m72_d vdd mos_p W=20u L=5u M=1
+m74 net__m74_d b3 net__m73_d vdd mos_p W=20u L=5u M=1
+m75 s3bar c2 net__m74_d vdd mos_p W=20u L=5u M=1
+m76 net__m72_d b3 vdd vdd mos_p W=20u L=5u M=1
+m77 s3bar a3 net__m77_s vss mos_n W=10u L=5u M=1
+m78 s3bar c3bar net__m72_d vdd mos_p W=20u L=5u M=1
+m79 net__m72_d a3 vdd vdd mos_p W=20u L=5u M=1
+m80 s3bar b3 net__m77_s vss mos_n W=10u L=5u M=1
+m81 net__m77_s c3bar vss vss mos_n W=10u L=5u M=1
+m82 s3bar c2 net__m77_s vss mos_n W=10u L=5u M=1
+m83 s3 s3bar vss vss mos_n W=10u L=5u M=1
+m84 s3 s3bar vdd vdd mos_p W=20u L=5u M=1
+m85 c4bar c3 net__m85_s vdd mos_p W=20u L=5u M=1
+m86 c4bar a4 net__m86_s vss mos_n W=10u L=5u M=1
+m87 net__m86_s b4 vss vss mos_n W=10u L=5u M=1
+m88 net__m85_s a4 vdd vdd mos_p W=20u L=5u M=1
+m89 net__m85_s b4 vdd vdd mos_p W=20u L=5u M=1
+m90 net__m90_d a4 net__m85_s vdd mos_p W=20u L=5u M=1
+m91 c4bar b4 net__m90_d vdd mos_p W=20u L=5u M=1
+m92 c4bar a4 net__m92_s vss mos_n W=10u L=5u M=1
+m93 net__m92_s c3 vss vss mos_n W=10u L=5u M=1
+m94 c4bar b4 net__m92_s vss mos_n W=10u L=5u M=1
+m95 c4 c4bar vss vss mos_n W=10u L=5u M=1
+m96 c4 c4bar vdd vdd mos_p W=20u L=5u M=1
+m97 s4bar c3 net__m97_s vss mos_n W=10u L=5u M=1
+m98 net__m97_s b4 net__m98_s vss mos_n W=10u L=5u M=1
+m99 net__m98_s a4 vss vss mos_n W=10u L=5u M=1
+m100 net__m100_d c3 vdd vdd mos_p W=20u L=5u M=1
+m101 net__m101_d a4 net__m100_d vdd mos_p W=20u L=5u M=1
+m102 net__m102_d b4 net__m101_d vdd mos_p W=20u L=5u M=1
+m103 s4bar c3 net__m102_d vdd mos_p W=20u L=5u M=1
+m104 net__m100_d b4 vdd vdd mos_p W=20u L=5u M=1
+m105 s4bar a4 net__m105_s vss mos_n W=10u L=5u M=1
+m106 s4bar c4bar net__m100_d vdd mos_p W=20u L=5u M=1
+m107 net__m100_d a4 vdd vdd mos_p W=20u L=5u M=1
+m108 s4bar b4 net__m105_s vss mos_n W=10u L=5u M=1
+m109 net__m105_s c4bar vss vss mos_n W=10u L=5u M=1
+m110 s4bar c3 net__m105_s vss mos_n W=10u L=5u M=1
+m111 s4 s4bar vss vss mos_n W=10u L=5u M=1
+m112 s4 s4bar vdd vdd mos_p W=20u L=5u M=1
+* u1 a4 b3 a3 b2 a2 b1 a1 vss cin s1 s2 s3 s4 c4 b4 vdd port
+.tran 1e-09 2e-00 0e-00
+
+* Control Statements 
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+.endc
+.end
