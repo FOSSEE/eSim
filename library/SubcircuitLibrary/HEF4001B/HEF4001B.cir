@@ -1,0 +1,16 @@
+* HEF4001B (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+u1 1a 1b net__u1_out d_nor
+u2 net__u1_out net__u2_pad2 d_inverter
+u3 net__u2_pad2 1y d_inverter
+u4 2a 2b net__u4_out d_nor
+u5 net__u4_out net__u5_pad2 d_inverter
+u6 net__u5_pad2 2y d_inverter
+u7 3a 3b net__u7_out d_nor
+u8 net__u7_out net__u8_pad2 d_inverter
+u9 net__u8_pad2 3y d_inverter
+u10 4a 4b net__u10_out d_nor
+u11 net__u10_out net__u11_pad2 d_inverter
+u12 net__u11_pad2 4y d_inverter
+u13 1a 1b 1y 2a 2b 2y 3a 3b 3y 4a 4b 4y PORT
+.end
