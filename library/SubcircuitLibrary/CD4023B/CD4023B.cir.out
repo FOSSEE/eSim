@@ -1,0 +1,47 @@
+* CD4023B (esim netlist via kicad-cli kicadxml)
+
+.include NMOS-5um.lib
+.include PMOS-5um.lib
+m1 net__m1_d a vdd vdd mos_p W=20u L=5u M=1
+m2 net__m1_d b vdd vdd mos_p W=20u L=5u M=1
+m3 net__m1_d c vdd vdd mos_p W=20u L=5u M=1
+m4 net__m1_d a net__m4_s vss mos_n W=30u L=5u M=1
+m5 net__m4_s b net__m5_s vss mos_n W=30u L=5u M=1
+m6 net__m5_s c vss vss mos_n W=30u L=5u M=1
+m7 net__m10_g net__m1_d vdd vdd mos_p W=20u L=5u M=1
+m8 j net__m10_g vdd vdd mos_p W=20u L=5u M=1
+m9 net__m10_g net__m1_d vss vss mos_n W=10u L=5u M=1
+m10 j net__m10_g vss vss mos_n W=10u L=5u M=1
+m11 net__m11_d d vdd vdd mos_p W=20u L=5u M=1
+m12 net__m11_d d net__m12_s vss mos_n W=30u L=5u M=1
+m13 net__m12_s e net__m13_s vss mos_n W=30u L=5u M=1
+m14 net__m13_s f vss vss mos_n W=30u L=5u M=1
+m15 net__m11_d e vdd vdd mos_p W=20u L=5u M=1
+m16 net__m11_d f vdd vdd mos_p W=20u L=5u M=1
+m17 net__m17_d net__m11_d vss vss mos_n W=10u L=5u M=1
+m18 net__m17_d net__m11_d vdd vdd mos_p W=20u L=5u M=1
+m19 k net__m17_d vss vss mos_n W=10u L=5u M=1
+m20 k net__m17_d vdd vdd mos_p W=20u L=5u M=1
+m21 net__m21_d g vdd vdd mos_p W=20u L=5u M=1
+m22 net__m21_d g net__m22_s vss mos_n W=30u L=5u M=1
+m23 net__m22_s h net__m23_s vss mos_n W=30u L=5u M=1
+m24 net__m23_s i vss vss mos_n W=30u L=5u M=1
+m25 net__m21_d h vdd vdd mos_p W=20u L=5u M=1
+m26 net__m21_d i vdd vdd mos_p W=20u L=5u M=1
+m27 net__m27_d net__m21_d vss vss mos_n W=10u L=5u M=1
+m28 net__m27_d net__m21_d vdd vdd mos_p W=20u L=5u M=1
+m29 l net__m27_d vss vss mos_n W=10u L=5u M=1
+m30 l net__m27_d vdd vdd mos_p W=20u L=5u M=1
+* u1 a b d e f k vss c j l i h g vdd port
+.tran 1e-09 32e-06 0e-00
+
+* Control Statements 
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+.endc
+.end
