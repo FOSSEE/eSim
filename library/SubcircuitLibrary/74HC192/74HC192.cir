@@ -1,0 +1,103 @@
+* 74HC192 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+r1 net__r1_pad1 net__r1_pad2 1MEG
+u1 net__u1_in net__u1_out d_buffer
+u2 net__u2_in net__u12_in1 d_buffer
+u3 net__u3_in net__u15_in1 d_buffer
+u4 net__u4_in net__u18_in2 d_buffer
+u5 net__u5_in net__u104_in d_buffer
+u6 net__u90_out1 net__u5_in d_inverter
+u7 net__u91_out1 net__u25_in2 d_inverter
+u8 net__u1_out net__u104_in net__u8_out d_and
+u9 net__u8_out net__u11_in2 u9 d_nand
+u10 net__u10_in1 u9 u10 d_nand
+u11 net__u11_in1 net__u11_in2 u11 d_nand
+u12 net__u12_in1 net__u104_in net__u11_in1 d_and
+u13 net__u10_in1 u11 u13 d_nand
+u14 net__u14_in1 net__u11_in2 u14 d_nand
+u15 net__u15_in1 net__u104_in net__u14_in1 d_and
+u16 net__u10_in1 u14 u16 d_nand
+u17 net__u17_in1 net__u11_in2 u17 d_nand
+u18 net__u104_in net__u18_in2 net__u17_in1 d_and
+u19 net__u10_in1 u17 u19 d_nand
+u20 net__u20_t u70 u76 u48 u20_out net__u20_nout d_tff
+u21 net__u21_t u32 u29 u52 u21_out net__u21_nout d_tff
+u22 net__u22_t u38 u77 u55 u22_out net__u22_nout d_tff
+u23 net__u23_t u46 u75 u58 u23_out net__u23_nout d_tff
+u24 net__u23_nout u20_out net__u24_out d_and
+u25 u20_out net__u25_in2 net__u25_out d_and
+u26 net__u25_out u23_out net__u26_out d_nand
+u27 net__u26_out net__u103_in1 d_buffer
+u28 net__u25_in2 net__u24_out net__u28_out d_and
+u29 u11 u29 d_inverter
+u30 net__u30_in1 net__u30_in2 net__u30_out d_and
+u31 net__u20_nout net__u30_out net__u31_out d_and
+u32 net__u28_out net__u31_out u32 d_nor
+u33 net__u21_nout net__u20_nout net__u33_out d_and
+u34 net__u30_in1 net__u30_in2 net__u34_out d_and
+u35 u20_out u21_out net__u35_out d_and
+u36 net__u33_out net__u34_out net__u36_out d_and
+u37 net__u25_in2 net__u35_out net__u37_out d_and
+u38 net__u37_out net__u36_out u38 d_nor
+u39 net__u25_in2 u20_out net__u39_out d_and
+u40 net__u39_out net__u40_in2 net__u40_out d_and
+u41 u20_out u23_out net__u41_out d_and
+u42 net__u25_in2 net__u41_out net__u42_out d_and
+u43 net__u22_nout net__u21_nout net__u43_out d_and
+u44 net__u20_nout net__u30_in1 net__u44_out d_and
+u45 net__u43_out net__u44_out net__u45_out d_and
+u46 net__u40_out net__u46_in2 u46 d_nor
+u47 net__u42_out net__u45_out net__u46_in2 d_or
+u48 net__u48_in1 net__u48_in2 u48 d_or
+u49 net__u11_in2 net__u48_in1 d_inverter
+u50 u10 net__u48_in2 d_inverter
+u51 net__u11_in2 net__u52_in1 d_inverter
+u52 net__u52_in1 net__u52_in2 u52 d_or
+u53 u13 net__u52_in2 d_inverter
+u54 net__u11_in2 net__u55_in1 d_inverter
+u55 net__u55_in1 net__u55_in2 u55 d_or
+u56 u16 net__u55_in2 d_inverter
+u57 net__u11_in2 net__u58_in1 d_inverter
+u58 net__u58_in1 net__u58_in2 u58 d_or
+u59 u19 net__u58_in2 d_inverter
+u60 net__u60_in1 net__u21_nout net__u30_in2 d_nand
+u61 net__u23_nout net__u22_nout net__u60_in1 d_and
+u62 net__u23_nout net__u22_nout net__u62_out d_and
+u63 net__u30_in1 net__u20_nout net__u63_out d_and
+u64 net__u62_out net__u64_in2 net__u64_out d_nand
+u65 net__u64_out net__u102_in1 d_buffer
+u66 u23_out net__u101_in1 d_buffer
+u67 u22_out net__u100_in1 d_buffer
+u68 u21_out net__u68_out d_buffer
+u69 u20_out net__u69_out d_buffer
+u70 net__u70_in1 net__u70_in2 u70 d_nor
+u71 net__u25_in2 net__u70_in1 d_buffer
+u72 net__u30_in1 net__u70_in2 d_buffer
+u73 net__u96_out1 net__u30_in1 d_inverter
+u74 net__u97_out1 net__u11_in2 d_inverter
+u75 u17 u75 d_inverter
+u76 u9 u76 d_inverter
+u77 u14 u77 d_inverter
+u78 u20_out u22_out net__u40_in2 d_and
+u79 net__u63_out net__u21_nout net__u64_in2 d_and
+u80 d1 q1 q0 cp_d cpu q2 q3 net__r1_pad2 d3 d2 plbar tcu_bar tcd_bar mr d0 net__r1_pad1 PORT
+u86 net__u20_t d_pullup
+u87 net__u21_t d_pullup
+u88 net__u22_t d_pullup
+u89 net__u23_t d_pullup
+u90 plbar net__u90_out1 adc_bridge_1
+u91 cpu net__u91_out1 adc_bridge_1
+u92 d0 net__u1_in adc_bridge_1
+u93 d1 net__u2_in adc_bridge_1
+u94 d2 net__u3_in adc_bridge_1
+u95 d3 net__u4_in adc_bridge_1
+u96 cp_d net__u96_out1 adc_bridge_1
+u97 mr net__u97_out1 adc_bridge_1
+u98 net__u69_out q0 dac_bridge_1
+u99 net__u68_out q1 dac_bridge_1
+u100 net__u100_in1 q2 dac_bridge_1
+u101 net__u101_in1 q3 dac_bridge_1
+u102 net__u102_in1 tcd_bar dac_bridge_1
+u103 net__u103_in1 tcu_bar dac_bridge_1
+u104 net__u104_in net__u10_in1 d_buffer
+.end
