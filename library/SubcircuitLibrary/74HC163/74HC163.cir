@@ -1,0 +1,54 @@
+* 74HC163 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+r1 gnd vcc 1Meg
+u1 d0 net__u27_in2 d_inverter
+u2 cet net__u2_out d_buffer
+u3 d1 net__u24_in2 d_inverter
+u4 d2 net__u21_in2 d_inverter
+u5 d3 net__u18_in2 d_inverter
+u6 cep net__u6_out d_buffer
+u7 net__u2_out net__u6_out u7 d_nand
+u8 u7 net__u13_in2 d_inverter
+u9 u7 ndout0 net__u12_in2 d_nor
+u10 net__u10_in1 ndout0 net__u10_out d_nor
+u11 net__u11_in1 net__u11_in2 net__u11_out d_nor
+u12 ndout1 net__u12_in2 net__u12_out d_xnor
+u13 ndout0 net__u13_in2 u12 d_xnor
+u14 ndout2 net__u10_out net__u14_out d_xnor
+u15 ndout3 net__u11_out net__u15_out d_nor
+u16 ndout3 net__u11_out net__u16_out d_and
+u17 net__u15_out net__u16_out net__u17_out d_or
+u18 u42 net__u18_in2 net__u18_out d_and
+u19 net__u17_out u43 net__u19_out d_and
+u20 net__u19_out net__u18_out din3 d_or
+u21 u42 net__u21_in2 net__u21_out d_and
+u22 net__u22_in1 net__u21_out din2 d_or
+u23 u43 net__u14_out net__u22_in1 d_and
+u24 u42 net__u24_in2 net__u24_out d_and
+u25 net__u25_in1 net__u24_out din1 d_or
+u26 u43 net__u12_out net__u25_in1 d_and
+u27 u42 net__u27_in2 net__u27_out d_and
+u28 net__u28_in1 net__u27_out din0 d_or
+u29 u43 u12 net__u28_in1 d_and
+u30 din0 cp 0 0 dout0 ndout0 d_dff
+u31 din1 cp 0 0 dout1 ndout1 d_dff
+u32 din2 cp 0 0 dout2 ndout2 d_dff
+u33 din3 cp 0 0 dout3 ndout3 d_dff
+u34 u7 ndout1 net__u10_in1 d_or
+u35 ndout0 q0 d_inverter
+u36 ndout1 q1 d_inverter
+u37 ndout2 q2 d_inverter
+u38 ndout3 q3 d_inverter
+u39 net__u52_out tc d_inverter
+u40 mrbar net__u42_in2 d_inverter
+u41 pebar net__u41_out d_buffer
+u42 net__u41_out net__u42_in2 u42 d_nor
+u43 u42 net__u42_in2 u43 d_nor
+u44 net__u44_in1 net__u44_in2 net__u44_out d_and
+u45 u7 ndout2 net__u11_in1 d_or
+u46 dout0 net__u2_out net__u44_in2 d_and
+u47 dout2 dout1 net__u44_in1 d_and
+u48 ndout1 ndout0 net__u11_in2 d_or
+u49 mrbar cp d0 d1 d2 d3 cep gnd pebar cet q3 q2 q1 q0 tc vcc PORT
+u52 net__u44_out dout3 net__u52_out d_nand
+.end
