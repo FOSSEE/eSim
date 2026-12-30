@@ -26,6 +26,20 @@ if _FRONTEND not in sys.path:
 from frontEnd import elevation                  # noqa: E402
 
 
+def _dispose(window):
+    """Close *window* and really delete it.
+
+    No event loop runs under pytest, and processEvents() does not deliver
+    deferred deletes, so deleteLater() alone left every shown window open for
+    the rest of the session -- where later tests that walk the visible
+    top-level windows (the theme transition) found them.
+    """
+    window.close()
+    window.deleteLater()
+    QtCore.QCoreApplication.sendPostedEvents(
+        None, QtCore.QEvent.Type.DeferredDelete)
+
+
 @pytest.fixture
 def host(qapp):
     """A parent with one child laid out inside it."""
@@ -37,8 +51,20 @@ def host(qapp):
     parent.show()
     QtWidgets.QApplication.processEvents()
     yield parent, child
-    parent.deleteLater()
+    _dispose(parent)
+
+
+def test_a_disposed_window_leaves_nothing_on_screen(qapp):
+    """The host fixture's teardown must not leave its window behind."""
+    window = QtWidgets.QWidget()
+    window.show()
     QtWidgets.QApplication.processEvents()
+    destroyed = []
+    window.destroyed.connect(lambda: destroyed.append(True))
+
+    _dispose(window)
+
+    assert destroyed == [True]
 
 
 class TestTheEffectLeavesTheWidget:
