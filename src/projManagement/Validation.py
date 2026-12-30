@@ -151,27 +151,30 @@ class Validation:
                 data = f.read()
         except OSError:
             return "DIREC"
-        netlist = data.splitlines()
-        for eachline in netlist:
-            eachline = eachline.strip()
-            if len(eachline) < 1:
-                continue
-            words = eachline.split()
-            if words[0] == '.subckt':
-                # The number of ports is specified in this line
-                # eg. '.subckt ua741 6 7 3' has 3 ports (6, 7 and 3).
-                numPorts = len(words) - 2
-                print("Looksub : ", lookSub)
-                print("Given Number of ports : ", givenNum)
-                print("Actual Number of ports :", numPorts)
-                if numPorts != givenNum:
-                    return "PORT"
-                else:
-                    return "True"
-        # .sub file exists but no ".subckt" line was found — an explicit
-        # terminal value beats falling off the end returning None (which
-        # callers string-compare into a confusing wrong-branch message).
-        return "NOSUBCKT"
+        # SPICE is case-insensitive, so vendor models' ".SUBCKT" counts too.
+        # A file may define helper subcircuits before its own (IR2130.sub
+        # does), so read the definition named after the stem, and fall back
+        # to the first one only when none is.
+        headers = [line.split() for line in data.splitlines()
+                   if line.split()[:1]
+                   and line.split()[0].lower() == '.subckt']
+        if not headers:
+            # .sub file exists but no ".subckt" line was found — an explicit
+            # terminal value beats falling off the end returning None (which
+            # callers string-compare into a confusing wrong-branch message).
+            return "NOSUBCKT"
+        own = [words for words in headers
+               if len(words) > 1 and words[1].lower() == str(subName).lower()]
+        words = own[0] if own else headers[0]
+        # The number of ports is specified in this line
+        # eg. '.subckt ua741 6 7 3' has 3 ports (6, 7 and 3).
+        numPorts = len(words) - 2
+        print("Looksub : ", lookSub)
+        print("Given Number of ports : ", givenNum)
+        print("Actual Number of ports :", numPorts)
+        if numPorts != givenNum:
+            return "PORT"
+        return "True"
 
     def validateCirOut(self, projDir, stem=None):
         """This function checks if ".cir.out" file is present."""
@@ -224,8 +227,9 @@ class Validation:
                     if len(word) == 0 or word[0][0] == "*":
                         continue
                     if first:
-                        if (len(word) >= 2 and word[0] == ".subckt"
-                                and word[1] == fileName):
+                        # SPICE keywords and names are case-insensitive.
+                        if (len(word) >= 2 and word[0].lower() == ".subckt"
+                                and word[1].lower() == fileName.lower()):
                             first = False
                         else:
                             print("First line not found:", word)
@@ -240,8 +244,8 @@ class Validation:
             print("First line not found")
             return False
 
-        if len(last_line) >= 2 and last_line[0] == ".ends" and \
-                last_line[1] == fileName:
+        if len(last_line) >= 2 and last_line[0].lower() == ".ends" and \
+                last_line[1].lower() == fileName.lower():
             return True
 
         print("Last line not found:", last_line)
