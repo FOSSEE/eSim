@@ -1,0 +1,11 @@
+* IC_6N136 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+c1 out 0 15p
+c2 vcc 0 100n
+r1 drive anode 50
+r2 cathode 0 100
+r3 vcc out 1.9k
+v1 vcc 0 5
+v2 drive 0 pulse
+x1 nc1 anode cathode nc4 0 out base vcc N6N136_R5
+.end

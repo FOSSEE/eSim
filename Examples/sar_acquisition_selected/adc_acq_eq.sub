@@ -1,0 +1,11 @@
+* Input acquisition equivalent, not a complete SAR ADC.
+* Ports PIN,GATE,RESET,SH,GND;ideal switches with finite RON/ROFF.
+.subckt adc_acq_eq pin gate reset sh gnd
+CP pin gnd 12.7p
+RR pin sw 500
+SA sw sh gate gnd SWACQ
+CH sh gnd 12.5p
+SR sh gnd reset gnd SWRESET
+.model SWACQ SW(RON=.001 ROFF=1e12 VT=2.5 VH=0)
+.model SWRESET SW(RON=.01 ROFF=1e12 VT=2.5 VH=0)
+.ends adc_acq_eq

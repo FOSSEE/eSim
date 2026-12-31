@@ -1,0 +1,61 @@
+{
+  "conditions": {
+    "vdd_v": 1.8,
+    "temperature_c": 27,
+    "corner": "tt",
+    "model_tnom_c": 30,
+    "hold_wl_v": 0,
+    "read_wl_v": 1.8,
+    "bl_v": 1.8,
+    "blb_v": 1.8
+  },
+  "vtc": {
+    "points": 1801,
+    "start_v": 0,
+    "stop_v": 1.8,
+    "step_v": 0.001,
+    "grid_tolerance_v": 1e-09,
+    "clamp_tolerance_v": 1e-08,
+    "max_upward_step_v": 1e-06,
+    "output_start_above_v": 0.9,
+    "output_end_below_v": 0.9
+  },
+  "common": {
+    "finite_all_saved_values": true,
+    "bias_tolerance_v": 1e-08,
+    "rail_slack_v": 0.001,
+    "terminal_absolute_screen_v": 1.95,
+    "terminal_comparison_tolerance_v": 1e-06,
+    "terminal_screen_is_not_foundry_soa": true
+  },
+  "documented_terminal_ranges_v": {
+    "nfet_01v8": {
+      "vds": [
+        0,
+        1.95
+      ],
+      "vgs": [
+        0,
+        1.95
+      ],
+      "vbs": [
+        -1.95,
+        0.3
+      ]
+    },
+    "pfet_01v8": {
+      "vds": [
+        -1.95,
+        0
+      ],
+      "vgs": [
+        -1.95,
+        0
+      ],
+      "vbs": [
+        -0.1,
+        1.95
+      ]
+    }
+  }
+}

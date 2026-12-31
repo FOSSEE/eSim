@@ -1,0 +1,5 @@
+* Project-local setup read before parsing.
+set ngbehavior=psa
+set filetype=ascii
+set noaskquit
+option method=gear maxord=2 reltol=1e-5 abstol=1e-12 vntol=1e-6 temp=25

@@ -1,0 +1,33 @@
+* Behavioral LTC1540 model R1, written for this project.
+* Reference: LTC1540 datasheet (1540fb), pages 3, 4, 6 and 8. No manufacturer model code.
+* Package pins (SO-8 / MS8): 1 GND, 2 V-, 3 IN+, 4 IN-, 5 HYST, 6 REF, 7 V+, 8 OUT.
+* Nominal 25 C only. Damage, noise, process and temperature effects are not modelled.
+.subckt LTC1540_ESIM_R1 GND VM INP INN HYST REF VP OUT
+.func rh(v) {max(12,40-9*(v-3))}
+.func rl(v) {max(100,450-125*(v-3))}
+.func rr(v) {max(5,7.5-1.25*(v-3))}
+.func td(v,d) {50u+min(20u,max(0,(5-v)*5u))+10u*min(1,max(0,(.1-abs(d))/.09))}
+B_VALID valid 0 V={((V(VP,VM)>=2 && V(VP,VM)<=11 && V(GND,VM)>=0 && V(VP,GND)>0 && V(INP,VM)>=0 && V(INN,VM)>=0 && V(VP,INP)>=1.3-1p && V(VP,INN)>=1.3-1p) ? (1) : (0))}
+B_IQ VP VM I={((V(VP,VM)>=2) ? ( max(.26u,.28u+(V(VP,VM)-3)*.01u)) : (0))}
+I_INP INP VM 10p
+I_INN INN VM 10p
+I_HYST HYST VM 20p
+B_BANDGAP bandgap 0 V={min(1.182,max(0,V(VP,VM)-.4))}
+* The reference sources its load current from VP and returns sink current to VM.
+B_REFSRC VP REF I={min(.0012,max(0,V(bandgap)-V(REF,VM))/rr(V(VP,VM)))}
+B_REFSINK REF VM I={min(15u,max(0,V(REF,VM)-V(bandgap))/150)}
+R_REF_LEAK REF VM 1T
+B_HYST halfband 0 V={min(.05,max(0,V(REF,HYST)))}
+* Inside the programmed hysteresis band the output keeps its previous state.
+B_STATE state_src 0 V={((V(INP,INN)>V(halfband)) ? (1) : (((V(INP,INN)<-V(halfband)) ? (0) : (((V(q)>.5) ? (1) : (0))))))}
+R_STATE state_src q 1k
+C_STATE q 0 1p
+* First-order propagation delay, fitted at 10 mV and 100 mV overdrive.
+B_DELAY delayed 0 I={(V(delayed)-V(q))*1n/(td(V(VP,VM),V(INP,INN))/.6931471805599453)}
+C_DELAY delayed 0 1n
+B_DRIVE high 0 V={V(valid)*min(1,max(0,(V(delayed)-.501)/.001))}
+B_DRIVE_LOW low 0 V={max(1-V(valid),min(1,max(0,(.499-V(delayed))/.001)))}
+* Passive paths to the rails. The gates are never on together, so no current shoots through.
+B_HIGH VP OUT I={V(high)*V(VP,OUT)/rh(V(VP,VM))}
+B_LOW OUT GND I={V(low)*V(OUT,GND)/rl(V(VP,VM))}
+.ends LTC1540_ESIM_R1

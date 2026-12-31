@@ -1,0 +1,28 @@
+* ic_tps3700 (esim netlist via kicad-cli kicadxml)
+
+.include TPS3700_PULSE_R9.sub
+c1 vdd 0 100n
+r1 vdd outa 10k
+r2 vdd outb 10k
+v1 vdd 0 5
+v2 ina 0 pulse(.38 .42 100u 10n 10n 200u 400u)
+v3 inb 0 pulse(.38 .42 200u 10n 10n 200u 400u)
+x1 outa 0 ina inb vdd outb TPS3700_PULSE_R9
+.tran 0.0000001e-00 0.001e-00 0e-00
+
+* Control Statements 
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+if $?rawfile
+write
+end
+if $?batchmode
+quit
+end
+.endc
+.end

@@ -1,0 +1,22 @@
+SRAM nominal driver read_vtc_q
+.control
+set ngbehavior=hsa
+unset ng_nomodcheck
+set num_threads=1
+set filetype=ascii
+set numdgt=17
+set noaskquit
+set altshow
+source circuit.cir
+optran 1 1 1 0 0 0
+echo SRAM_RUN_BEGIN_read_vtc_q
+run
+echo SRAM_MODELS_BEGIN
+show m : l w
+showmod m : lmin lmax wmin wmax tnom igcmod igbmod
+echo SRAM_MODELS_END
+write native.raw
+echo SRAM_RUN_END_read_vtc_q
+quit
+.endc
+.end

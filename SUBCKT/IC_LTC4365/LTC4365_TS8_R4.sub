@@ -1,0 +1,101 @@
+* Behavioral LTC4365 model R4, written for this project. No manufacturer model code.
+* Reference: LTC4365 datasheet Rev. B. TS8 package pins 1 to 8.
+* This block adds approximate input clamps to the nominal model below.
+* The negative clamp diodes are approximations.
+* Their Is, N and Rs are not LTC4365 values.
+* The datasheet allows a negative input only through a resistor (below 1 mA)
+* and gives no clamp curve or damage behavior.
+* No positive clamp is modelled.
+.subckt LTC4365_TS8_R3 VIN UV OV GN SHDN FAULT VOUT GATE
+XBASE VIN UV OV GN SHDN FAULT VOUT GATE LTC4365_TS8_R1
+DUV GN UV PINNEG
+DOV GN OV PINNEG
+DSHDN GN SHDN PINNEG
+.model PINNEG D(Is=1e-14 N=1.2 Rs=10)
+.ends LTC4365_TS8_R3
+
+* Supply current: nominal values for the control block below.
+* Datasheet points at 25 C, not fitted over supply or temperature.
+* The low-power timer starts when SHDN goes low. SHDN together with a fault is not verified.
+* Charge-pump energy is not included in this block.
+.subckt LTC4365_TS8_R1 VIN UV OV GN SHDN FAULT VOUT GATE
+XBASE VIN UV OV GN SHDN FAULT VOUT GATE LTC4365_TS8_R0
+.ic v(LP)=0
+CLP LP GN 1n IC=0
+BLPT LP GN I={v(SHDN,GN)>0.75 ? v(LP,GN)/100 : (v(LP,GN)<1.1 ? -27.7777777777778n : 0)}
+BIN VIN GN I={v(VIN,GN)<0 ? v(VIN,GN)*30u : min(1,max(0,v(VIN,GN)/2.5))*(v(LP,GN)>=1 ? 10u : 25u)}
+BOUT VOUT GN I={v(VIN,GN)<0 ? 20u : min(1,max(0,v(VOUT,GN)/2.5))*(v(LP,GN)>=1 ? 6u : 100u)}
+.ends LTC4365_TS8_R1
+
+* Nominal control and gate drive. TS8 package pin order 1 to 8.
+* Uses the control and timing blocks below.
+* Gate voltage fitted at 5 V and at 12 V to 34 V. Values between are interpolated.
+* Temperature, noise and ESD are not modelled.
+* The 10 ohm reverse switch is a numerical value, not a datasheet value.
+.subckt LTC4365_TS8_R0 VIN UV OV GN SHDN FAULT VOUT GATE
+XCTRL VIN UV OV GN SHDN FAULT EN LTC4365_CONTROL_CORE_R0
+BBOOST BOOST GN V={min(8.4,max(0,3.6+(v(VIN,GN)-5)*4.8/7))}
+BTARGET TARGET GN V={max(v(VOUT,GN),max(0,min(v(VIN,GN)-1,6)))+v(BOOST,GN)+0.05}
+BOFF OFFLEVEL GN V={v(VOUT,GN)<4.5 ? 0 : max(0,min(v(VIN,GN),v(VOUT,GN))-0.1)}
+* Positive current enters GATE. The 50 kohm slope gives the 1 uA load point.
+BGATE GATE GN I={v(VIN,GN)<0 ? v(GATE,VIN)/10 : (v(EN,GN)>0.5 ? max(-20u,min(50m,(v(GATE,GN)-v(TARGET,GN))/50k)) : max(-20u,min(v(SHDN,GN)<0.75 ? 90u : 50m,(v(GATE,GN)-v(OFFLEVEL,GN))/10)))}
+* Small numerical capacitance, included in the gate-load checks.
+CGNUM GATE GN 10p
+.ends LTC4365_TS8_R0
+
+* Nominal control block.
+* The ports are internal and not in package order.
+* ENABLE is a logic signal, not the GATE voltage.
+* Uses the timing block below.
+* Nominal UV and OV thresholds and hysteresis: datasheet Rev. B, pages 4, 7 and 10.
+* FAULT output: 300 ohm when on, 1e12 ohm when off.
+* RC filters give about 1 us comparator delay and 1.5 us SHDN delay.
+* Overdrive and temperature effects are not modelled.
+* The UVLO falling hysteresis and the FAULT release time are assumptions.
+.subckt LTC4365_CONTROL_CORE_R0 VIN UV OV GN SHDN FAULT ENABLE
+VLOGIC ONE GN 1
+RUV ONE UVSTATE 1meg
+SUV UVSTATE GN UV GN UVH
+.model UVH SW(Ron=10 Roff=1e12 Vt=0.5125 Vh=0.0125)
+ROV ONE OVSTATE 1meg
+SOV OVSTATE GN OV GN OVH
+.model OVH SW(Ron=10 Roff=1e12 Vt=0.4875 Vh=0.0125)
+BUVF UVF GN V={v(UVSTATE,GN)>0.5 ? 1 : 0}
+BOVF OVF GN V={v(OVSTATE,GN)<0.5 ? 1 : 0}
+RUF UVF UVD 1442.69504088896
+CUF UVD GN 1n
+ROF OVF OVD 1442.69504088896
+COF OVD GN 1n
+BSHL SHLOG GN V={v(SHDN,GN)>0.75 ? 1 : 0}
+BSHF SHFAULT GN V={v(SHLOG,GN)>0.5 ? 0 : 1}
+RSH SHFAULT SHDELAY 2164.04256133345
+CSH SHDELAY GN 1n
+BVALID VALID GN V={(v(UVD,GN)<0.5) && (v(OVD,GN)<0.5) && (v(VIN,GN)>2.2) ? 1 : 0}
+XTIME VALID SHLOG ENABLE GN LTC4365_TIMING_CORE_R0
+BFC FCTL GN V={(v(UVD,GN)>0.5) || (v(OVD,GN)>0.5) || (v(SHDELAY,GN)>0.5) || (v(VIN,GN)<2.2) ? 1 : 0}
+SFAULT FAULT GN FCTL GN FSW
+.model FSW SW(Ron=300 Roff=1e12 Vt=0.5 Vh=0)
+.ends LTC4365_CONTROL_CORE_R0
+
+* Nominal timing block with ideal VALID and SHDN logic inputs.
+* 36 ms timer for a valid supply and 800 us timer for SHDN.
+* Reference: datasheet Rev. B, pages 3, 4 and 13.
+* A fault during shutdown or low-power mode is not verified.
+.subckt LTC4365_TIMING_CORE_R0 VALID SHDN ENABLE GN
+.ic v(RT)=0 v(ST)=0
+CRT RT GN 1n IC=0
+BRT RT GN I={v(VALID,GN)<0.5 ? v(RT,GN)/100 : (v(RT,GN)<1.1 ? -27.7777777777778n : 0)}
+CST ST GN 1n IC=0
+BST ST GN I={v(SHDN,GN)<0.5 ? v(ST,GN)/100 : (v(ST,GN)<1.1 ? -1.25u : 0)}
+BEN ENABLE GN V={(v(VALID,GN)>0.5) && (v(SHDN,GN)>0.5) && (v(RT,GN)>=1) && (v(ST,GN)>=1) ? 1 : 0}
+.ends LTC4365_TIMING_CORE_R0
+
+* Power taken by an external GATE load.
+* It is drawn from VOUT above 6.5 V and otherwise from VIN, at 100% efficiency.
+* Pump losses and internal switching energy are not included.
+.subckt LTC4365_TS8_R4 VIN UV OV GN SHDN FAULT VOUT GATE
+XCORE VIN UV OV GN SHDN FAULT VOUT GDRV LTC4365_TS8_R3
+VSENSE GDRV GATE 0
+BPIN VIN GN I={v(VOUT,GN)<=6.5 ? max(0,v(GDRV,GN)*i(VSENSE))/max(v(VIN,GN),.1) : 0}
+BPOUT VOUT GN I={v(VOUT,GN)>6.5 ? max(0,v(GDRV,GN)*i(VSENSE))/max(v(VOUT,GN),.1) : 0}
+.ends LTC4365_TS8_R4

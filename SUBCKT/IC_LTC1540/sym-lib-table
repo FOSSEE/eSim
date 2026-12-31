@@ -1,0 +1,1 @@
+(sym_lib_table (lib (name "LTC1540_original") (type "KiCad") (uri "${KIPRJMOD}/LTC1540_original.kicad_sym") (options "") (descr "Original LTC1540 SO8/MS8 symbol")))

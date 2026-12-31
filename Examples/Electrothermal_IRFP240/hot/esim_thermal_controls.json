@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "description": "preheated R3 controls",
+  "preamble": [
+    ".ic v(cap)=100.0 v(cout)=47.2386992675",
+    ".ic v(tj)=99.999999999969 v(xth.th1)=99.692111884252 v(xth.th2)=97.451773667768 v(xth.th3)=89.359683455346 v(xth.th4)=73.943635014706 v(tc)=60",
+    ".ic v(sense)=94 v(softstart)=1",
+    ".options method=gear maxord=2",
+    ".temp 25"
+  ],
+  "control": [
+    "set noaskquit",
+    "set numdgt=12",
+    "option reltol=0.001 vntol=1e-6 abstol=1e-9",
+    "save v(out) i(lout) v(d) v(s) v(g) v(xmpower.dp) v(xmpower.sp) v(xmpower.gp) v(xmpower.body) @m.xmpower.mpower[id] @m.xmpower.mpower[rd] i(vdl) i(vgsense) v(tj) i(v.xmpower.vheat) v(sense) v(enable) v(softstart) v(pwm) i(vdh) v(xth.th1) v(xth.th2) v(xth.th3) v(xth.th4) v(tc) v(xmpower.tjdevice) v(xmpower.tjbody)",
+    "tran 5e-08 0.06 0 5e-08",
+    "set filetype=binary",
+    "print v(out) v(g) v(s) v(tj) v(tc) v(sense) v(enable) > plot_data_v.txt",
+    "print i(lout) i(v.xmpower.vheat) > plot_data_i.txt",
+    "write simulation.raw all"
+  ]
+}

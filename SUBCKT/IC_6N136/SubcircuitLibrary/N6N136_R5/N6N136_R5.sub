@@ -1,0 +1,25 @@
+* Original 6N136 R5 nominal behavioral model, reference Vishay 83604 rev 2.4.
+.subckt N6N136_R5 NC1 A K NC4 E C B VCC
+* Nominal constant capacitance; displacement current bypasses optical sensor.
+Cinput A K 33p
+* Aggregate barrier approximation; partition is not a CMTI calibration.
+Cbarrier K E 1p
+Vsense A LA 0
+Dled LA K D136
+.model D136 D(IS=8.17678810464e-14 N=2 RS=4 EG=1.424 TNOM=25)
+* Supply-to-base photocurrent; generic collection knee pending physical calibration.
+Bdet VCC B I={0.010625*max(I(Vsense),0)*tanh(max(V(VCC,B),0)/0.1)}
+Rquiet VCC E 1.5G
+Vbase B BI 0
+Dbase BI E DB136
+.model DB136 D(IS=1e-15 N=1 TNOM=25)
+* State voltage represents forward LED current in amperes.
+* 75 ns small-signal pole; large-signal 470/480 ns slew near fitted pulses.
+* Smooth 1 mA error-scale transition is an engineering approximation, not a physical transistor model.
+* LED EG=1.424 eV is nominal GaAs; temperature curves remain uncalibrated.
+Bstate E state I={1n*(max(I(Vbase),0)/0.010625-V(state,E))/(75n+(400n+5n*tanh((max(I(Vbase),0)/0.010625-V(state,E))/1u))*((max(I(Vbase),0)/0.010625-V(state,E))*(max(I(Vbase),0)/0.010625-V(state,E)))/((max(I(Vbase),0)/0.010625-V(state,E))*(max(I(Vbase),0)/0.010625-V(state,E))+1u))}
+Cstate state E 1n
+Bphoto C E I={0.387156177762*V(state,E)*tanh(V(C,E)/0.1711334495)}
+Rdark C E 1.833333333G
+* Exposed base supports external connections; base characteristics need further calibration.
+.ends N6N136_R5

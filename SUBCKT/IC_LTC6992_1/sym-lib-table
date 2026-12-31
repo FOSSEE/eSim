@@ -1,0 +1,1 @@
+(sym_lib_table (lib (name "LTC6992_original") (type "KiCad") (uri "${KIPRJMOD}/LTC6992_original.kicad_sym") (options "") (descr "Original six-pin PWM functional model")))

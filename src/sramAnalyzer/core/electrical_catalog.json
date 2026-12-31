@@ -1,0 +1,54 @@
+[
+  {
+    "settings": {
+      "mode": "read",
+      "variant": "reference",
+      "vdd": 1.8,
+      "temperature": 27,
+      "step_uv": 250
+    },
+    "identity": "6bd13145d30f3a68b366001703a41acaea78041ad6d7aa88131589bd3287f04e",
+    "sampled_stability": {
+      "noise_v": [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.315, 0.33, 0.335, 0.339, 0.3393, 0.33945, 0.33955, 0.3396],
+      "decaying_modes_per_state_per_point": 20,
+      "source": "stages/ReadLinearModes_R1/CHECKPOINT.json",
+      "source_sha256": "faa6e8da17089cfc03072d58432e0700c6c922d7922b6722992a341dc4c77081"
+    },
+    "endpoints_v": {
+      "q_high": [
+        0.3396,
+        0.3398
+      ],
+      "q_low": [
+        0.3396,
+        0.3398
+      ]
+    },
+    "scope": "Both states show local bipolar return at the lower endpoint. The upper DC exclusion assumes body nodes within 1 \u00b5V of bulk.",
+    "source": "stages/ReadLowerEndpoint_R1/RESULTS.json",
+    "source_sha256": "b88473edc52b25dcc22cec1da6cb8188fcea0a6689dca61fceb220bbcaf6bf6f"
+  },
+  {
+    "settings": {
+      "mode": "read",
+      "variant": "wide_q",
+      "vdd": 1.8,
+      "temperature": 27,
+      "step_uv": 500
+    },
+    "identity": "2a7b810cea0668a2a524883f5e4d7a06d81f39a03d294e920707cbe3ce2cbc4d",
+    "endpoints_v": {
+      "q_high": [
+        0.3339,
+        0.3341
+      ],
+      "q_low": [
+        0.3706,
+        0.3708
+      ]
+    },
+    "scope": "Retention and loss of logic were checked under the recorded transient ramp and observation windows.",
+    "source": "stages/VariantEndpoints_R1/CHECKPOINT.json",
+    "source_sha256": "47280c69f951ab0309fac1de80dcdf48f01c4b8b226a7b1560c70972f6e4b188"
+  }
+]

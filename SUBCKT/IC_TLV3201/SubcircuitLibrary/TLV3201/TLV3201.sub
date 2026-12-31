@@ -1,0 +1,69 @@
+* Behavioral TLV3201 comparator model, written for this project.
+* Reference: TLV3201 datasheet (SBOS561C), typical values at 25 C. No manufacturer model code.
+* Package pins (SOT-23-5): 1 OUT, 2 GND, 3 IN+, 4 IN-, 5 VCC. Node VEE is package GND.
+* Values between the 2.7 V and 5 V tables are interpolated and held constant outside them,
+* except the supply current, which follows the same slope up to 5.5 V.
+.subckt TLV3201 OUT VEE INP INN VCC
+* Input offset voltage; the datasheet typical value is 1 mV.
+.param VOS=0
+* ---------------------------------------------------------------- input
+CINP INP VEE 2p
+CINN INN VEE 2p
+CDIF INP INN 4p
+IBP INP VEE 1p
+IBN INN VEE 1p
+* supply-normalised interpolation coefficient: 0 at 2.7 V, 1 at 5 V
+BX x VEE V=min(1,max(0,(V(VCC,VEE)-2.7)/2.3))
+* CMRR 68 dB (2.7 V) to 70 dB (5 V), PSRR 85 dB, referred to mid-supply / 5 V
+BVD vd VEE V=V(INP,INN)-VOS-(0.5*(V(INP,VEE)+V(INN,VEE))-0.5*V(VCC,VEE))*(398.1u+V(x,VEE)*(316.2u-398.1u))-(V(VCC,VEE)-5)*56.2u
+* ------------------------------------------- hysteresis + overdrive delay
+* Clamped integrator: from -1 V it reaches 0 V after k/Vod (k fitted to the
+* 20 mV / 100 mV overdrive delays). Hysteresis 1.2 mV total via feedback of the
+* decision state s.
+BVE ve VEE V=V(vd,VEE)+1.2m*(V(s,VEE)-0.5)
+BKUP kup VEE V=1.25e-10+V(x,VEE)*(1.0e-10-1.25e-10)
+BKDN kdn VEE V=0.5e-10+V(x,VEE)*(0.75e-10-0.5e-10)
+* smooth selection between the rising and falling branches (no if() at equilibrium)
+BWU wu VEE V=0.5*(1+tanh(V(ve,VEE)/20u))
+BINT VEE m I=1n*V(ve,VEE)*(V(wu,VEE)/max(V(kup,VEE),1e-12)*0.5*(1-tanh((V(m,VEE)-1)/0.01))+(1-V(wu,VEE))/max(V(kdn,VEE),1e-12)*0.5*(1+tanh((V(m,VEE)+1)/0.01)))
+CINT m VEE 1n
+RINT m VEE 1e6
+BS s VEE V=0.5*(1+tanh(V(m,VEE)/0.02))
+* ------------------------------------------------------- fixed delay
+* Slew stage: q moves 0->1 at constant rate; output switches when q = 0.5.
+* Internal delays (ns) chosen so total tpd matches the datasheet at 15 pF.
+BTUP tup VEE V=38.3n+V(x,VEE)*(40.2n-38.3n)
+BTDN tdn VEE V=35.3n+V(x,VEE)*(39.7n-35.3n)
+BWQ wq VEE V=0.5*(1+tanh((V(s,VEE)-V(q,VEE))/0.01))
+BQ VEE q I=1n*(V(wq,VEE)*0.5/max(V(tup,VEE),1e-10)+(1-V(wq,VEE))*0.5/max(V(tdn,VEE),1e-10))*tanh((V(s,VEE)-V(q,VEE))/0.02)
+CQ q VEE 1n
+RQ q VEE 1e9
+BO o VEE V=0.5*(1+tanh((V(q,VEE)-0.5)/0.01))
+* -------------------------------------------------------- edge shaping
+BTR taur VEE V=1.83n+V(x,VEE)*(0.99n-1.83n)
+BTF tauf VEE V=2.00n+V(x,VEE)*(1.29n-2.00n)
+BWE we VEE V=0.5*(1+tanh((V(o,VEE)-V(e,VEE))/0.01))
+BE VEE e I=1n*(V(o,VEE)-V(e,VEE))*(V(we,VEE)/max(V(taur,VEE),1e-11)+(1-V(we,VEE))/max(V(tauf,VEE),1e-11))
+CE e VEE 1n
+RE e VEE 1e9
+* ------------------------------------------------------- push-pull output
+* Typical 4 mA rail drops: VOH 210/120 mV, VOL 230/175 mV (2.7/5 V);
+* typical short-circuit current: source 21/60 mA, sink 19/48 mA.
+BILS ils VEE V=21m+V(x,VEE)*(60m-21m)
+BILK ilk VEE V=19m+V(x,VEE)*(48m-19m)
+BRS rs VEE V=(0.210+V(x,VEE)*(0.120-0.210))/(max(V(ils,VEE),10m)*atanh(4m/max(V(ils,VEE),10m)))
+BRK rk VEE V=(0.230+V(x,VEE)*(0.175-0.230))/(max(V(ilk,VEE),10m)*atanh(4m/max(V(ilk,VEE),10m)))
+* Command current toward the target VCC*e through a drive-dependent resistance,
+* limited to the short-circuit current; split smoothly into the part sourced
+* from VCC and the part sunk to VEE (no shoot-through term).
+BRO ro VEE V=V(e,VEE)*max(V(rs,VEE),1)+(1-V(e,VEE))*max(V(rk,VEE),1)
+BIL il VEE V=V(e,VEE)*max(V(ils,VEE),1m)+(1-V(e,VEE))*max(V(ilk,VEE),1m)
+BIC ic VEE V=max(V(il,VEE),1m)*tanh((V(VCC,VEE)*V(e,VEE)-V(OUT,VEE))/(max(V(ro,VEE),1)*max(V(il,VEE),1m)))
+BSRC VCC OUT I=0.5*(V(ic,VEE)+sqrt(V(ic,VEE)*V(ic,VEE)+1e-14))
+BSNK OUT VEE I=0.5*(sqrt(V(ic,VEE)*V(ic,VEE)+1e-14)-V(ic,VEE))
+* numerical DC path for current-source loads (50 nA at 5 V, 0.1 % of IQ)
+ROLK OUT VEE 1e8
+* ------------------------------------------------------- supply current
+* Quiescent current 36 uA (2.7 V) to 40 uA (5 V), extrapolated to 5.5 V.
+BIQ VCC VEE I=(36u+(V(VCC,VEE)-2.7)*(4u/2.3))*0.5*(1+tanh((V(VCC,VEE)-1.5)/0.1))
+.ends TLV3201

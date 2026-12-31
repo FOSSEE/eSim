@@ -1,0 +1,64 @@
+* Behavioral OPA380 transimpedance amplifier model, written for this project.
+* Reference: OPA380 datasheet (SBOS291G), typical values at 25 C, 5 V. No manufacturer model code.
+* Package pins (SO-8): 2 -IN, 3 +IN, 4 V-, 6 OUT, 7 V+.
+.subckt opa380_esim INP INN VP VN OUT
+* Input offset voltage; the datasheet typical value is 4 uV.
+.param VOS=0
+* ---------------------------------------------------------------- inputs
+* bias current 3 pA each; inverting-input capacitance 3 pF, differential 1.1 pF
+IBP INP VN 3p
+IBN INN VN 3p
+CCM INN VN 3p
+CCP INP VN 3p
+CDF INP INN 1.1p
+* ---------------------------------------------------------- input noise
+* Voltage noise = three generators (thermal noise of resistors that carry no
+* current), fitted to the datasheet curve: 140 nV/rtHz with a 5.25 kHz pole,
+* 14.8 nV/rtHz with a 150 kHz pole, and a 5.8 nV/rtHz white floor.
+* Gives 140 (10-100 Hz), 132 (2 k), 103 (5 k), 67 (10 k), 39 (20 k), 15 (100 k),
+* 6.2 (1 M) and 5.8 nV/rtHz (> 3 MHz).
+RNA na VN 1.191meg
+RNB nb VN 13.31k
+RNW nw VN 2.044k
+EBA ba VN na VN 1
+RFA ba fa 1
+CFA fa VN 30.32u
+EBB bb VN nb VN 1
+RFB bb fb 1
+CFB fb VN 1.061u
+* Current noise 10 fA/rtHz at the inputs: thermal current of 164.6 Mohm in a
+* shorted loop (no DC current), copied into each input by a CCCS.
+VIN0 cn VN 0
+RCN cn VN 164.6meg
+FIN INN VN VIN0 1
+VIP0 cp VN 0
+RCP cp VN 164.6meg
+FIP INP VN VIP0 1
+* ------------------------------------------------ input error terms
+* CMRR 110 dB (error referred to VCM = V-, the datasheet PSRR condition),
+* PSRR 2.4 uV/V, plus noise; all referred to the input
+BVD vd VN V=V(INP,INN)+VOS+0.5*(V(INP,VN)+V(INN,VN))*3.16e-6+(V(VP,VN)-5)*2.4u+V(fa,VN)+V(fb,VN)+V(nw,VN)
+* ------------------------------------------------- gain stage, poles
+* Open-loop gain 130 dB (3.16e6), GBW 90 MHz (dominant pole 28.5 Hz),
+* slew rate 80 V/us; second pole 250 MHz (assumed, not specified).
+BMID mid VN V=0.5*V(VP,VN)
+BG VN a I=1n*80e6*tanh(6.283185*90e6*V(vd,VN)/80e6)
+CG a mid 1n
+RG a mid 5.59meg
+* anti-windup: keep the integrator inside the output range
+BCH a VN I=50*((V(a,VN)-V(VP,VN)+0.358)+sqrt((V(a,VN)-V(VP,VN)+0.358)*(V(a,VN)-V(VP,VN)+0.358)+1e-10))
+BCL VN a I=50*((0.011-V(a,VN))+sqrt((0.011-V(a,VN))*(0.011-V(a,VN))+1e-10))
+EP2 b2 VN a VN 1
+RP2 b2 p2 1
+CP2 p2 VN 0.6366n
+* --------------------------------------------------------------- output
+* small-signal open-loop output resistance 40 ohm; the effective resistance falls
+* at large drive so the output reaches the 150 mA short-circuit current;
+* output current is drawn from V+ (source) or returned to V- (sink).
+BIC ic VN V=150m*tanh((V(p2,VN)-V(OUT,VN))/(40*150m)*(1+(V(p2,VN)-V(OUT,VN))*(V(p2,VN)-V(OUT,VN))/0.25))
+BSRC VP OUT I=0.5*(V(ic,VN)+sqrt(V(ic,VN)*V(ic,VN)+1e-14))
+BSNK OUT VN I=0.5*(sqrt(V(ic,VN)*V(ic,VN)+1e-14)-V(ic,VN))
+ROLK OUT VN 1e8
+* ------------------------------------------------------- supply current
+BIQ VP VN I=7.5m*0.5*(1+tanh((V(VP,VN)-2)/0.1))
+.ends opa380_esim

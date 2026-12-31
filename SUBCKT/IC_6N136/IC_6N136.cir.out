@@ -1,0 +1,29 @@
+* ic_6n136 (esim netlist via kicad-cli kicadxml)
+
+.include N6N136_R5.sub
+c1 out 0 15p
+c2 vcc 0 100n
+r1 drive anode 50
+r2 cathode 0 100
+r3 vcc out 1.9k
+v1 vcc 0 5
+v2 drive 0 pulse(0 3.8 2u 5n 5n 10u 100u)
+x1 nc1 anode cathode nc4 0 out base vcc N6N136_R5
+.tran 0.000000001e-00 0.000020e-00 0e-00
+
+* Control Statements 
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+if $?rawfile
+write
+end
+if $?batchmode
+quit
+end
+.endc
+.end

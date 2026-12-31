@@ -1,0 +1,3 @@
+set filetype=ascii
+set noaskquit
+option temp=25 reltol=1e-6 abstol=1e-12

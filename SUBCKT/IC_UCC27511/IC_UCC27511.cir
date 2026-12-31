@@ -1,0 +1,9 @@
+* IC_UCC27511 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+c1 gate 0 1.8n
+r1 outh gate 10
+r2 outl gate 0.001
+v1 vdd 0 12
+v2 vin 0 pulse
+x1 vdd outh outl 0 0 vin UCC27511_R4
+.end

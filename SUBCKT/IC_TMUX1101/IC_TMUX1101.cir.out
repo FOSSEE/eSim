@@ -1,0 +1,28 @@
+* ic_tmux1101 (esim netlist via kicad-cli kicadxml)
+
+.include TMUX1101_R3.sub
+c1 out 0 20p
+c2 vdd 0 100n
+r1 out 0 1k
+v1 vdd 0 3.3
+v2 in 0 sine(1.65 1 250k 0 0)
+v3 sel 0 pulse(0 3.3 1u 1n 1n 1u 2u)
+x1 out in 0 sel vdd TMUX1101_R3
+.tran 0.000000002e-00 0.000008e-00 0e-00
+
+* Control Statements 
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+if $?rawfile
+write
+end
+if $?batchmode
+quit
+end
+.endc
+.end

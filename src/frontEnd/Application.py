@@ -608,6 +608,8 @@ class Application(QtWidgets.QMainWindow):
         tools_menu.addAction(self.kicad)
         tools_menu.addAction(self.conversion)
         tools_menu.addAction(self.ngspice)
+        self.sram_action = tools_menu.addAction('SRAM Stability Analyzer')
+        self.sram_action.triggered.connect(self.open_sram_analyzer)
         tools_menu.addSeparator()
         tools_menu.addAction(self.model)
         tools_menu.addAction(self.subcircuit)
@@ -1062,6 +1064,11 @@ class Application(QtWidgets.QMainWindow):
                 )
             except Exception:
                 pass
+
+    def open_sram_analyzer(self):
+        from sramAnalyzer.panel import open_analyzer
+
+        open_analyzer(self)
 
     def open_project(self):
         """This project call Open Project Info class."""

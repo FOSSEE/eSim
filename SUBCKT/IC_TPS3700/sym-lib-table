@@ -1,0 +1,1 @@
+(sym_lib_table (lib (name "TPS3700_original") (type "KiCad") (uri "${KIPRJMOD}/TPS3700_original.kicad_sym") (options "") (descr "Original TPS3700 symbol")))

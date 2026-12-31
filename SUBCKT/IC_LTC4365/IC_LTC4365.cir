@@ -1,0 +1,15 @@
+* IC_LTC4365 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+c1 out 0 22u
+r1 vin uv 90k
+r2 uv 0 10k
+r3 vin ov 350k
+r4 ov 0 10k
+r5 pu fault 10k
+r6 out 0 12
+v1 vin 0 pulse
+v2 shdn 0 2.5
+v3 pu 0 5
+x1 vin uv ov 0 shdn fault out gate LTC4365_TS8_R4
+x2 vin gate out 0 DEMO_BACK_TO_BACK
+.end

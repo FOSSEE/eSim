@@ -1,0 +1,60 @@
+* Behavioral INA826 instrumentation amplifier model, written for this project.
+* Reference: INA826 datasheet (SBOS562G), typical values at 25 C, +/-15 V. No manufacturer model code.
+* Package pins (SOIC-8): 1 -IN, 2 RG, 3 RG, 4 +IN, 5 -VS, 6 REF, 7 OUT, 8 +VS.
+* Node RG2 is package pin 3 and node RG1 is package pin 2. Gain = 1 + 49.4 kohm / RG.
+.subckt INA826 INP INN RG2 RG1 VP VN OUT REF
+* Offset voltages of the input stage and of the output stage.
+.param VOSI=0 VOSO=0
+* ---------------------------------------------------------------- inputs
+* bias current 35 nA into each input; common-mode 10 pF, differential 20 pF
+IBP INP VN 35n
+IBN INN VN 35n
+CCP INP VN 10p
+CCN INN VN 10p
+CDI INP INN 20p
+* ---------------------------------------- input-stage error terms (RTI)
+* common-mode 2.99e-7 V/V and supply 1e-7 V/V input-stage terms, split between sides;
+* input-stage voltage noise 18 nV/rtHz (12.7 nV/rtHz per side: 9.84 kohm each)
+BEI ei VN V=VOSI+2.99e-7*(0.5*(V(INP,VN)+V(INN,VN))-0.5*(V(VP,VN)))+1e-7*(V(VP,VN)-30)
+RN1 n1 VN 9.84k
+RN2 n2 VN 9.84k
+BIP1 ip1 VN V=V(INP,VN)+V(ei,VN)+V(n1,VN)
+BIP2 ip2 VN V=V(INN,VN)+V(n2,VN)
+* input amplifiers A1 (+IN side, RG pin 3) and A2 (-IN side, RG pin 2)
+* input-stage nodes are level-shifted in the real part, so their range extends below V-
+XA1 ip1 RG2 VP VN o1 INA826_AMP params: GBW=6e6 SR=10e6 VOH=0.8 VOL=-0.5 ILIM=5m ROUT=10
+XA2 ip2 RG1 VP VN o2 INA826_AMP params: GBW=6e6 SR=10e6 VOH=0.8 VOL=-0.5 ILIM=5m ROUT=10
+RF1 o1 RG2 24.7k
+RF2 o2 RG1 24.7k
+* ------------------------------------------- difference stage (A3, 50 k)
+R1 o2 a3n 50k
+R2 a3n OUT 50k
+R3 o1 a3p0 50k
+R4 a3p0 REF 50k
+* output-stage terms referred to A3 input (noise gain 2): offset, common-mode
+* 1.748e-5 V/V and supply 5.3e-7 V/V (output-referred). Output noise totals 110 nV/rtHz:
+* 89.5 nV/rtHz from the amplifier (121.4 kohm) plus the four 50 kohm resistors.
+RN3 n3 VN 121.4k
+BEO a3p VN V=V(a3p0,VN)+0.5*(VOSO+1.748e-5*(0.5*(V(INP,VN)+V(INN,VN))-0.5*V(VP,VN))+5.3e-7*(V(VP,VN)-30))+V(n3,VN)
+XA3 a3p a3n VP VN OUT INA826_AMP params: GBW=2.02e6 SR=1e6 VOH=0.135 VOL=0.085 ILIM=16m ROUT=10
+* ------------------------------------------------------- supply current
+BIQ VP VN I=200u*0.5*(1+tanh((V(VP,VN)-2.5)/0.1))
+.ends INA826
+
+* Internal amplifier: single-pole integrator (GBW, open-loop gain 1e6), slew limit,
+* soft output-range clamp with anti-windup, current-limited output stage.
+.subckt INA826_AMP INP INN VP VN OUT params: GBW=6e6 SR=1e6 VOH=0.15 VOL=0.1 ILIM=16m ROUT=10
+BI VN a I=1n*SR*tanh(6.283185*GBW*V(INP,INN)/SR)
+CI a VN 1n
+* open-loop gain 1e6, referenced to mid-supply (no spurious supply sensitivity)
+BMID mid VN V=0.5*V(VP,VN)
+RI a mid {1e6/(1n*6.283185*GBW)}
+* anti-windup: pull the integrator back when it leaves the output range
+BCH a VN I=0.5*((V(a,VN)-(V(VP,VN)-VOH))+sqrt((V(a,VN)-(V(VP,VN)-VOH))*(V(a,VN)-(V(VP,VN)-VOH))+1e-6))
+BCL VN a I=0.5*((VOL-V(a,VN))+sqrt((VOL-V(a,VN))*(VOL-V(a,VN))+1e-6))
+* output: command current toward V(a) through ROUT, limited to ILIM; split smoothly
+BIC ic VN V=ILIM*tanh((V(a,VN)-V(OUT,VN))/(ROUT*ILIM))
+BSRC VP OUT I=0.5*(V(ic,VN)+sqrt(V(ic,VN)*V(ic,VN)+1e-14))
+BSNK OUT VN I=0.5*(sqrt(V(ic,VN)*V(ic,VN)+1e-14)-V(ic,VN))
+ROLK OUT VN 1e8
+.ends INA826_AMP

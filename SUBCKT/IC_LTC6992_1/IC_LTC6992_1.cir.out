@@ -1,0 +1,28 @@
+* ic_ltc6992_1 (esim netlist via kicad-cli kicadxml)
+
+.include LTC6992_1_R8.sub
+c1 out 0 5p
+r1 set 0 200k
+r2 out 0 5k
+v1 vdd 0 3.3
+v2 mod 0 0.5
+v3 div 0 0
+x1 mod 0 set div vdd out LTC6992_1_R8
+.tran 0.0000001e-00 0.0021e-00 0e-00
+
+* Control Statements 
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+if $?rawfile
+write
+end
+if $?batchmode
+quit
+end
+.endc
+.end
