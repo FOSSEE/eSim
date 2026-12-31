@@ -1,0 +1,51 @@
+* mc1535 (esim netlist via kicad-cli kicadxml)
+
+.include PNP.lib
+.include NPN.lib
+q1 net__q1_c net__q1_b output1 Q2N2222
+q2 vcc outputlag1 net__q2_e Q2N2222
+q3 outputlag1 inputlag1_2nd net__q3_e Q2N2222
+q4 vcc inputlag1 net__q3_e Q2N2222
+q5 inputlag1 noninv1 net__q5_e Q2N2222
+q6 inputlag1_2nd inv1 net__q5_e Q2N2222
+q7 net__q1_b net__q2_e net__q1_c Q2N2907A
+q8 net__q5_e net__q8_b net__q8_e Q2N2222
+q9 net__q10_e net__q9_b net__q9_e Q2N2222
+q10 inputlag2_2nd inv2 net__q10_e Q2N2222
+q11 inputlag2 noninv2 net__q10_e Q2N2222
+q12 vcc inputlag2 net__q12_e Q2N2222
+q13 outputlag2 inputlag2_2nd net__q12_e Q2N2222
+q14 net__q14_c net__q14_b output2 Q2N2222
+q15 net__q14_b net__q15_b net__q14_c Q2N2907A
+q16 vcc outputlag2 net__q15_b Q2N2222
+r1 net__q1_c vcc 400
+r2 outputlag1 vcc 3.8k
+r3 inputlag1 vcc 6.7k
+r4 inputlag1_2nd vcc 6.7k
+r5 net__q8_b net__q3_e 9.1k
+r6 vee net__q8_e 3.3k
+r7 net__q9_e vee 3.3k
+r8 vee net__q8_b 5.5k
+r9 net__q9_b vee 5.5k
+r10 net__q12_e net__q9_b 9.1k
+r11 vcc outputlag2 3.8k
+r12 vcc inputlag2_2nd 6.7k
+r13 vcc inputlag2 6.7k
+r14 vee output1 2k
+r15 output2 vee 2k
+r16 vcc net__q14_c 400
+r17 vee net__q2_e 15k
+r18 net__q15_b vee 15k
+* u1 output1 outputlag1 inputlag1 inputlag1_2nd noninv1 inv1 vee inv2 noninv2 inputlag2 inputlag2_2nd outputlag2 output2 vcc port
+.tran 0e-00 0e-00 0e-00
+
+* Control Statements 
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+.endc
+.end

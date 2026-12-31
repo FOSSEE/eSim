@@ -1,0 +1,49 @@
+* ca3079 (esim netlist via kicad-cli kicadxml)
+
+.include PNP.lib
+.include NPN.lib
+.include ZenerD1N750.lib
+.include D.lib
+d1 5 net__d1_k 1N4148
+d2 net__d1_k 2 1N4148
+d3 5 net__d3_k D1N750
+d4 7 net__d3_k D1N750
+d5 net__d5_a net__d5_k 1N4148
+d6 net__d5_k net__d6_k 1N4148
+d7 net__d5_a 7 1N4148
+d8 7 net__d6_k 1N4148
+d9 net__d9_a net__d10_a 1N4148
+d10 net__d10_a net__d10_k 1N4148
+d11 net__d11_a net__d11_k 1N4148
+q1 net__d9_a net__d6_k net__d5_a Q2N2222
+q2 net__d11_a net__d10_k 7 Q2N2222
+q3 net__q3_c net__q3_b net__d6_k Q2N2222
+q4 net__q3_b 13 net__q3_c Q2N2907A
+q5 net__q5_c 9 net__q3_c Q2N2907A
+q6 net__q3_c net__q5_c 8 Q2N2222
+q7 net__q7_c net__d11_k 7 Q2N2222
+q8 net__q8_c net__q7_c net__q8_e Q2N2222
+q9 net__q8_c net__q8_e 4 Q2N2222
+r1 net__d5_a net__d6_k 40k
+r2 net__d9_a 2 27k
+r3 net__d11_a 2 10k
+r4 10 2 10k
+r5 7 11 9.6k
+r6 3 2 15
+r7 net__q8_c 3 25
+r8 net__q7_c 2 15k
+r9 5 net__d5_k 5k
+r10 net__q3_c 2 12k
+* u1 unconnected__u1_pad1 2 3 4 5 unconnected__u1_pad6 7 8 9 10 11 unconnected__u1_pad12 13 unconnected__u1_pad14 port
+.tran 0e-00 0e-00 0e-00
+
+* Control Statements 
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+.endc
+.end

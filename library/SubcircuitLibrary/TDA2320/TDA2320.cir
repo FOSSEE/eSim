@@ -1,0 +1,70 @@
+* TDA2320 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+c1 net__q12_c net__q13_c 100p
+c2 gnd net__q18_e 10p
+c3 gnd net__q28_e 10p
+c4 net__q30_c net__q33_c 100p
+d1 net__d1_a net__d1_k eSim_Diode
+d2 net__d2_a net__d2_k eSim_Diode
+d3 net__d3_a net__d3_k eSim_Diode
+d4 net__d4_a net__d4_k eSim_Diode
+i1 vcc net__q19_b 100u
+i2 vcc net__q21_b 100u
+q1 vcc net__d1_a net__q1_e eSim_NPN
+q2 net__q2_c net__d2_a net__q2_e eSim_PNP
+q3 net__q11_e net__d2_a net__q3_e eSim_PNP
+q4 net__q4_c net__d2_a net__q4_e eSim_PNP
+q5 net__d1_a net__d2_a net__q5_e eSim_PNP
+q6 net__d1_a net__q1_e output1 eSim_NPN
+q7 net__q13_c net__d2_k net__q4_c eSim_PNP
+q8 gnd net__q2_c net__d2_k eSim_PNP
+q9 net__q2_c net__q19_b net__q10_c eSim_NPN
+q10 net__q10_c net__q10_b gnd eSim_NPN
+q11 net__q11_c invinp1 net__q11_e eSim_PNP
+q12 net__q12_c noninvinp1 net__q11_e eSim_PNP
+q13 net__q13_c net__q12_c gnd eSim_NPN
+q14 net__q12_c net__q11_c net__q14_e eSim_NPN
+q15 net__q11_c net__q15_b output1 eSim_PNP
+q16 gnd net__q13_c net__q15_b eSim_PNP
+q17 gnd net__q13_c net__d1_k eSim_PNP
+q18 net__q11_c net__q11_c net__q18_e Q2N2222
+q19 net__q19_b net__q19_b net__q10_b Q2N2222
+q20 net__q10_b net__q10_b gnd Q2N2222
+q21 net__q21_b net__q21_b net__q21_e Q2N2222
+q22 net__q21_e net__q21_e gnd Q2N2222
+q23 net__q23_c net__q21_b net__q23_e eSim_NPN
+q24 net__q23_e net__q21_e gnd eSim_NPN
+q25 net__q23_c net__d3_a net__q25_e eSim_PNP
+q26 gnd net__q23_c net__d3_k eSim_PNP
+q27 net__q27_c invinp2 net__q27_e eSim_PNP
+q28 net__q27_c net__q27_c net__q28_e Q2N2222
+q29 net__q27_e net__d3_a net__q29_e eSim_PNP
+q30 net__q30_c net__q27_c net__q30_e eSim_NPN
+q31 net__q30_c noninvinp2 net__q27_e eSim_PNP
+q32 net__q32_c net__d3_a net__q32_e eSim_PNP
+q33 net__q33_c net__d3_k net__q32_c eSim_PNP
+q34 net__q33_c net__q30_c gnd eSim_NPN
+q35 net__d4_a net__d3_a net__q35_e eSim_PNP
+q36 gnd net__q33_c net__d4_k eSim_PNP
+q37 net__d4_a net__q37_b output2 eSim_NPN
+q38 gnd net__q33_c net__q38_e eSim_PNP
+q39 vcc net__d4_a net__q37_b eSim_NPN
+q40 net__q27_c net__q38_e output2 eSim_PNP
+r1 net__q2_e vcc 1k
+r2 net__q3_e vcc 1k
+r3 net__q4_e vcc 1k
+r4 net__q5_e vcc 1k
+r5 net__q1_e output1 100
+r6 gnd net__q14_e 2.2k
+r7 gnd net__q18_e 2.2k
+r8 net__q15_b output1 10k
+r9 net__q25_e vcc 1k
+r10 gnd net__q28_e 2.2k
+r11 net__q29_e vcc 1k
+r12 gnd net__q30_e 2.2k
+r13 net__q32_e vcc 1k
+r14 net__q35_e vcc 1k
+r15 net__q38_e output2 10k
+r16 net__q37_b output2 100
+u1 output1 invinp1 noninvinp1 gnd noninvinp2 invinp2 output2 vcc PORT
+.end

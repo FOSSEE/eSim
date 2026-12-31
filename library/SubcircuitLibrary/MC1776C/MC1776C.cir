@@ -1,0 +1,38 @@
+* MC1776C (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+c1 net__q17_b net__q12_b 300p
+q1 net__q1_b net__q1_b vcc eSim_PNP
+q2 net__q2_c net__q1_b vcc eSim_PNP
+q3 net__q15_b iset vcc eSim_PNP
+q4 iset iset vcc eSim_PNP
+q5 unconnected__q5_c_pad1 iset vcc eSim_PNP
+q6 net__q16_b iset vcc eSim_PNP
+q7 net__q12_b iset vcc eSim_PNP
+q8 vcc net__q12_c net__q8_e eSim_NPN
+q9 net__q12_c net__q8_e net__q9_e eSim_NPN
+q10 net__q10_c net__q10_b net__q10_e eSim_PNP
+q11 vee net__q10_c net__q10_b eSim_PNP
+q12 net__q12_c net__q12_b net__q12_e eSim_NPN
+q13 net__q10_c net__q10_c net__q12_e eSim_PNP
+q14 net__q10_c net__q14_b vee eSim_NPN
+q15 net__q14_b net__q15_b vee eSim_NPN
+q16 net__q16_b net__q16_b net__q14_b eSim_NPN
+q17 vee net__q17_b net__q16_b eSim_PNP
+q18 net__q1_b invert net__q18_e eSim_NPN
+q19 net__q1_b noninvert net__q19_e eSim_NPN
+q20 net__q17_b net__q2_c net__q18_e eSim_PNP
+q21 net__q21_c net__q2_c net__q19_e eSim_PNP
+q22 net__q15_b net__q15_b vee eSim_NPN
+q23 net__q2_c net__q15_b vee eSim_NPN
+q24 net__q17_b net__q21_c offset_null_1 eSim_NPN
+q25 net__q21_c net__q21_c offset_null_2 eSim_NPN
+r1 net__r1_pad1 net__q9_e 100
+r2 output net__r1_pad1 100
+r3 net__q10_e net__r1_pad1 100
+r4 net__q10_b net__q10_e 50
+r5 net__q12_c net__q12_b 2k
+r6 vee offset_null_1 10k
+r7 vee offset_null_2 10k
+r8 net__q9_e net__q8_e 50
+u1 offset_null_1 invert noninvert vee offset_null_2 output vcc iset PORT
+.end

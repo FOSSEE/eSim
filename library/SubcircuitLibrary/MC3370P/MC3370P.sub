@@ -1,0 +1,30 @@
+* Subcircuit MC3370P
+.subckt MC3370P v_ee output v_ac gnd collector reference input_1 input_2 
+* mc3370p (esim netlist via kicad-cli kicadxml)
+.include D.lib
+.include ZenerD1N750.lib
+.include PNP.lib
+.include NPN.lib
+d1 gnd net__d1_k 1N4148
+d2 net__d2_a net__d1_k 1N4148
+d3 net__d3_a gnd 1N4148
+d4 net__d3_a net__d2_a 1N4148
+d5 v_ac net__d2_a D1N750
+d6 v_ee v_ac 1N4148
+d7 net__d7_a input_1 1N4148
+d8 net__d7_a input_2 1N4148
+q1 net__q1_c net__d3_a net__d1_k Q2N2907A
+q2 net__q2_c net__q2_b v_ee Q2N2222
+q3 net__q2_c net__d7_a net__q2_b Q2N2222
+q4 net__d7_a net__q4_b v_ee Q2N2222
+q5 net__d3_a input_1 net__q5_e Q2N2222
+q6 net__d3_a input_2 net__q5_e Q2N2222
+q7 collector reference net__q5_e Q2N2222
+r1 net__d3_a net__d1_k 4k
+r2 v_ac net__d2_a 8k
+r3 net__q2_c output 80
+r4 net__q4_b net__q1_c 20k
+r5 net__d7_a net__q5_e 8k
+* Control Statements
+
+.ends MC3370P

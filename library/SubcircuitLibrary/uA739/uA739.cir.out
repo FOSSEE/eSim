@@ -1,0 +1,53 @@
+* ua739 (esim netlist via kicad-cli kicadxml)
+
+.include NPN.lib
+.include D.lib
+.include PNP.lib
+d1 vplus net__d1_k 1N4148
+d2 net__d1_k net__d2_k 1N4148
+d3 net__d2_k net__d3_k 1N4148
+d4 net__d3_k net__d4_k 1N4148
+d5 net__d5_a net__d5_k 1N4148
+d6 net__d5_k vminus 1N4148
+q1 output_b output_lag_b net__q1_e Q2N2907A
+q2 output_lag_b input_lag_b_2 net__q2_e Q2N2222
+q3 net__q2_e net__d5_a net__q3_e Q2N2222
+q4 vplus input_lag_b_1 net__q2_e Q2N2222
+q5 input_lag_b_2 invinp_b net__q5_e Q2N2222
+q6 input_lag_b_1 noninvinp_b net__q5_e Q2N2222
+q7 net__q5_e net__d5_a net__q7_e Q2N2222
+q8 input_lag_a_2 noninvinp_a net__q10_c Q2N2222
+q9 input_lag_a_1 invinp_a net__q10_c Q2N2222
+q10 net__q10_c net__d5_a net__q10_e Q2N2222
+q11 vplus input_lag_a_2 net__q11_e Q2N2222
+q12 output_lag_a input_lag_a_1 net__q11_e Q2N2222
+q13 net__q11_e net__d5_a net__q13_e Q2N2222
+q14 output_a output_lag_a net__q14_e Q2N2907A
+r1 vminus net__q3_e 1.7k
+r2 input_lag_b_2 net__d4_k 10k
+r3 vminus net__q7_e 3k
+r4 net__d5_a net__d4_k 15k
+r5 input_lag_a_1 net__d4_k 10k
+r6 input_lag_a_2 net__d4_k 10k
+r7 vminus net__q13_e 1.7k
+r8 net__q14_e vplus 200
+r9 output_lag_b vplus 9k
+r10 net__q1_e vplus 200
+r11 vminus net__q10_e 3k
+r12 vminus output_b 5k
+r13 vminus output_a 5k
+r14 output_lag_a vplus 9k
+r15 input_lag_b_1 net__d4_k 10k
+* u1 output_a output_lag_a input_lag_a_1 input_lag_a_2 noninvinp_a invinp_a vminus invinp_b noninvinp_b input_lag_b_1 input_lag_b_2 output_lag_b output_b vplus port
+.tran 0e-00 0e-00 0e-00
+
+* Control Statements 
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+.endc
+.end

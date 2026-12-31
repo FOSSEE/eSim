@@ -1,0 +1,84 @@
+* tda2320 (esim netlist via kicad-cli kicadxml)
+
+.include D.lib
+.include PNP.lib
+.include NPN.lib
+c1 net__q12_c net__q13_c 100p
+c2 gnd net__q18_e 10p
+c3 gnd net__q28_e 10p
+c4 net__q30_c net__q33_c 100p
+d1 net__d1_a net__d1_k 1N4148
+d2 net__d2_a net__d2_k 1N4148
+d3 net__d3_a net__d3_k 1N4148
+d4 net__d4_a net__d4_k 1N4148
+i1 vcc net__q19_b 100u
+i2 vcc net__q21_b 100u
+q1 vcc net__d1_a net__q1_e Q2N2222
+q2 net__q2_c net__d2_a net__q2_e Q2N2907A
+q3 net__q11_e net__d2_a net__q3_e Q2N2907A
+q4 net__q4_c net__d2_a net__q4_e Q2N2907A
+q5 net__d1_a net__d2_a net__q5_e Q2N2907A
+q6 net__d1_a net__q1_e output1 Q2N2222
+q7 net__q13_c net__d2_k net__q4_c Q2N2907A
+q8 gnd net__q2_c net__d2_k Q2N2907A
+q9 net__q2_c net__q19_b net__q10_c Q2N2222
+q10 net__q10_c net__q10_b gnd Q2N2222
+q11 net__q11_c invinp1 net__q11_e Q2N2907A
+q12 net__q12_c noninvinp1 net__q11_e Q2N2907A
+q13 net__q13_c net__q12_c gnd Q2N2222
+q14 net__q12_c net__q11_c net__q14_e Q2N2222
+q15 net__q11_c net__q15_b output1 Q2N2907A
+q16 gnd net__q13_c net__q15_b Q2N2907A
+q17 gnd net__q13_c net__d1_k Q2N2907A
+q18 net__q11_c net__q11_c net__q18_e Q2N2222
+q19 net__q19_b net__q19_b net__q10_b Q2N2222
+q20 net__q10_b net__q10_b gnd Q2N2222
+q21 net__q21_b net__q21_b net__q21_e Q2N2222
+q22 net__q21_e net__q21_e gnd Q2N2222
+q23 net__q23_c net__q21_b net__q23_e Q2N2222
+q24 net__q23_e net__q21_e gnd Q2N2222
+q25 net__q23_c net__d3_a net__q25_e Q2N2907A
+q26 gnd net__q23_c net__d3_k Q2N2907A
+q27 net__q27_c invinp2 net__q27_e Q2N2907A
+q28 net__q27_c net__q27_c net__q28_e Q2N2222
+q29 net__q27_e net__d3_a net__q29_e Q2N2907A
+q30 net__q30_c net__q27_c net__q30_e Q2N2222
+q31 net__q30_c noninvinp2 net__q27_e Q2N2907A
+q32 net__q32_c net__d3_a net__q32_e Q2N2907A
+q33 net__q33_c net__d3_k net__q32_c Q2N2907A
+q34 net__q33_c net__q30_c gnd Q2N2222
+q35 net__d4_a net__d3_a net__q35_e Q2N2907A
+q36 gnd net__q33_c net__d4_k Q2N2907A
+q37 net__d4_a net__q37_b output2 Q2N2222
+q38 gnd net__q33_c net__q38_e Q2N2907A
+q39 vcc net__d4_a net__q37_b Q2N2222
+q40 net__q27_c net__q38_e output2 Q2N2907A
+r1 net__q2_e vcc 1k
+r2 net__q3_e vcc 1k
+r3 net__q4_e vcc 1k
+r4 net__q5_e vcc 1k
+r5 net__q1_e output1 100
+r6 gnd net__q14_e 2.2k
+r7 gnd net__q18_e 2.2k
+r8 net__q15_b output1 10k
+r9 net__q25_e vcc 1k
+r10 gnd net__q28_e 2.2k
+r11 net__q29_e vcc 1k
+r12 gnd net__q30_e 2.2k
+r13 net__q32_e vcc 1k
+r14 net__q35_e vcc 1k
+r15 net__q38_e output2 10k
+r16 net__q37_b output2 100
+* u1 output1 invinp1 noninvinp1 gnd noninvinp2 invinp2 output2 vcc port
+.tran 0e-00 0e-00 0e-00
+
+* Control Statements 
+.control
+set width=1000
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+set filetype=ascii
+write plot_data.raw
+.endc
+.end

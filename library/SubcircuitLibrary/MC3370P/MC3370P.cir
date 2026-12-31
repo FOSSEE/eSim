@@ -1,0 +1,24 @@
+* MC3370P (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+d1 gnd net__d1_k eSim_Diode
+d2 net__d2_a net__d1_k eSim_Diode
+d3 net__d3_a gnd eSim_Diode
+d4 net__d3_a net__d2_a eSim_Diode
+d5 v_ac net__d2_a eSim_Diode
+d6 v_ee v_ac eSim_Diode
+d7 net__d7_a input_1 eSim_Diode
+d8 net__d7_a input_2 eSim_Diode
+q1 net__q1_c net__d3_a net__d1_k eSim_PNP
+q2 net__q2_c net__q2_b v_ee eSim_NPN
+q3 net__q2_c net__d7_a net__q2_b eSim_NPN
+q4 net__d7_a net__q4_b v_ee eSim_NPN
+q5 net__d3_a input_1 net__q5_e eSim_NPN
+q6 net__d3_a input_2 net__q5_e eSim_NPN
+q7 collector reference net__q5_e eSim_NPN
+r1 net__d3_a net__d1_k 4k
+r2 v_ac net__d2_a 8k
+r3 net__q2_c output 80
+r4 net__q4_b net__q1_c 20k
+r5 net__d7_a net__q5_e 8k
+u1 v_ee output v_ac gnd collector reference input_1 input_2 PORT
+.end

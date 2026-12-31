@@ -1,0 +1,55 @@
+* Subcircuit uA727
+.subckt uA727 vaplus input_2 inp_1 freq_comp_2 vminus temp_adj vhplus out_2 out_1 freq_comp_1 
+* ua727 (esim netlist via kicad-cli kicadxml)
+.include ZenerD1N750.lib
+.include PNP.lib
+.include NPN.lib
+d1 net__d1_a net__d1_k D1N750
+d2 vminus net__d2_k D1N750
+q1 vhplus temp_adj net__d1_k Q2N2222
+q2 vhplus net__d1_a net__q2_e Q2N2222
+q3 temp_adj net__q2_e vminus Q2N2222
+q4 temp_adj net__q4_b net__q4_e Q2N2222
+q5 net__q4_e net__q4_e net__q5_e Q2N2222
+q6 net__q6_c net__q16_b net__q6_e Q2N2222
+q7 net__q12_b net__q16_b net__q7_e Q2N2222
+q8 vaplus input_2 net__q12_b Q2N2222
+q9 vaplus vaplus net__q9_e Q2N2222
+q10 net__q10_c net__q10_b net__q10_e Q2N2907A
+q11 net__q10_e net__q10_c net__q11_e Q2N2222
+q12 net__q10_b net__q12_b net__q12_e Q2N2222
+q13 net__q13_c net__q13_b net__q13_e Q2N2907A
+q14 net__q13_e net__q13_c net__q14_e Q2N2222
+q15 vaplus net__q14_e out_1 Q2N2222
+q16 out_1 net__q16_b net__q16_e Q2N2222
+q17 net__q13_b net__q17_b net__q12_e Q2N2222
+q18 vaplus inp_1 net__q17_b Q2N2222
+q19 vaplus net__q11_e out_2 Q2N2222
+q20 out_2 net__q16_b net__q20_e Q2N2222
+q21 net__q12_e net__q16_b net__q21_e Q2N2222
+q22 net__q17_b net__q16_b net__q22_e Q2N2222
+r1 vminus net__q2_e 10k
+r2 vminus net__d1_a 2.4k
+r3 net__d2_k net__q4_b 21k
+r4 net__d1_k net__d2_k 1k
+r5 net__q4_b net__q16_b 4.8k
+r6 net__q5_e net__q6_c 2k
+r7 net__q6_e vminus 1.5k
+r8 vaplus net__q10_e 3k
+r9 net__q9_e net__q10_b 60k
+r10 net__q10_b freq_comp_2 300k
+r11 vaplus net__q13_e 3k
+r12 net__q13_c net__q14_e 60k
+r13 net__q9_e net__q13_b 60k
+r14 freq_comp_1 net__q13_b 300
+r15 net__q11_e net__q10_c 60k
+r16 net__q14_e net__d2_k 10k
+r17 net__q7_e vminus 120k
+r18 net__q20_e vminus 15k
+r19 net__q21_e vminus 15k
+r20 net__q16_e vminus 15k
+r21 net__q22_e vminus 120k
+r22 net__d2_k net__q11_e 10k
+* Control Statements
+
+.ends uA727
