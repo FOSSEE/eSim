@@ -15,6 +15,11 @@ import pytest
 
 from maker import CosimConfig, ToolchainCheck
 
+# The fake tools below are '#!/bin/sh' scripts, which Windows cannot
+# execute, so tests that run them only make sense on POSIX.
+posix_only = pytest.mark.skipif(
+    os.name == "nt", reason="fake tools are POSIX shell scripts")
+
 
 def _make_tool(dirpath, name, output="tool version 1.0"):
     """Create a fake executable that answers any invocation with `output`."""
@@ -92,6 +97,7 @@ def _full_linux_tree(home):
     return nghdl_home, toolbin
 
 
+@posix_only
 class TestHealthyTree:
     def test_all_green(self, fake_env, monkeypatch):
         _, toolbin = _full_linux_tree(fake_env)
@@ -139,6 +145,7 @@ class TestEmptySystem:
         assert "MISSING" in text
 
 
+@posix_only
 class TestGhdlBackendTrap:
     def test_mcode_backend_rejected(self, fake_env, monkeypatch):
         toolbin = os.path.join(str(fake_env), "usrbin")
@@ -158,6 +165,7 @@ class TestGhdlBackendTrap:
         assert "llvm" in check.detail
 
 
+@posix_only
 class TestLibvvpGate:
     def test_iverilog_without_libvvp_fails_dcosim_only(self, fake_env,
                                                        monkeypatch):
@@ -229,6 +237,7 @@ class TestWindowsBranches:
 
 
 class TestRequireGate:
+    @posix_only
     def test_require_true_when_ok(self, fake_env, monkeypatch):
         _, toolbin = _full_linux_tree(fake_env)
         monkeypatch.setenv("PATH", toolbin)
