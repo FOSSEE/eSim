@@ -1,0 +1,54 @@
+* Subcircuit HEF4001B
+.subckt HEF4001B 1a 1b 1y 2a 2b 2y 3a 3b 3y 4a 4b 4y 
+* HEF4001B (esim netlist via kicad-cli kicadxml)
+* u1 1a 1b net__u1_out d_nor
+* u2 net__u1_out net__u2_pad2 d_inverter
+* u3 net__u2_pad2 1y d_inverter
+* u4 2a 2b net__u4_out d_nor
+* u5 net__u4_out net__u5_pad2 d_inverter
+* u6 net__u5_pad2 2y d_inverter
+* u7 3a 3b net__u7_out d_nor
+* u8 net__u7_out net__u8_pad2 d_inverter
+* u9 net__u8_pad2 3y d_inverter
+* u10 4a 4b net__u10_out d_nor
+* u11 net__u10_out net__u11_pad2 d_inverter
+* u12 net__u11_pad2 4y d_inverter
+a1 [1a 1b ] net__u1_out u1
+a2 net__u1_out net__u2_pad2 u2
+a3 net__u2_pad2 1y u3
+a4 [2a 2b ] net__u4_out u4
+a5 net__u4_out net__u5_pad2 u5
+a6 net__u5_pad2 2y u6
+a7 [3a 3b ] net__u7_out u7
+a8 net__u7_out net__u8_pad2 u8
+a9 net__u8_pad2 3y u9
+a10 [4a 4b ] net__u10_out u10
+a11 net__u10_out net__u11_pad2 u11
+a12 net__u11_pad2 4y u12
+* Schematic Name:                             d_nor, Ngspice Name: d_nor
+.model u1 d_nor(rise_delay=1e-9 fall_delay=1e-9 input_load=1e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u2 d_inverter(rise_delay=1e-9 fall_delay=1e-9 input_load=1e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u3 d_inverter(rise_delay=1e-9 fall_delay=1e-9 input_load=1e-12 )
+* Schematic Name:                             d_nor, Ngspice Name: d_nor
+.model u4 d_nor(rise_delay=1e-9 fall_delay=1e-9 input_load=1e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u5 d_inverter(rise_delay=1e-9 fall_delay=1e-9 input_load=1e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u6 d_inverter(rise_delay=1e-9 fall_delay=1e-9 input_load=1e-12 )
+* Schematic Name:                             d_nor, Ngspice Name: d_nor
+.model u7 d_nor(rise_delay=1e-9 fall_delay=1e-9 input_load=1e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u8 d_inverter(rise_delay=1e-9 fall_delay=1e-9 input_load=1e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u9 d_inverter(rise_delay=1e-9 fall_delay=1e-9 input_load=1e-12 )
+* Schematic Name:                             d_nor, Ngspice Name: d_nor
+.model u10 d_nor(rise_delay=1e-9 fall_delay=1e-9 input_load=1e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u11 d_inverter(rise_delay=1e-9 fall_delay=1e-9 input_load=1e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u12 d_inverter(rise_delay=1e-9 fall_delay=1e-9 input_load=1e-12 )
+* Control Statements
+
+.ends HEF4001B

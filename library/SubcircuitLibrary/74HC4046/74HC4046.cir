@@ -1,0 +1,100 @@
+* 74HC4046 (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+m1 n_r1 g2 vcc vcc mosfet_p
+m2 n_r2 g1 vcc vcc mosfet_p
+m3 i1 g1 vcc vcc mosfet_p
+m4 i1 g2 vcc vcc mosfet_p
+m5 c1a net__m5_g 0 0 eSim_MOS_N
+m6 c1a net__m5_g i3 vcc eSim_MOS_P
+m7 i1 i1 0 0 mosfet_n
+m8 net__m12_g i1 0 0 mosfet_n
+m9 net__m12_g net__m12_g vcc vcc mosfet_p
+m10 c1b net__m10_g i3 vcc eSim_MOS_P
+m11 c1b net__m10_g 0 0 eSim_MOS_N
+m12 i3 net__m12_g vcc vcc mosfet_p
+m13 pc2_out net__m13_g 0 0 eSim_MOS_N
+m14 pc2_out net__m14_g vcc vcc eSim_MOS_P
+r1 vcc vref 10k
+r2 vref 0 10k
+r3 0 pc2_out 100meg
+u1 inh net__u1_out1 adc_bridge_1
+u2 net__u1_out1 net__u2_pad2 d_inverter
+u3 net__u19_in2 net__u3_in2 net__u3_out d_or
+u4 net__u2_pad2 net__u19_in2 d_inverter
+u5 net__u18_out net__u3_out net__u18_in1 d_nor
+u6 net__u18_in1 net__u7_in1 d_inverter
+u7 net__u7_in1 net__m5_g dac_bridge_1
+u8 net__u8_in1 net__u8_out1 adc_bridge_1
+u9 net__u8_out1 net__u3_in2 d_inverter
+u10 net__u10_in1 net__u10_out1 adc_bridge_1
+u11 net__u10_out1 net__u19_in1 d_inverter
+u12 net__u12_in1 net__m10_g dac_bridge_1
+u13 net__u18_out net__u12_in1 d_inverter
+u14 net__u14_pad1 vco_dig d_inverter
+u15 net__u15_pad1 net__u14_pad1 d_inverter
+u16 net__u18_out net__u15_pad1 d_inverter
+u17 pc1_dig pc1_out dac_bridge_1
+u18 net__u18_in1 net__u18_in2 net__u18_out d_nor
+u19 net__u19_in1 net__u19_in2 net__u18_in2 d_or
+u20 sig_in net__u20_out1 adc_bridge_1
+u21 net__u20_out1 net__u21_pad2 d_inverter
+u22 net__u77_out1 net__u22_pad2 d_inverter
+u23 net__u21_pad2 net__u23_pad2 d_inverter
+u24 net__u22_pad2 net__u24_pad2 d_inverter
+u25 net__u23_pad2 net__u25_pad2 d_inverter
+u26 net__u24_pad2 net__u26_pad2 d_inverter
+u27 net__u25_pad2 net__u27_pad2 d_inverter
+u28 net__u26_pad2 net__u28_pad2 d_inverter
+u29 net__u27_pad2 net__u33_in2 d_inverter
+u30 net__u28_pad2 net__u34_in1 d_inverter
+u31 net__u31_in1 net__u31_in2 net__u31_out d_and
+u32 net__u31_in1 net__u32_in2 net__u32_out d_and
+u33 net__u33_in1 net__u33_in2 net__u33_out d_nand
+u34 net__u34_in1 net__u34_in2 net__u34_out d_nand
+u35 net__u35_pad1 net__u31_in1 d_inverter
+u36 net__u33_in2 net__u36_in2 net__u36_out d_nand
+u37 net__u36_out net__u31_out net__u36_in2 d_nand
+u38 net__u32_out net__u38_in2 net__u38_out d_nand
+u39 net__u38_out net__u34_in1 net__u38_in2 d_nand
+u40 net__u45_out net__u35_pad1 d_inverter
+u41 net__u33_out net__u41_in2 net__u41_out d_nand
+u42 net__u41_out net__u34_out net__u41_in2 d_nand
+u43 net__u31_in1 net__u32_in2 net__u43_out d_nand
+u44 net__u43_out net__u38_in2 net__u32_in2 d_nand
+u45 net__u45_in1 net__u45_in2 net__u45_out d_nand
+u46 net__u36_out net__u46_in2 net__u31_in2 d_nand
+u47 net__u31_in2 net__u31_in1 net__u46_in2 d_nand
+u48 net__u36_out net__u31_in2 net__u45_in2 d_and
+u49 net__u32_in2 net__u38_in2 net__u45_in1 d_and
+u50 net__u33_out net__u41_out net__u50_out d_nand
+u51 net__u41_in2 net__u34_out net__u51_out d_nand
+u52 net__u27_pad2 net__u52_pad2 d_inverter
+u53 net__u28_pad2 net__u53_pad2 d_inverter
+u54 net__u52_pad2 net__u58_in1 d_inverter
+u55 net__u53_pad2 net__u58_in2 d_inverter
+u56 net__u50_out net__u33_in1 net__u34_in2 d_nand
+u57 net__u34_in2 net__u51_out net__u33_in1 d_nand
+u58 net__u58_in1 net__u58_in2 net__u58_out d_nand
+u59 net__u34_in1 net__u33_in2 net__u59_out d_nand
+u60 net__u36_in2 net__u60_pad2 d_inverter
+u61 net__u34_in2 net__u61_pad2 d_inverter
+u62 net__u38_out net__u68_in1 d_inverter
+u63 net__u38_out net__u36_in2 net__u63_out d_nand
+u64 net__u60_pad2 net__u69_in1 d_inverter
+u65 net__u59_out net__u58_out net__u65_out d_nand
+u66 net__u61_pad2 pc3_dig d_inverter
+u67 net__u63_out pcp_dig d_inverter
+u68 net__u68_in1 net__m13_g dac_bridge_1
+u69 net__u69_in1 net__m14_g dac_bridge_1
+u70 net__u65_out pc1_dig d_inverter
+u71 pc3_dig pc3_out dac_bridge_1
+u72 pcp_dig pcp_out dac_bridge_1
+u73 pcp_out pc1_out comp_in vco_out inh c1a c1b gnd vcoin demod_out n_r1 n_r2 pc2_out sig_in pc3_out vcc vee PORT
+u75 vco_dig vco_out dac_bridge_1
+u77 comp_in net__u77_out1 adc_bridge_1
+x1 unconnected__x1_off_null_pad1 vcoin n_r1 vee unconnected__x1_off_null_pad5 g2 vcc unconnected__x1_nc_pad8 lm_741
+x2 unconnected__x2_off_null_pad1 vref n_r2 vee unconnected__x2_off_null_pad5 g1 vcc unconnected__x2_nc_pad8 lm_741
+x3 unconnected__x3_off_null_pad1 demod_out vcoin vee unconnected__x3_off_null_pad5 demod_out vcc unconnected__x3_nc_pad8 lm_741
+x4 unconnected__x4_off_null_pad1 c1a vref vee unconnected__x4_off_null_pad5 net__u8_in1 vcc unconnected__x4_nc_pad8 lm_741
+x5 unconnected__x5_off_null_pad1 c1b vref vee unconnected__x5_off_null_pad5 net__u10_in1 vcc unconnected__x5_nc_pad8 lm_741
+.end

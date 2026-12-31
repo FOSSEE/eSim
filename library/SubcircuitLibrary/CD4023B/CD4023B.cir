@@ -1,0 +1,34 @@
+* CD4023B (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+m1 net__m1_d a vdd vdd eSim_MOS_P
+m2 net__m1_d b vdd vdd eSim_MOS_P
+m3 net__m1_d c vdd vdd eSim_MOS_P
+m4 net__m1_d a net__m4_s vss eSim_MOS_N
+m5 net__m4_s b net__m5_s vss eSim_MOS_N
+m6 net__m5_s c vss vss eSim_MOS_N
+m7 net__m10_g net__m1_d vdd vdd eSim_MOS_P
+m8 j net__m10_g vdd vdd eSim_MOS_P
+m9 net__m10_g net__m1_d vss vss eSim_MOS_N
+m10 j net__m10_g vss vss eSim_MOS_N
+m11 net__m11_d d vdd vdd eSim_MOS_P
+m12 net__m11_d d net__m12_s vss eSim_MOS_N
+m13 net__m12_s e net__m13_s vss eSim_MOS_N
+m14 net__m13_s f vss vss eSim_MOS_N
+m15 net__m11_d e vdd vdd eSim_MOS_P
+m16 net__m11_d f vdd vdd eSim_MOS_P
+m17 net__m17_d net__m11_d vss vss eSim_MOS_N
+m18 net__m17_d net__m11_d vdd vdd eSim_MOS_P
+m19 k net__m17_d vss vss eSim_MOS_N
+m20 k net__m17_d vdd vdd eSim_MOS_P
+m21 net__m21_d g vdd vdd eSim_MOS_P
+m22 net__m21_d g net__m22_s vss eSim_MOS_N
+m23 net__m22_s h net__m23_s vss eSim_MOS_N
+m24 net__m23_s i vss vss eSim_MOS_N
+m25 net__m21_d h vdd vdd eSim_MOS_P
+m26 net__m21_d i vdd vdd eSim_MOS_P
+m27 net__m27_d net__m21_d vss vss eSim_MOS_N
+m28 net__m27_d net__m21_d vdd vdd eSim_MOS_P
+m29 l net__m27_d vss vss eSim_MOS_N
+m30 l net__m27_d vdd vdd eSim_MOS_P
+u1 a b d e f k vss c j l i h g vdd PORT
+.end

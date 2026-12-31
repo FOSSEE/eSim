@@ -1,0 +1,203 @@
+* Subcircuit 74HC163
+.subckt 74HC163 mrbar cp d0 d1 d2 d3 cep gnd pebar cet q3 q2 q1 q0 tc vcc 
+* 74HC163 (esim netlist via kicad-cli kicadxml)
+r1 gnd vcc 1meg
+* u1 d0 net__u27_in2 d_inverter
+* u2 cet net__u2_out d_buffer
+* u3 d1 net__u24_in2 d_inverter
+* u4 d2 net__u21_in2 d_inverter
+* u5 d3 net__u18_in2 d_inverter
+* u6 cep net__u6_out d_buffer
+* u7 net__u2_out net__u6_out u7 d_nand
+* u8 u7 net__u13_in2 d_inverter
+* u9 u7 ndout0 net__u12_in2 d_nor
+* u10 net__u10_in1 ndout0 net__u10_out d_nor
+* u11 net__u11_in1 net__u11_in2 net__u11_out d_nor
+* u12 ndout1 net__u12_in2 net__u12_out d_xnor
+* u13 ndout0 net__u13_in2 u12 d_xnor
+* u14 ndout2 net__u10_out net__u14_out d_xnor
+* u15 ndout3 net__u11_out net__u15_out d_nor
+* u16 ndout3 net__u11_out net__u16_out d_and
+* u17 net__u15_out net__u16_out net__u17_out d_or
+* u18 u42 net__u18_in2 net__u18_out d_and
+* u19 net__u17_out u43 net__u19_out d_and
+* u20 net__u19_out net__u18_out din3 d_or
+* u21 u42 net__u21_in2 net__u21_out d_and
+* u22 net__u22_in1 net__u21_out din2 d_or
+* u23 u43 net__u14_out net__u22_in1 d_and
+* u24 u42 net__u24_in2 net__u24_out d_and
+* u25 net__u25_in1 net__u24_out din1 d_or
+* u26 u43 net__u12_out net__u25_in1 d_and
+* u27 u42 net__u27_in2 net__u27_out d_and
+* u28 net__u28_in1 net__u27_out din0 d_or
+* u29 u43 u12 net__u28_in1 d_and
+* u30 din0 cp 0 0 dout0 ndout0 d_dff
+* u31 din1 cp 0 0 dout1 ndout1 d_dff
+* u32 din2 cp 0 0 dout2 ndout2 d_dff
+* u33 din3 cp 0 0 dout3 ndout3 d_dff
+* u34 u7 ndout1 net__u10_in1 d_or
+* u35 ndout0 q0 d_inverter
+* u36 ndout1 q1 d_inverter
+* u37 ndout2 q2 d_inverter
+* u38 ndout3 q3 d_inverter
+* u39 net__u52_out tc d_inverter
+* u40 mrbar net__u42_in2 d_inverter
+* u41 pebar net__u41_out d_buffer
+* u42 net__u41_out net__u42_in2 u42 d_nor
+* u43 u42 net__u42_in2 u43 d_nor
+* u44 net__u44_in1 net__u44_in2 net__u44_out d_and
+* u45 u7 ndout2 net__u11_in1 d_or
+* u46 dout0 net__u2_out net__u44_in2 d_and
+* u47 dout2 dout1 net__u44_in1 d_and
+* u48 ndout1 ndout0 net__u11_in2 d_or
+* u52 net__u44_out dout3 net__u52_out d_nand
+a1 d0 net__u27_in2 u1
+a2 cet net__u2_out u2
+a3 d1 net__u24_in2 u3
+a4 d2 net__u21_in2 u4
+a5 d3 net__u18_in2 u5
+a6 cep net__u6_out u6
+a7 [net__u2_out net__u6_out ] u7 u7
+a8 u7 net__u13_in2 u8
+a9 [u7 ndout0 ] net__u12_in2 u9
+a10 [net__u10_in1 ndout0 ] net__u10_out u10
+a11 [net__u11_in1 net__u11_in2 ] net__u11_out u11
+a12 [ndout1 net__u12_in2 ] net__u12_out u12
+a13 [ndout0 net__u13_in2 ] u12 u13
+a14 [ndout2 net__u10_out ] net__u14_out u14
+a15 [ndout3 net__u11_out ] net__u15_out u15
+a16 [ndout3 net__u11_out ] net__u16_out u16
+a17 [net__u15_out net__u16_out ] net__u17_out u17
+a18 [u42 net__u18_in2 ] net__u18_out u18
+a19 [net__u17_out u43 ] net__u19_out u19
+a20 [net__u19_out net__u18_out ] din3 u20
+a21 [u42 net__u21_in2 ] net__u21_out u21
+a22 [net__u22_in1 net__u21_out ] din2 u22
+a23 [u43 net__u14_out ] net__u22_in1 u23
+a24 [u42 net__u24_in2 ] net__u24_out u24
+a25 [net__u25_in1 net__u24_out ] din1 u25
+a26 [u43 net__u12_out ] net__u25_in1 u26
+a27 [u42 net__u27_in2 ] net__u27_out u27
+a28 [net__u28_in1 net__u27_out ] din0 u28
+a29 [u43 u12 ] net__u28_in1 u29
+a30 din0 cp 0 0 dout0 ndout0 u30
+a31 din1 cp 0 0 dout1 ndout1 u31
+a32 din2 cp 0 0 dout2 ndout2 u32
+a33 din3 cp 0 0 dout3 ndout3 u33
+a34 [u7 ndout1 ] net__u10_in1 u34
+a35 ndout0 q0 u35
+a36 ndout1 q1 u36
+a37 ndout2 q2 u37
+a38 ndout3 q3 u38
+a39 net__u52_out tc u39
+a40 mrbar net__u42_in2 u40
+a41 pebar net__u41_out u41
+a42 [net__u41_out net__u42_in2 ] u42 u42
+a43 [u42 net__u42_in2 ] u43 u43
+a44 [net__u44_in1 net__u44_in2 ] net__u44_out u44
+a45 [u7 ndout2 ] net__u11_in1 u45
+a46 [dout0 net__u2_out ] net__u44_in2 u46
+a47 [dout2 dout1 ] net__u44_in1 u47
+a48 [ndout1 ndout0 ] net__u11_in2 u48
+a49 [net__u44_out dout3 ] net__u52_out u52
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u1 d_inverter(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_buffer, Ngspice Name: d_buffer
+.model u2 d_buffer(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u3 d_inverter(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u4 d_inverter(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u5 d_inverter(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_buffer, Ngspice Name: d_buffer
+.model u6 d_buffer(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_nand, Ngspice Name: d_nand
+.model u7 d_nand(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u8 d_inverter(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_nor, Ngspice Name: d_nor
+.model u9 d_nor(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_nor, Ngspice Name: d_nor
+.model u10 d_nor(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_nor, Ngspice Name: d_nor
+.model u11 d_nor(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_xnor, Ngspice Name: d_xnor
+.model u12 d_xnor(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_xnor, Ngspice Name: d_xnor
+.model u13 d_xnor(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_xnor, Ngspice Name: d_xnor
+.model u14 d_xnor(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_nor, Ngspice Name: d_nor
+.model u15 d_nor(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_and, Ngspice Name: d_and
+.model u16 d_and(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_or, Ngspice Name: d_or
+.model u17 d_or(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_and, Ngspice Name: d_and
+.model u18 d_and(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_and, Ngspice Name: d_and
+.model u19 d_and(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_or, Ngspice Name: d_or
+.model u20 d_or(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_and, Ngspice Name: d_and
+.model u21 d_and(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_or, Ngspice Name: d_or
+.model u22 d_or(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_and, Ngspice Name: d_and
+.model u23 d_and(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_and, Ngspice Name: d_and
+.model u24 d_and(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_or, Ngspice Name: d_or
+.model u25 d_or(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_and, Ngspice Name: d_and
+.model u26 d_and(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_and, Ngspice Name: d_and
+.model u27 d_and(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_or, Ngspice Name: d_or
+.model u28 d_or(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_and, Ngspice Name: d_and
+.model u29 d_and(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_dff, Ngspice Name: d_dff
+.model u30 d_dff(clk_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0 ic=0 data_load=1.0e-12 clk_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_dff, Ngspice Name: d_dff
+.model u31 d_dff(clk_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0 ic=0 data_load=1.0e-12 clk_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_dff, Ngspice Name: d_dff
+.model u32 d_dff(clk_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0 ic=0 data_load=1.0e-12 clk_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_dff, Ngspice Name: d_dff
+.model u33 d_dff(clk_delay=1.0e-9 set_delay=1.0e-9 reset_delay=1.0 ic=0 data_load=1.0e-12 clk_load=1.0e-12 set_load=1.0e-12 reset_load=1.0e-12 rise_delay=1.0e-9 fall_delay=1.0e-9 )
+* Schematic Name:                             d_or, Ngspice Name: d_or
+.model u34 d_or(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u35 d_inverter(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u36 d_inverter(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u37 d_inverter(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u38 d_inverter(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u39 d_inverter(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_inverter, Ngspice Name: d_inverter
+.model u40 d_inverter(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_buffer, Ngspice Name: d_buffer
+.model u41 d_buffer(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_nor, Ngspice Name: d_nor
+.model u42 d_nor(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_nor, Ngspice Name: d_nor
+.model u43 d_nor(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_and, Ngspice Name: d_and
+.model u44 d_and(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_or, Ngspice Name: d_or
+.model u45 d_or(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_and, Ngspice Name: d_and
+.model u46 d_and(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_and, Ngspice Name: d_and
+.model u47 d_and(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_or, Ngspice Name: d_or
+.model u48 d_or(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Schematic Name:                             d_nand, Ngspice Name: d_nand
+.model u52 d_nand(rise_delay=1.0e-9 fall_delay=1.0e-9 input_load=1.0e-12 )
+* Control Statements
+
+.ends 74HC163

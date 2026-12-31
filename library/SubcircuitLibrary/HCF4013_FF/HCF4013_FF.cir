@@ -1,0 +1,44 @@
+* HCF4013_FF (eSim netlist via kicad-cli kicadxml)
+* Sheet Name: /
+u1 net__u1_in1 net__u1_in2 net__u1_out d_nand
+u2 net__u2_in1 net__u13_in2 net__u2_out d_nand
+u3 net__u1_out net__u2_in1 d_inverter
+u4 clk1 net__u10_in1 net__u4_out d_nand
+u5 net__u4_out net__u6_in1 d_inverter
+u6 net__u6_in1 net__u2_out net__u13_in2 d_nand
+u7 clk1 net__u1_in2 net__u7_out d_nand
+u8 net__u7_out net__u9_in1 d_inverter
+u9 net__u9_in1 net__u13_in2 net__u12_in2 d_nand
+u10 net__u10_in1 data1 net__u10_out d_nand
+u11 net__u10_out net__u12_in1 d_inverter
+u12 net__u12_in1 net__u12_in2 net__u1_in2 d_nand
+u13 net__u1_in1 net__u13_in2 net__u13_out d_nand
+u14 net__u13_out net__u15_in1 d_inverter
+u15 net__u15_in1 qbar1 q1 d_nand
+u16 net__u12_in2 net__u10_in1 net__u16_out d_nand
+u17 net__u16_out net__u18_in1 d_inverter
+u18 net__u18_in1 q1 qbar1 d_nand
+u19 set1 net__u1_in1 d_inverter
+u20 reset1 net__u10_in1 d_inverter
+u21 q1 qbar1 clk1 reset1 data1 set1 set2 data2 reset2 clk2 qbar2 q2 PORT
+u32 reset2 net__u36_in1 d_inverter
+u33 set2 net__u35_in1 d_inverter
+u35 net__u35_in1 net__u35_in2 net__u35_out d_nand
+u36 net__u36_in1 data2 net__u36_out d_nand
+u37 clk2 net__u36_in1 net__u37_out d_nand
+u38 clk2 net__u35_in2 net__u38_out d_nand
+u39 net__u35_out net__u43_in1 d_inverter
+u40 net__u36_out net__u44_in1 d_inverter
+u41 net__u37_out net__u45_in1 d_inverter
+u42 net__u38_out net__u46_in1 d_inverter
+u43 net__u43_in1 net__u43_in2 net__u43_out d_nand
+u44 net__u44_in1 net__u44_in2 net__u35_in2 d_nand
+u45 net__u45_in1 net__u43_out net__u43_in2 d_nand
+u46 net__u46_in1 net__u43_in2 net__u44_in2 d_nand
+u47 net__u35_in1 net__u43_in2 net__u47_out d_nand
+u48 net__u44_in2 net__u36_in1 net__u48_out d_nand
+u49 net__u47_out net__u51_in1 d_inverter
+u50 net__u48_out net__u52_in1 d_inverter
+u51 net__u51_in1 qbar2 q2 d_nand
+u52 net__u52_in1 q2 qbar2 d_nand
+.end
