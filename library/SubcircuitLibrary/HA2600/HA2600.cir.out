@@ -1,0 +1,99 @@
+.title kicad schematic
+
+.include PJF.lib
+.include D.lib
+.include PNP.lib
+.include NPN.lib
+q11 net-_q11-pad1_ net-_q11-pad2_ net-_d7-pad1_ Q2N2907A
+d7 net-_d7-pad1_ net-_d7-pad2_ 1N4148
+q12 net-_d10-pad2_ net-_q12-pad2_ net-_q11-pad1_ Q2N2907A
+q6 net-_q4-pad2_ net-_q1-pad2_ net-_d5-pad2_ Q2N2907A
+q1 net-_c1-pad1_ net-_q1-pad2_ net-_j1-pad1_ Q2N2222
+d5 net-_d5-pad1_ net-_d5-pad2_ 1N4148
+r8 net-_q18-pad3_ net-_q16-pad3_ 4.5k
+q16 net-_d11-pad2_ net-_q16-pad2_ net-_q16-pad3_ Q2N2222
+j1 net-_j1-pad1_ net-_j1-pad1_ net-_c3-pad2_ J2N3820
+* u1 unconnected-_u1-pad1_ net-_q24-pad2_ net-_q12-pad2_ net-_c3-pad2_ unconnected-_u1-pad5_ net-_r17-pad1_ net-_c1-pad1_ unconnected-_u1-pad8_ port
+d6 net-_d6-pad1_ net-_c3-pad2_ 1N4148
+r3 net-_q16-pad2_ net-_q7-pad3_ 2.5k
+r4 net-_d6-pad1_ net-_q16-pad2_ 1k
+q19 net-_q10-pad1_ net-_d4-pad2_ net-_d13-pad1_ Q2N2907A
+q14 net-_d7-pad1_ net-_q11-pad2_ net-_q14-pad3_ Q2N2222
+q15 net-_q14-pad3_ net-_q12-pad2_ net-_d11-pad1_ Q2N2222
+r7 net-_q13-pad3_ net-_c1-pad1_ 1.56k
+r6 unconnected-_q10-pad3_ net-_c1-pad1_ 1.56k
+q8 net-_d7-pad1_ net-_d2-pad2_ net-_q8-pad3_ Q2N2907A
+r5 net-_q8-pad3_ net-_c1-pad1_ 4.18k
+q10 net-_q10-pad1_ net-_d2-pad2_ unconnected-_q10-pad3_ Q2N2907A
+q13 net-_q13-pad1_ net-_d2-pad2_ net-_q13-pad3_ Q2N2907A
+d11 net-_d11-pad1_ net-_d11-pad2_ 1N4148
+d12 net-_d12-pad1_ net-_d12-pad2_ 1N4148
+q18 net-_q17-pad3_ net-_q16-pad2_ net-_q18-pad3_ Q2N2222
+r9 net-_c3-pad2_ net-_q18-pad3_ 2.0k
+q22 net-_d12-pad2_ net-_q16-pad2_ net-_q16-pad3_ Q2N2222
+q17 net-_q10-pad1_ net-_d11-pad1_ net-_q17-pad3_ Q2N2222
+q20 net-_q13-pad1_ net-_d12-pad1_ net-_q17-pad3_ Q2N2222
+q21 net-_q13-pad1_ net-_d4-pad2_ net-_c1-pad2_ Q2N2907A
+c1 net-_c1-pad1_ net-_c1-pad2_ 16p
+q24 net-_q23-pad3_ net-_q24-pad2_ net-_d12-pad1_ Q2N2222
+q23 net-_d7-pad1_ net-_q23-pad2_ net-_q23-pad3_ Q2N2222
+q25 net-_q25-pad1_ net-_q23-pad2_ net-_d7-pad1_ Q2N2907A
+q26 net-_d10-pad2_ net-_q24-pad2_ net-_q25-pad1_ Q2N2907A
+q7 net-_q4-pad2_ net-_d1-pad1_ net-_q7-pad3_ Q2N2222
+q4 net-_q2-pad1_ net-_q4-pad2_ net-_q3-pad2_ Q2N2222
+d8 net-_d7-pad2_ net-_d8-pad2_ 1N4148
+d9 net-_d8-pad2_ net-_d10-pad1_ 1N4148
+d1 net-_d1-pad1_ net-_d1-pad2_ 1N4148
+r1 net-_q7-pad3_ net-_d1-pad2_ 1.35
+q3 net-_q2-pad1_ net-_q3-pad2_ net-_d1-pad1_ Q2N2222
+d10 net-_d10-pad1_ net-_d10-pad2_ 1N4148
+q9 net-_c3-pad2_ net-_q17-pad3_ net-_d10-pad2_ Q2N2907A
+d2 net-_d2-pad1_ net-_d2-pad2_ 1N4148
+r2 net-_d2-pad1_ net-_c1-pad1_ 1k
+d4 net-_d3-pad2_ net-_d4-pad2_ 1N4148
+d3 net-_d2-pad2_ net-_d3-pad2_ 1N4148
+q5 net-_d5-pad2_ net-_d5-pad1_ net-_d4-pad2_ Q2N2907A
+q2 net-_q2-pad1_ net-_d5-pad1_ net-_d4-pad2_ Q2N2907A
+q30 net-_d16-pad1_ net-_q27-pad3_ net-_q30-pad3_ Q2N2222
+r13 net-_c3-pad2_ net-_q30-pad3_ 2.1k
+r14 net-_c3-pad2_ net-_q33-pad3_ 800
+q33 net-_q32-pad3_ net-_q16-pad2_ net-_q33-pad3_ Q2N2222
+q39 net-_q36-pad2_ net-_q32-pad3_ net-_d20-pad1_ Q2N2907A
+q36 net-_q16-pad2_ net-_q36-pad2_ net-_c3-pad2_ Q2N2222
+r19 net-_c3-pad2_ net-_q36-pad2_ 15
+r11 net-_c3-pad2_ net-_d14-pad2_ 1.6k
+d14 net-_d14-pad1_ net-_d14-pad2_ 1N4148
+r10 net-_d14-pad1_ net-_c3-pad1_ 4.0k
+d13 net-_d13-pad1_ net-_c3-pad1_ 1N4148
+r12 net-_c3-pad2_ net-_q28-pad3_ 1.6k
+c3 net-_c3-pad1_ net-_c3-pad2_ 16p
+q28 net-_q27-pad3_ net-_d14-pad1_ net-_q28-pad3_ Q2N2222
+q37 net-_d2-pad2_ net-_q37-pad2_ net-_c1-pad1_ Q2N2907A
+r16 net-_q37-pad2_ net-_c1-pad1_ 15
+d17 net-_c4-pad2_ net-_d17-pad2_ 1N4148
+d18 net-_d17-pad2_ net-_d18-pad2_ 1N4148
+q34 net-_c4-pad2_ net-_d2-pad2_ net-_q34-pad3_ Q2N2907A
+r15 net-_q34-pad3_ net-_c1-pad1_ 600
+q27 net-_c2-pad2_ net-_d13-pad1_ net-_q27-pad3_ Q2N2222
+q38 net-_q37-pad2_ net-_d18-pad2_ net-_d19-pad2_ Q2N2222
+q35 net-_c3-pad2_ net-_d16-pad1_ net-_d18-pad2_ Q2N2907A
+r17 net-_r17-pad1_ net-_d19-pad2_ 30
+r18 net-_d20-pad1_ net-_r17-pad1_ 30
+q32 net-_c1-pad1_ net-_d16-pad1_ net-_q32-pad3_ Q2N2222
+d19 net-_d16-pad1_ net-_d19-pad2_ 1N4148
+d20 net-_d20-pad1_ net-_d16-pad1_ 1N4148
+q31 net-_c1-pad1_ net-_c4-pad2_ net-_q29-pad1_ Q2N2222
+q29 net-_q29-pad1_ net-_c1-pad2_ net-_d16-pad1_ Q2N2222
+d16 net-_d16-pad1_ net-_c1-pad2_ 1N4148
+c4 net-_c1-pad1_ net-_c4-pad2_ 9p
+d15 net-_c1-pad2_ net-_c2-pad2_ 1N4148
+c2 net-_c1-pad1_ net-_c2-pad2_ 4p
+.tran 0e-00 0e-00 0e-00
+
+* Control Statements 
+.control
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+.endc
+.end

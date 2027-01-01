@@ -1,0 +1,84 @@
+.title kicad schematic
+
+.include D.lib
+.include NPN.lib
+.include PNP.lib
+r9 net-_d6-pad2_ net-_r14-pad1_ 240
+r6 net-_r14-pad1_ net-_q7-pad3_ 3.0k
+q7 net-_q6-pad3_ net-_q1-pad2_ net-_q7-pad3_ Q2N2222
+d4 net-_d4-pad1_ net-_d4-pad2_ 1N4148
+d6 net-_d5-pad2_ net-_d6-pad2_ 1N4148
+d5 net-_d4-pad2_ net-_d5-pad2_ 1N4148
+r10 net-_q8-pad3_ net-_q11-pad1_ 1.68k
+q6 net-_c1-pad1_ net-_q6-pad2_ net-_q6-pad3_ Q2N2222
+q5 net-_d4-pad1_ net-_q5-pad2_ net-_q13-pad2_ Q2N2907A
+q15 net-_q13-pad3_ net-_q15-pad2_ net-_q15-pad3_ Q2N2222
+r11 net-_q11-pad1_ net-_q15-pad3_ 1.68k
+q9 net-_q10-pad3_ net-_q13-pad2_ net-_q8-pad1_ Q2N2907A
+q10 net-_c2-pad2_ net-_q10-pad2_ net-_q10-pad3_ Q2N2907A
+q8 net-_q8-pad1_ net-_q6-pad3_ net-_q8-pad3_ Q2N2222
+r3 net-_q3-pad3_ net-_q10-pad2_ 11.13k
+* u1 net-_r5-pad1_ net-_q17-pad2_ net-_q6-pad2_ net-_d6-pad2_ net-_r15-pad2_ net-_r23-pad1_ net-_c1-pad1_ net-_c1-pad2_ port
+d3 net-_d2-pad2_ net-_d3-pad2_ 1N4148
+d2 net-_d1-pad2_ net-_d2-pad2_ 1N4148
+r2 net-_q10-pad2_ net-_q5-pad2_ 960
+* u2 net-_q1-pad1_ net-_d3-pad2_ zener
+r1 net-_q5-pad2_ net-_d2-pad2_ 2k
+r4 net-_q13-pad2_ net-_d1-pad2_ 4k
+q4 net-_q2-pad2_ net-_q1-pad2_ net-_d6-pad2_ Q2N2222
+q3 net-_q2-pad2_ net-_q1-pad1_ net-_q3-pad3_ Q2N2907A
+q1 net-_q1-pad1_ net-_q1-pad2_ net-_d6-pad2_ Q2N2222
+q2 net-_q1-pad1_ net-_q2-pad2_ net-_q1-pad2_ Q2N2222
+q12 net-_q11-pad3_ net-_q1-pad2_ net-_d6-pad2_ Q2N2222
+q11 net-_q11-pad1_ net-_d4-pad1_ net-_q11-pad3_ Q2N2222
+r14 net-_r14-pad1_ net-_q16-pad3_ 3.0k
+q16 net-_q15-pad2_ net-_q1-pad2_ net-_q16-pad3_ Q2N2222
+c1 net-_c1-pad1_ net-_c1-pad2_ 2.7p
+q17 net-_c1-pad1_ net-_q17-pad2_ net-_q15-pad2_ Q2N2222
+q13 net-_q13-pad1_ net-_q13-pad2_ net-_q13-pad3_ Q2N2907A
+q14 net-_c1-pad2_ net-_q10-pad2_ net-_q13-pad1_ Q2N2907A
+r13 net-_q13-pad3_ net-_r12-pad1_ 1.8k
+r8 net-_q8-pad1_ net-_r5-pad2_ 1.8k
+r5 net-_r5-pad1_ net-_r5-pad2_ 200
+r7 net-_r5-pad2_ net-_c1-pad1_ 200
+d1 net-_c1-pad1_ net-_d1-pad2_ 1N4148
+r12 net-_r12-pad1_ net-_c1-pad1_ 200
+r15 net-_r12-pad1_ net-_r15-pad2_ 200
+c2 net-_c1-pad1_ net-_c2-pad2_ 10p
+q19 net-_q19-pad1_ net-_q13-pad2_ net-_q19-pad3_ Q2N2907A
+r18 net-_q19-pad3_ net-_c1-pad1_ 2k
+r16 net-_q18-pad1_ net-_c2-pad2_ 6.3k
+r17 net-_d6-pad2_ net-_q18-pad3_ 1.48k
+q18 net-_q18-pad1_ net-_d8-pad1_ net-_q18-pad3_ Q2N2222
+q21 net-_q20-pad3_ net-_d8-pad1_ net-_q21-pad3_ Q2N2222
+r19 net-_d6-pad2_ net-_q21-pad3_ 1.48k
+q22 net-_c1-pad2_ net-_q22-pad2_ net-_q20-pad1_ Q2N2222
+q20 net-_q20-pad1_ net-_q18-pad1_ net-_q20-pad3_ Q2N2222
+q23 net-_c1-pad1_ net-_q19-pad1_ net-_q23-pad3_ Q2N2222
+r21 net-_q19-pad1_ net-_d7-pad1_ 1.1k
+q24 net-_q23-pad3_ net-_c1-pad2_ net-_q22-pad2_ Q2N2222
+q29 net-_c1-pad1_ net-_d7-pad1_ net-_q29-pad3_ Q2N2222
+d7 net-_d7-pad1_ net-_d7-pad2_ 1N4148
+r23 net-_r23-pad1_ net-_q29-pad3_ 30
+q26 net-_d6-pad2_ net-_q22-pad2_ net-_d7-pad2_ Q2N2907A
+r24 net-_d9-pad1_ net-_r23-pad1_ 30
+q27 net-_c1-pad1_ net-_q22-pad2_ net-_q27-pad3_ Q2N2222
+d9 net-_d9-pad1_ net-_d9-pad2_ 1N4148
+q30 net-_d6-pad2_ net-_q27-pad3_ net-_d9-pad2_ Q2N2907A
+q28 net-_q27-pad3_ net-_q20-pad3_ net-_d8-pad1_ Q2N2222
+d8 net-_d8-pad1_ net-_d8-pad2_ 1N4148
+r22 net-_d6-pad2_ net-_d8-pad2_ 740
+q25 net-_q22-pad2_ net-_d8-pad1_ net-_q25-pad3_ Q2N2222
+r20 net-_d6-pad2_ net-_q25-pad3_ 1.48k
+a1 net-_q1-pad1_ net-_d3-pad2_ u2
+* Schematic Name:                             zener, Ngspice Name: zener
+.model u2 zener(v_breakdown=5.6 i_breakdown=2.0e-2 i_sat=1.0e-12 n_forward=1.0 limit_switch=FALSE ) 
+.tran 0e-00 0e-00 0e-00
+
+* Control Statements 
+.control
+run
+print allv > plot_data_v.txt
+print alli > plot_data_i.txt
+.endc
+.end
