@@ -55,6 +55,49 @@ def test_script_parses():
     assert subprocess.run([bash, "-n", _SCRIPT]).returncode == 0
 
 
+@needs_bash
+@pytest.mark.parametrize("profile,candidate,expect_gtk2", [
+    ("gtk2-and-gtk3", "0.30-10ubuntu10", True),
+    ("gtk2-and-gtk3", "(none)", False),
+    ("gtk2-and-gtk3", "", False),
+    ("gtk3-only", "", False),
+])
+def test_install_dependencies_skip_optional_gtk2_without_apt_candidate(
+    profile, candidate, expect_gtk2
+):
+    gtk3 = "libcanberra-gtk3-module"
+    gtk2 = "libcanberra-gtk-module"
+    packages = f"{gtk2} {gtk3}" if profile == "gtk2-and-gtk3" else gtk3
+    stubs = r"""
+set -eu
+GTK_CANBERRA="$1"
+APT_CANDIDATE="$2"
+apt-cache() {
+    printf 'apt-cache: %s\n' "$*" >&2
+    if [ -n "$APT_CANDIDATE" ]; then
+        printf '  Candidate: %s\n' "$APT_CANDIDATE"
+    fi
+}
+sudo() { printf 'sudo: %s\n' "$*"; }
+command() { return 1; }
+log() { :; }
+warn() { printf '%s\n' "$*" >&2; }
+installGHDL() { :; }
+"""
+    script = stubs + _function("installDependency") + "\n}\ninstallDependency"
+    result = subprocess.run(
+        [bash, "-c", script, "test-install-nghdl", packages, candidate],
+        check=True, capture_output=True, text=True,
+    )
+    install = result.stdout.splitlines()[0].split()
+    assert gtk3 in install
+    assert (gtk2 in install) == expect_gtk2
+    assert ("apt-cache: policy" in result.stderr) == (profile == "gtk2-and-gtk3")
+    assert ("no apt candidate" in result.stderr) == (
+        profile == "gtk2-and-gtk3" and not expect_gtk2
+    )
+
+
 # Shared-package uninstall behavior
 
 

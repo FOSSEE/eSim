@@ -174,6 +174,17 @@ preflight() {
 
 installDependency() {
     log "Installing build dependencies"
+    local -a gtk_packages
+    read -r -a gtk_packages <<< "$GTK_CANBERRA"
+    if [[ "${gtk_packages[0]}" == libcanberra-gtk-module ]]; then
+        local gtk2_candidate
+        gtk2_candidate=$(LC_ALL=C apt-cache policy libcanberra-gtk-module |
+            awk '$1 == "Candidate:" {print $2; exit}')
+        if [[ -z "$gtk2_candidate" || "$gtk2_candidate" == '(none)' ]]; then
+            warn "libcanberra-gtk-module has no apt candidate; using the GTK3 module only."
+            gtk_packages=(libcanberra-gtk3-module)
+        fi
+    fi
     # xz-utils: install-eSim.sh provides it on the normal path, but this
     # script's standalone --install mode must be self-sufficient (the
     # simulator source ships as .tar.xz).
@@ -183,7 +194,7 @@ installDependency() {
         git gperf xz-utils \
         zlib1g-dev libreadline-dev \
         libxaw7 libxaw7-dev \
-        $GTK_CANBERRA
+        "${gtk_packages[@]}"
 
     log "Installing Verilator (apt)"
     sudo apt-get install -y verilator
