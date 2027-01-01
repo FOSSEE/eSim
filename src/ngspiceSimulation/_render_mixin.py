@@ -15,6 +15,15 @@ from .math_utils import (_format_measurement, _format_frequency, _detect_frequen
                          minmax_decimate)
 
 
+# ngspice scale column -> axis title, cursor unit, difference symbol.
+_DC_AXES = {
+    "v-sweep": ("Voltage Sweep (V)", "V", "ΔV"),
+    "i-sweep": ("Current Sweep (A)", "A", "ΔI"),
+    "res-sweep": ("Resistance Sweep (Ω)", "Ω", "ΔR"),
+    "temp-sweep": ("Temperature Sweep (°C)", "°C", "ΔT"),
+}
+
+
 class _RenderMixin:
     def _schedule_refresh(self) -> None:
         """Coalesce rapid visibility toggles into a single deferred refresh.
@@ -889,8 +898,7 @@ class _RenderMixin:
         elif is_transient:
             self.set_time_axis_label(x_data)
         else:  # DC sweep
-            self._reset_x_axis_scaling()
-            self.panes[-1].set_xlabel('Voltage Sweep (V)')
+            self._set_dc_axis_label()
 
     def _try_incremental_stacked(self, new_sig: tuple) -> bool:
         """Restructure the stacked view in place after a visibility toggle.
@@ -1090,6 +1098,18 @@ class _RenderMixin:
         return True
 
 
+    def _dc_axis(self) -> Tuple[str, str, str]:
+        """Return the title, unit and delta symbol for the sweep column."""
+        return _DC_AXES.get(
+            self.obj_dataext.x_name.lower(), ("DC Sweep", "", "ΔX")
+        )
+
+    def _set_dc_axis_label(self) -> None:
+        """Use the same unscaled sweep units in both plot modes."""
+        self._reset_x_axis_scaling()
+        title, self._x_unit, _ = self._dc_axis()
+        self.panes[-1].set_xlabel(title)
+
     def _reset_x_axis_scaling(self) -> None:
         """Drop any SI-unit formatter on the X axis (identity tick labels).
 
@@ -1176,8 +1196,7 @@ class _RenderMixin:
     def _get_time_scale_and_unit(self, time_data: Optional["np.ndarray"] = None) -> Tuple[float, str]:
         """Single source of truth for time-axis unit selection.
 
-        All callers (set_time_axis_label, _current_time_scale, set_cursor)
-        derive their scale factor from here — ensures they can never diverge.
+        Cursor readouts use the scale and unit saved by set_time_axis_label.
         time_data defaults to obj_dataext.x; pass a trimmed slice when a
         subset of the axis is being displayed (e.g. transient start offset).
         """
@@ -1191,21 +1210,21 @@ class _RenderMixin:
         if time_span < TIME_UNIT_THRESHOLD_MS:     return 1e3,  'ms'
         return 1.0, 's'
 
-    def _current_time_scale(self) -> float:
-        return self._get_time_scale_and_unit()[0]
-
-    def _current_axis_scale(self) -> float:
-        if self._current_analysis_type in ('ac_log', 'ac_linear'):
-            return self._get_freq_scale_and_unit()[0]
-        return self._get_time_scale_and_unit()[0]
-
     def _update_measure_label(self, delta_original: float, scale: float) -> None:
-        if self._current_analysis_type in ('ac_log', 'ac_linear'):
-            _, unit = self._get_freq_scale_and_unit()
-            self.measure_label.setText(f"ΔF: {delta_original * scale:.6g} {unit}")
+        """Only a time interval can be converted to a frequency."""
+        analysis = self.plot_type[0]
+        if not self._x_unit:
+            # Unknown sweep quantity or an X-Y plot.
+            text = f"ΔX: {delta_original:.6g}"
+        elif analysis == DataExtraction.TRANSIENT_ANALYSIS:
+            text = (f"Freq: {1.0 / delta_original:.6g} Hz"
+                    if delta_original > 0 else "")
+        elif analysis == DataExtraction.AC_ANALYSIS:
+            text = f"ΔF: {delta_original * scale:.6g} {self._x_unit}"
         else:
-            if delta_original > 0:
-                self.measure_label.setText(f"Freq: {1.0 / delta_original:.6g} Hz")
+            _, unit, symbol = self._dc_axis()
+            text = f"{symbol}: {delta_original:.6g} {unit}"
+        self.measure_label.setText(text)
 
     def _draw_normal_trace_line(self, t: "Trace",
                                 x_data: "Optional[np.ndarray]" = None) -> "Line2D":
@@ -1252,7 +1271,7 @@ class _RenderMixin:
         if analysis_type in ['ac_linear', 'ac_log']:
             self.set_freq_axis_label()
         elif analysis_type == 'dc':
-            self.axes.set_xlabel('Voltage Sweep (V)')
+            self._set_dc_axis_label()
 
         if first_visible is not None:
             self.axes.set_ylabel('Voltage (V)' if first_visible < self.volts_length else 'Current (A)')
