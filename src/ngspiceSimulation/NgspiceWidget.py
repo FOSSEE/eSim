@@ -252,6 +252,66 @@ class NgspiceWidget(QtWidgets.QWidget):
         # reported: re-arm the one-shot so this one can report too.
         self._run_state['finished'] = False
         self._register_process(self.process)
+        self._clear_error_log()
+        self._clear_console_log()
+
+    def _error_log_path(self) -> str:
+        return os.path.join(self.project_dir, "ngspice_error.log")
+
+    def _write_error_log(self) -> None:
+        """Keep a failed run's ngspice output for the AI assistant to explain.
+
+        The console also carries eSim's own "[eSim] ..." status lines (the
+        command line, the PID); they are not ngspice output and only distract
+        the model from the error, so they are left out.
+        """
+        console = self.terminal_ui.simulationConsole.toPlainText()
+        output = "".join(line for line in console.splitlines(keepends=True)
+                         if not line.startswith("[eSim]"))
+        try:
+            with open(self._error_log_path(), "w", encoding="utf-8") as log:
+                log.write(output)
+        except OSError as e:
+            logger.error(f"Could not write ngspice error log: {e}")
+
+    def _console_log_path(self) -> str:
+        return os.path.join(self.project_dir, "ngspice_console.log")
+
+    def _write_console_log(self) -> None:
+        """Keep a successful run's ngspice output for the Simulation Doctor.
+
+        ngspice often recovers from trouble (gmin stepping, a dropped model
+        parameter, a timestep that got too small) and still exits with 0;
+        those warnings are only in the console. Same filtering as the error
+        log: eSim's own "[eSim] ..." lines are left out.
+        """
+        console = self.terminal_ui.simulationConsole.toPlainText()
+        output = "".join(line for line in console.splitlines(keepends=True)
+                         if not line.startswith("[eSim]"))
+        try:
+            with open(self._console_log_path(), "w", encoding="utf-8") as log:
+                log.write(output)
+        except OSError as e:
+            logger.error(f"Could not write ngspice console log: {e}")
+
+    def _clear_console_log(self) -> None:
+        """Drop the previous run's console log, so that it is never
+        read as this run's."""
+        try:
+            os.remove(self._console_log_path())
+        except FileNotFoundError:
+            pass
+        except OSError as e:
+            logger.error(f"Could not remove old ngspice console log: {e}")
+
+    def _clear_error_log(self) -> None:
+        """Drop the previous failure's log so it is never mistaken for this run's."""
+        try:
+            os.remove(self._error_log_path())
+        except FileNotFoundError:
+            pass
+        except OSError as e:
+            logger.error(f"Could not remove old ngspice error log: {e}")
 
     def _start_process(self) -> None:
         # NGHDL ghdl models spawn mintty/bash from inside ngspice on Windows.
@@ -604,6 +664,7 @@ class NgspiceWidget(QtWidgets.QWidget):
             if self.terminal_ui.simulationCancelled:
                 self._show_cancellation_message()
             elif self._is_simulation_successful(exit_status, exit_code, error_type):
+                self._write_console_log()
                 self._show_success_message()
 
                 # On redo-simulation, TerminalUi sets "redoPlotFlag" on the process
@@ -615,6 +676,7 @@ class NgspiceWidget(QtWidgets.QWidget):
                 if self.plotFlag:
                     self.open_ngspice_plots()
             else:
+                self._write_error_log()
                 self._show_failure_message(error_type)
 
             self._scroll_terminal_to_bottom()
