@@ -1,0 +1,30 @@
+.title KiCad schematic
+M9 Net-_M1-Pad1_ Net-_M7-Pad3_ Net-_M8-Pad1_ Net-_M1-Pad1_ mosfet_p
+U1 Net-_Q2-Pad3_ Net-_M5-Pad2_ Net-_M2-Pad2_ Net-_M8-Pad3_ Net-_Q1-Pad3_ Net-_M8-Pad1_ Net-_M1-Pad1_ Net-_M7-Pad3_ PORT
+M8 Net-_M8-Pad1_ Net-_M7-Pad3_ Net-_M8-Pad3_ Net-_M8-Pad3_ mosfet_n
+M7 Net-_M6-Pad3_ Net-_D4-Pad2_ Net-_M7-Pad3_ Net-_M1-Pad1_ mosfet_p
+Q3 Net-_M7-Pad3_ Net-_Q2-Pad1_ Net-_M8-Pad3_ eSim_NPN
+M6 Net-_M1-Pad1_ Net-_D1-Pad1_ Net-_M6-Pad3_ Net-_M1-Pad1_ mosfet_p
+M4 Net-_M3-Pad3_ Net-_D4-Pad2_ Net-_M2-Pad1_ Net-_M1-Pad1_ mosfet_p
+M3 Net-_M1-Pad1_ Net-_D1-Pad1_ Net-_M3-Pad3_ Net-_M1-Pad1_ mosfet_p
+M1 Net-_M1-Pad1_ Net-_D1-Pad1_ Net-_D1-Pad1_ Net-_M1-Pad1_ mosfet_p
+D1 Net-_D1-Pad1_ Net-_D1-Pad2_ eSim_Diode
+D2 Net-_D1-Pad2_ Net-_D2-Pad2_ eSim_Diode
+U2 Net-_R1-Pad1_ Net-_M1-Pad1_ zener
+R1 Net-_R1-Pad1_ Net-_D4-Pad2_ 40k
+R2 Net-_R1-Pad1_ Net-_M8-Pad3_ 5k
+U4 Net-_U3-PadIN_ Net-_M2-Pad1_ zener
+U3 Net-_U3-PadIN_ Net-_M2-Pad2_ zener
+D3 Net-_D2-Pad2_ Net-_D3-Pad2_ eSim_Diode
+D4 Net-_D3-Pad2_ Net-_D4-Pad2_ eSim_Diode
+M2 Net-_M2-Pad1_ Net-_M2-Pad2_ Net-_M2-Pad3_ Net-_M1-Pad1_ mosfet_p
+M5 Net-_M2-Pad1_ Net-_M5-Pad2_ Net-_M5-Pad3_ Net-_M1-Pad1_ mosfet_p
+U5 Net-_U3-PadIN_ Net-_M2-Pad1_ zener
+U6 Net-_U3-PadIN_ Net-_M5-Pad2_ zener
+Q2 Net-_Q2-Pad1_ Net-_M2-Pad3_ Net-_Q2-Pad3_ eSim_NPN
+R5 Net-_Q2-Pad1_ Net-_M5-Pad3_ 1k
+Q1 Net-_Q1-Pad1_ Net-_M2-Pad3_ Net-_Q1-Pad3_ eSim_NPN
+R3 Net-_Q1-Pad1_ Net-_M2-Pad3_ 1k
+R6 Net-_M8-Pad3_ Net-_Q2-Pad3_ 1k
+R4 Net-_M8-Pad3_ Net-_Q1-Pad3_ 1k
+.end

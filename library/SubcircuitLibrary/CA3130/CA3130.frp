@@ -1,0 +1,141 @@
+.HEA
+.TIM 03-08-2026 18:39:34
+.APP "Eeschema (6.0.11)"
+.TYP FULL
+
+.ADD_COM     M9     "mosfet_p"     "$noname"
+.ADD_COM     U1     "PORT"     "$noname"
+.ADD_COM     M8     "mosfet_n"     "$noname"
+.ADD_COM     M7     "mosfet_p"     "$noname"
+.ADD_COM     Q3     "eSim_NPN"     "$noname"
+.ADD_COM     M6     "mosfet_p"     "$noname"
+.ADD_COM     M4     "mosfet_p"     "$noname"
+.ADD_COM     M3     "mosfet_p"     "$noname"
+.ADD_COM     M1     "mosfet_p"     "$noname"
+.ADD_COM     D1     "eSim_Diode"     "$noname"
+.ADD_COM     D2     "eSim_Diode"     "$noname"
+.ADD_COM     U2     "zener"     "$noname"
+.ADD_COM     R1     "40k"     "$noname"
+.ADD_COM     R2     "5k"     "$noname"
+.ADD_COM     U4     "zener"     "$noname"
+.ADD_COM     U3     "zener"     "$noname"
+.ADD_COM     D3     "eSim_Diode"     "$noname"
+.ADD_COM     D4     "eSim_Diode"     "$noname"
+.ADD_COM     M2     "mosfet_p"     "$noname"
+.ADD_COM     M5     "mosfet_p"     "$noname"
+.ADD_COM     U5     "zener"     "$noname"
+.ADD_COM     U6     "zener"     "$noname"
+.ADD_COM     Q2     "eSim_NPN"     "$noname"
+.ADD_COM     R5     "1k"     "$noname"
+.ADD_COM     Q1     "eSim_NPN"     "$noname"
+.ADD_COM     R3     "1k"     "$noname"
+.ADD_COM     R6     "1k"     "$noname"
+.ADD_COM     R4     "1k"     "$noname"
+
+
+.ADD_TER   D1   1     "Net-(D1-Pad1)"
+.TER       M1   2
+            M1   3
+            M3   2
+            M6   2
+
+.ADD_TER   D1   2     "Net-(D1-Pad2)"
+.TER       D2   1
+
+.ADD_TER   D2   2     "Net-(D2-Pad2)"
+.TER       D3   1
+
+.ADD_TER   D3   2     "Net-(D3-Pad2)"
+.TER       D4   1
+
+.ADD_TER   D4   2     "Net-(D4-Pad2)"
+.TER       M4   2
+            M7   2
+            R1   2
+
+.ADD_TER   M1   1     "Net-(M1-Pad1)"
+.TER       M1   4
+            M2   4
+            M3   1
+            M3   4
+            M4   4
+            M5   4
+            M6   1
+            M6   4
+            M7   4
+            M9   1
+            M9   4
+            U1   7
+            U2   OUT
+
+.ADD_TER   M2   1     "Net-(M2-Pad1)"
+.TER       M4   3
+            M5   1
+            U4   OUT
+            U5   OUT
+
+.ADD_TER   M2   2     "Net-(M2-Pad2)"
+.TER       U1   3
+            U3   OUT
+
+.ADD_TER   M2   3     "Net-(M2-Pad3)"
+.TER       Q1   2
+            Q2   2
+            R3   2
+
+.ADD_TER   M3   3     "Net-(M3-Pad3)"
+.TER       M4   1
+
+.ADD_TER   M5   2     "Net-(M5-Pad2)"
+.TER       U1   2
+            U6   OUT
+
+.ADD_TER   M5   3     "Net-(M5-Pad3)"
+.TER       R5   2
+
+.ADD_TER   M6   3     "Net-(M6-Pad3)"
+.TER       M7   1
+
+.ADD_TER   M7   3     "Net-(M7-Pad3)"
+.TER       M8   2
+            M9   2
+            Q3   1
+            U1   8
+
+.ADD_TER   M8   1     "Net-(M8-Pad1)"
+.TER       M9   3
+            U1   6
+
+.ADD_TER   M8   3     "Net-(M8-Pad3)"
+.TER       M8   4
+            Q3   3
+            R2   2
+            R4   1
+            R6   1
+            U1   4
+
+.ADD_TER   Q1   1     "Net-(Q1-Pad1)"
+.TER       R3   1
+
+.ADD_TER   Q1   3     "Net-(Q1-Pad3)"
+.TER       R4   2
+            U1   5
+
+.ADD_TER   Q2   1     "Net-(Q2-Pad1)"
+.TER       Q3   2
+            R5   1
+
+.ADD_TER   Q2   3     "Net-(Q2-Pad3)"
+.TER       R6   2
+            U1   1
+
+.ADD_TER   R1   1     "Net-(R1-Pad1)"
+.TER       R2   1
+            U2   IN
+
+.ADD_TER   U3   IN     "Net-(U3-PadIN)"
+.TER       U4   IN
+            U5   IN
+            U6   IN
+
+.END
