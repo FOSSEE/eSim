@@ -1,0 +1,52 @@
+# ==============================================================================
+# eSim-OpenROAD Docker Build Context Ignore
+# Prevents sending ~3 GB of bloat to Docker daemon during 'docker compose build'
+# ==============================================================================
+
+# Git metadata
+.git/
+.gitignore
+.dockerignore
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+env/
+venv/
+dist/
+build/
+
+# Bloat Git repositories & redundant source trees (~1.7 GB)
+eSim-source/
+eSim-2.6-source/
+
+# Developer scratch directories (~745 MB)
+scratch/
+.agents/
+
+# Ephemeral flow outputs & logs
+results/gds/*
+!results/gds/.gitkeep
+results/reports/*
+!results/reports/.gitkeep
+results/logs/*
+!results/logs/.gitkeep
+**/openroad_out/
+*.log
+unicode_report*.txt
+
+# Binaries and installers (~344 MB)
+*.exe
+*.EXE
+*.dll
+*.DLL
+package/eSim-2.6-installer.exe
+
+# Segregated internal developer documentation (R5)
+docs/developer_reference/
+
+# OS metadata
+.DS_Store
+Thumbs.db

@@ -224,6 +224,15 @@ class DockArea(QtWidgets.QMainWindow):
         dock_widget.setVisible(True)
         dock_widget.raise_()
         dock_widget.setFocus()
+        title = dock_widget.windowTitle().replace('&', '').strip()
+        for tb in self.findChildren(QtWidgets.QTabBar):
+            if isinstance(tb.parent(), QtWidgets.QTabWidget):
+                continue
+            for i in range(tb.count()):
+                tab_text = tb.tabText(i).replace('&', '').strip()
+                if tab_text == title or (title and title.startswith(tab_text)) or (tab_text and tab_text.startswith(title)):
+                    tb.setCurrentIndex(i)
+                    break
 
     def _forget_dock(self, child):
         """Drop every reference eSim keeps to a dock so closing a tab cannot
@@ -808,6 +817,52 @@ class DockArea(QtWidgets.QMainWindow):
                 self._docks[dockName + str(self._count)]
             )
         self._count = self._count + 1
+
+    def openroadEditor(self, projName=None, projDir=None):
+        """This function defines UI for OpenROAD Physical Design & Layout Viewer dock."""
+        if projDir is None:
+            if hasattr(self.obj_appconfig, "current_project") and self.obj_appconfig.current_project:
+                projDir = self.obj_appconfig.current_project.get("ProjectName")
+        if projName is None and projDir:
+            if hasattr(self.obj_appconfig, "get_proj_stem"):
+                projName = self.obj_appconfig.get_proj_stem()
+            if not projName:
+                projName = os.path.basename(projDir)
+
+        existing = self._live_tool_dock('openroad', projDir)
+        if existing is not None:
+            self._focus_dock(existing)
+            return
+
+        from maker.OpenROADViewerDialog import OpenROADViewerWidget
+        dockName = f'OpenROAD-{projName}-'
+        dock = QtWidgets.QDockWidget(dockName + str(self._count))
+
+        content_widget = OpenROADViewerWidget(
+            project_name=projName,
+            project_dir=projDir,
+            parent=dock
+        )
+
+        container = QtWidgets.QWidget()
+        layout = QtWidgets.QVBoxLayout(container)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.addWidget(content_widget)
+
+        dock.setWidget(container)
+        self.apply_fullscreen_feature(dock, container)
+        self.addDockWidget(QtCore.Qt.DockWidgetArea.TopDockWidgetArea, dock)
+        self.tabifyDockWidget(self._docks['Welcome'], dock)
+
+        self._register_tool_dock('openroad', projDir, dock, content_widget)
+        if projDir:
+            self.obj_appconfig.dock_dict.setdefault(projDir, []).append(dock)
+        self._count += 1
+
+        dock.setVisible(True)
+        dock.setFocus()
+        dock.raise_()
+        self._focus_dock(dock)
 
     def _closeExistingConverters(self):
         """Tear down any open KiCad-to-Ngspice converter dock.

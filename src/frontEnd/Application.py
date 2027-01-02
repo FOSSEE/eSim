@@ -487,6 +487,15 @@ class Application(QtWidgets.QMainWindow):
             "Schematic Converter - Import PSpice/LTspice files")
         self.conToeSim.triggered.connect(self.open_conToeSim)
 
+        self.openroad = QtGui.QAction(
+            create_rounded_icon(paths.image_path('OpenROAD.png')),
+            'OpenROAD Flow', self
+        )
+        self.openroad.setToolTip(
+            "OpenROAD Physical Design - Generate GDSII chip layout via OpenROAD FlowScripts"
+        )
+        self.openroad.triggered.connect(self.open_openroad)
+
         # Adding Action Widget to tool bar — grouped into labelled clusters so
         # a new user can parse the rail at a glance instead of staring at ten
         # cryptic icons.
@@ -502,7 +511,7 @@ class Application(QtWidgets.QMainWindow):
             return lbl
 
         # Pipeline order: Design the schematic -> Simulate it (netlist + run)
-        # -> author Models that feed it -> Convert/interop with other tools.
+        # -> author Models that feed it -> Convert/interop with other tools -> ASIC Layout.
         self.lefttoolbar.addWidget(_rail_caption("DESIGN"))
         self.lefttoolbar.addAction(self.kicad)
         self.lefttoolbar.addSeparator()
@@ -520,6 +529,9 @@ class Application(QtWidgets.QMainWindow):
         self.lefttoolbar.addAction(self.omedit)
         self.lefttoolbar.addAction(self.omoptim)
         self.lefttoolbar.addAction(self.conToeSim)
+        self.lefttoolbar.addSeparator()
+        self.lefttoolbar.addWidget(_rail_caption("LAYOUT"))
+        self.lefttoolbar.addAction(self.openroad)
         self.lefttoolbar.setOrientation(QtCore.Qt.Orientation.Vertical)
 
         # Both toolbars exist now, so size everything for the saved zoom.
@@ -619,13 +631,15 @@ class Application(QtWidgets.QMainWindow):
         tools_menu.addAction(self.omoptim)
         tools_menu.addSeparator()
         tools_menu.addAction(self.conToeSim)
+        tools_menu.addSeparator()
+        tools_menu.addAction(self.openroad)
 
         # The rail's rounded photo-style icons look butchered shrunk into 16px
         # menu rows, so hide them in the menu only -- the toolbar still shows
         # them (toolbar icon visibility is independent of this flag).
         for act in (self.kicad, self.conversion, self.ngspice, self.model,
                     self.subcircuit, self.makerchip, self.nghdl,
-                    self.omedit, self.omoptim, self.conToeSim):
+                    self.omedit, self.omoptim, self.conToeSim, self.openroad):
             act.setIconVisibleInMenu(False)
 
         # ----- Help -----
@@ -1429,6 +1443,34 @@ class Application(QtWidgets.QMainWindow):
         print("Function : Schematic converter")
         self.obj_appconfig.print_info('Schematic converter is called')
         self.obj_Mainview.obj_dockarea.eSimConverter()
+
+    def open_openroad(self):
+        """Open OpenROAD FlowScripts physical design and layout viewer."""
+        print("Function : OpenROAD Flow")
+        self.obj_appconfig.print_info('OpenROAD Physical Design Flow is called')
+
+        projDir = None
+        if hasattr(self.obj_appconfig, "current_project") and self.obj_appconfig.current_project:
+            projDir = self.obj_appconfig.current_project.get("ProjectName")
+
+        if projDir is None:
+            self.msg = Dialogs.make_error_message(self)
+            self.msg.setModal(True)
+            self.msg.setWindowTitle("Error Message")
+            self.msg.showMessage(
+                'Please select the project first.'
+                ' You can either create new project or open existing project'
+            )
+            self.msg.exec()
+            return
+
+        projName = None
+        if hasattr(self.obj_appconfig, "get_proj_stem"):
+            projName = self.obj_appconfig.get_proj_stem()
+        if not projName:
+            projName = os.path.basename(projDir)
+
+        self.obj_Mainview.obj_dockarea.openroadEditor(projName, projDir)
 
 # This class initialize the Main View of Application
 class MainView(QtWidgets.QWidget):
